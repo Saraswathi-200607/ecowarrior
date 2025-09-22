@@ -88,5 +88,12 @@
   "task_diy_filter_title": "DIY वाटर फिल्टर",
   "task_diy_filter_desc": "घरेलू वस्तुओं का उपयोग करके एक जल फ़िल्टर बनाएं।",
   "task_energy_saver_title": "ऊर्जा सेवर चैलेंज",
-  "task_energy_saver_desc": "एक सप्ताह के लिए अपने परिवार की बिजली की खपत कम करें।"
+  "task_energy_saver_desc": "एक सप्ताह के लिए अपने परिवार की बिजली की खपत कम करें।",
+  "games_title": "इको गेम्स",
+  "game_waste_sorting_title": "कचरा छँटाई",
+  "game_waste_sorting_desc": "प्रत्येक आइटम को सही बिन में खींचें: पुनर्चक्रण योग्य, जैविक, या लैंडफिल।",
+  "game_energy_sources_title": "ऊर्जा स्रोत",
+  "game_energy_sources_desc": "ऊर्जा स्रोतों को नवीकरणीय और गैर-नवीकरणीय में छाँटें।",
+  "game_animal_habitats_title": "जानवरों के आवास",
+  "game_animal_habitats_desc": "प्रत्येक जानवर या पौधे को उसके प्राकृतिक आवास से मिलाएं।"
 }

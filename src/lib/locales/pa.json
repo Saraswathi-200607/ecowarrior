@@ -88,5 +88,12 @@
   "task_diy_filter_title": "DIY ਪਾਣੀ ਫਿਲਟਰ",
   "task_diy_filter_desc": "ਘਰੇਲੂ ਵਸਤੂਆਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਇੱਕ ਪਾਣੀ ਦਾ ਫਿਲਟਰ ਬਣਾਓ।",
   "task_energy_saver_title": "ਊਰਜਾ ਬਚਾਉਣ ਵਾਲਾ ਚੈਲੇਂਜ",
-  "task_energy_saver_desc": "ਇੱਕ ਹਫ਼ਤੇ ਲਈ ਆਪਣੇ ਪਰਿਵਾਰ ਦੀ ਬਿਜਲੀ ਦੀ ਖਪਤ ਘਟਾਓ।"
+  "task_energy_saver_desc": "ਇੱਕ ਹਫ਼ਤੇ ਲਈ ਆਪਣੇ ਪਰਿਵਾਰ ਦੀ ਬਿਜਲੀ ਦੀ ਖਪਤ ਘਟਾਓ।",
+  "games_title": "ਈਕੋ ਖੇਡਾਂ",
+  "game_waste_sorting_title": "ਕੂੜਾ ਛਾਂਟੀ",
+  "game_waste_sorting_desc": "ਹਰੇਕ ਆਈਟਮ ਨੂੰ ਸਹੀ ਬਿਨ ਵਿੱਚ ਖਿੱਚੋ: ਰੀਸਾਈਕਲ ਕਰਨ ਯੋਗ, ਜੈਵਿਕ, ਜਾਂ ਲੈਂਡਫਿਲ।",
+  "game_energy_sources_title": "ਊਰਜਾ ਸਰੋਤ",
+  "game_energy_sources_desc": "ਊਰਜਾ ਸਰੋਤਾਂ ਨੂੰ ਨਵਿਆਉਣਯੋਗ ਅਤੇ ਗੈਰ-ਨਵਿਆਉਣਯੋਗ ਵਿੱਚ ਛਾਂਟੋ।",
+  "game_animal_habitats_title": "ਜਾਨਵਰਾਂ ਦੇ ਨਿਵਾਸ ਸਥਾਨ",
+  "game_animal_habitats_desc": "ਹਰੇਕ ਜਾਨਵਰ ਜਾਂ ਪੌਦੇ ਨੂੰ ਉਸਦੇ ਕੁਦਰਤੀ ਨਿਵਾਸ ਸਥਾਨ ਨਾਲ ਮਿਲਾਓ।"
 }

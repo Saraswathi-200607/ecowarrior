@@ -43,9 +43,9 @@
   "ai_voice_translator_status_idle": "سوال پوچھنے کے لیے ٹیپ کریں۔",
   "dialog_close_button": "بند کریں",
   "toast_mic_error_title": "مائیکروفون کی خرابی",
-  "toast_mic_error_desc": "مائیکروفون تک رسائی حاصل نہیں ہو سکی۔ براہ کرم اپنے براؤزر کی اجازتیں چیک کریں۔",
+  "toast_mic_error_desc": "مائیکروفون تک رسائی حاصل نہیں ہو سکی۔ براہ کرم اپنے براؤज़र کی اجازتیں چیک کریں۔",
   "toast_unsupported_browser_title": "غیر تعاون یافتہ براؤزر",
-  "toast_unsupported_browser_desc": "آپ کا براؤزر مطلوبہ آڈیو خصوصیات کو سپورٹ نہیں کرتا ہے۔",
+  "toast_unsupported_browser_desc": "آپ کا براؤज़र مطلوبہ آڈیو خصوصیات کو سپورٹ نہیں کرتا ہے۔",
   "toast_ai_assistant_error_title": "AI اسسٹنٹ کی خرابی",
   "toast_ai_assistant_error_desc": "اسسٹنٹ سے جواب حاصل نہیں ہو سکا۔",
   "user_nav_profile": "پروفائل",
@@ -88,5 +88,12 @@
   "task_diy_filter_title": "DIY واٹر فلٹر",
   "task_diy_filter_desc": "گھریلو اشیاء کا استعمال کرتے ہوئے پانی کا فلٹر بنائیں۔",
   "task_energy_saver_title": "انرجی سیور چیلنج",
-  "task_energy_saver_desc": "ایک ہفتے کے لیے اپنے خاندان کی بجلی کا استعمال کم کریں۔"
+  "task_energy_saver_desc": "ایک ہفتے کے لیے اپنے خاندان کی بجلی کا استعمال کم کریں۔",
+  "games_title": "ایکو گیمز",
+  "game_waste_sorting_title": "فضلہ کی چھانٹی",
+  "game_waste_sorting_desc": "ہر آئٹم کو صحیح بن میں گھسیٹیں: ری سائیکل کے قابل، نامیاتی، یا لینڈ فل۔",
+  "game_energy_sources_title": "توانائی کے ذرائع",
+  "game_energy_sources_desc": "توانائی کے ذرائع کو قابل تجدید اور ناقابل تجدید میں ترتیب دیں۔",
+  "game_animal_habitats_title": "جانوروں کے مسکن",
+  "game_animal_habitats_desc": "ہر جانور یا پودے کو اس کے قدرتی مسکن سے ملائیں۔"
 }
