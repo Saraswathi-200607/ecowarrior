@@ -18,6 +18,8 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { useApp } from '@/context/app-context';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const formSchema = z.object({
   email: z.string().email({
@@ -26,12 +28,14 @@ const formSchema = z.object({
   password: z.string().min(1, {
     message: 'Password is required.',
   }),
+  role: z.enum(['student', 'teacher', 'ngo'], { required_error: 'You must select a role.' }),
 });
 
 export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const { t } = useApp();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -45,17 +49,9 @@ export function LoginForm() {
     setIsLoading(true);
     // Mock authentication
     await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    // Derive role from email for demo purposes.
-    let role = 'student';
-    if (values.email.includes('teacher')) {
-      role = 'teacher';
-    } else if (values.email.includes('ngo')) {
-      role = 'ngo';
-    }
-
+    
     // Store role in localStorage for mock auth
-    localStorage.setItem('userRole', role);
+    localStorage.setItem('userRole', values.role);
     localStorage.setItem('userName', values.email.split('@')[0]);
 
     toast({
@@ -63,13 +59,35 @@ export function LoginForm() {
       description: 'Redirecting to your dashboard...',
     });
 
-    router.push(`/dashboard/${role}`);
+    router.push(`/dashboard/${values.role}`);
     router.refresh();
   }
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+         <FormField
+          control={form.control}
+          name="role"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>I am a...</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select your role" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="student">{t('role_student')}</SelectItem>
+                  <SelectItem value="teacher">{t('role_teacher')}</SelectItem>
+                  <SelectItem value="ngo">{t('role_ngo')}</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="email"
