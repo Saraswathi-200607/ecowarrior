@@ -1,0 +1,9 @@
+{
+  "login_welcome": "Welcome Back!",
+  "login_description": "Enter your credentials to access your dashboard.",
+  "signup_welcome": "Join EcoQuest",
+  "signup_description": "Create an account to start your eco-friendly journey.",
+  "role_student": "Student",
+  "role_teacher": "Teacher",
+  "role_ngo": "NGO"
+}

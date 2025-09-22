@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "student-dashboard-waste",
+      "description": "An illustration about waste segregation.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "waste segregation"
+    },
+    {
+      "id": "student-dashboard-trees",
+      "description": "An illustration about the importance of trees.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "tree planting"
+    }
+  ]
 }
