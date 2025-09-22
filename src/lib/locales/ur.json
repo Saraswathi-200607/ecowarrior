@@ -3,7 +3,7 @@
   "login_description": "اپنے ڈیش بورڈ تک رسائی کے لیے اپنی اسناد درج کریں۔",
   "login_signup_prompt": "اکاؤنٹ نہیں ہے؟",
   "login_signup_link": "سائن اپ کریں",
-  "signup_welcome": "ایکو جرنی میں شامل ہوں",
+  "signup_welcome": "ایکوکوسٹ میں شامل ہوں",
   "signup_description": "اپنا ماحول دوست سفر شروع کرنے کے لیے ایک اکاؤنٹ بنائیں۔",
   "signup_login_prompt": "پہلے سے ہی ایک اکاؤنٹ ہے؟",
   "signup_login_link": "لاگ ان کریں",
@@ -27,6 +27,7 @@
   "nav_student_badges": "بیجز",
   "nav_student_games": "گیمز",
   "nav_student_sdg": "SDG اہداف",
+  "nav_student_ecobot": "ایکو بوٹ",
   "nav_teacher_status": "طالب علم کی حیثیت",
   "nav_teacher_task_tracking": "ٹاسک ٹریکنگ",
   "nav_teacher_leaderboard": "ٹاپ طلباء",
@@ -136,5 +137,11 @@
   "quiz_energy_q1_opt2": "پવન توانائی",
   "quiz_energy_q1_opt3": "کوئلہ",
   "quiz_energy_q1_opt4": "پن بجلی",
-  "quiz_energy_q1_exp": "کوئلہ ایک جیواشم ایندھن اور ایک ناقابل تجدید وسیلہ ہے، جس کا مطلب ہے کہ اس کی ایک محدود مقدار دستیاب ہے۔"
+  "quiz_energy_q1_exp": "کوئلہ ایک جیواشم ایندھن اور ایک ناقابل تجدید وسیلہ ہے، جس کا مطلب ہے کہ اس کی ایک محدود مقدار دستیاب ہے۔",
+  "ecobot_title": "ایکو بوٹ کے ساتھ چیٹ کریں!",
+  "ecobot_subtitle": "مجھ سے ماحول کے بارے میں کچھ بھی پوچھیں، اور میں آپ کو ایک بولا ہوا جواب دوں گا۔",
+  "ecobot_placeholder": "جیسے، سمندر نمکین کیوں ہے؟",
+  "ecobot_ask_button": "ایکو بوٹ سے پوچھیں",
+  "ecobot_thinking": "ایکو بوٹ سوچ رہا ہے...",
+  "ecobot_initial_message": "ہیلو! میں ایکو بوٹ ہوں۔ آج آپ کس ماحولیاتی موضوع کے بارے میں دلچسپی رکھتے ہیں؟"
 }
