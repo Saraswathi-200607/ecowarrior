@@ -2,7 +2,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useApp } from "@/context/app-context";
-import { Target } from "lucide-react";
+import { Target, Globe } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -107,19 +107,13 @@ export default function SDGPage() {
           {goals.map((goal) => (
             <Card 
               key={goal.id} 
-              className="text-center p-0 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
+              className="text-center p-4 flex flex-col items-center justify-center hover:shadow-lg transition-shadow cursor-pointer aspect-square"
               onClick={() => setSelectedGoal(goal)}
             >
-               <div className="relative aspect-square">
-                <Image 
-                    src={goal.imageUrl}
-                    alt={`SDG ${goal.id}: ${goal.title}`}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={goal.imageHint}
-                />
+               <div className="p-3 bg-muted rounded-full mb-3">
+                 <Globe className="h-8 w-8 text-primary"/>
                </div>
-               <div className="p-3">
+               <div className="p-2">
                 <p className="font-semibold text-sm">Goal {goal.id}</p>
                 <p className="text-xs text-muted-foreground">{goal.title}</p>
                </div>
@@ -133,23 +127,13 @@ export default function SDGPage() {
             <CardTitle>{t('sdg_what_are_sdgs_title')}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col md:flex-row items-center gap-6">
-            <div className="md:w-2/3 space-y-4">
+            <div className="space-y-4">
                  <p className="text-base text-muted-foreground">
                     {t('sdg_what_are_sdgs_p1')}
                 </p>
                 <p className="text-base text-muted-foreground">
                     {t('sdg_what_are_sdgs_p2')}
                 </p>
-            </div>
-            <div className="md:w-1/3">
-                 <Image 
-                    src="https://picsum.photos/seed/sdg/600/400" 
-                    alt="SDG Color Wheel" 
-                    width={600} 
-                    height={400} 
-                    className="rounded-lg object-cover"
-                    data-ai-hint="sustainability goals"
-                 />
             </div>
         </CardContent>
       </Card>
@@ -159,15 +143,6 @@ export default function SDGPage() {
           {selectedGoal && (
             <>
               <DialogHeader>
-                <div className="relative h-40 w-full mb-4 rounded-lg overflow-hidden">
-                    <Image 
-                        src={selectedGoal.imageUrl.replace('200/200', '600/300')}
-                        alt={selectedGoal.title}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={selectedGoal.imageHint}
-                    />
-                </div>
                 <DialogTitle className="text-2xl text-primary">Goal {selectedGoal.id}: {selectedGoal.title}</DialogTitle>
                 <DialogDescription>{selectedGoal.description}</DialogDescription>
               </DialogHeader>
