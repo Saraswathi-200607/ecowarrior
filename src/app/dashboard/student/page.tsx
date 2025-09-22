@@ -95,8 +95,8 @@ export default function StudentDashboardPage() {
                 }}
               />
               <Legend iconType="circle" />
-              <Bar yAxisId="left" dataKey="tasks" name="Tasks Completed" fill="hsl(var(--chart-3))" radius={[4, 4, 0, 0]} />
-              <Bar yAxisId="right" dataKey="points" name="Points Obtained" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="left" dataKey="tasks" name="Tasks Completed" fill="hsl(160 50% 75%)" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="right" dataKey="points" name="Points Obtained" fill="hsl(190 60% 70%)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
