@@ -111,6 +111,8 @@
   "task_sustainable_transport_title": "Sustainable Transport",
   "task_sustainable_transport_desc": "Use public transport, cycle, or walk for your daily commute for three days.",
   "games_title": "Eco Games",
+  "games_page_subtitle": "Play fun games and test your environmental knowledge!",
+  "play_game_button": "Play Now",
   "game_waste_sorting_title": "Waste Sorting",
   "game_waste_sorting_desc": "Drag each item to the correct bin: Recyclable, Organic, or Landfill.",
   "game_energy_sources_title": "Energy Sources",
