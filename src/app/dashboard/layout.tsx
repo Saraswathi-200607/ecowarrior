@@ -16,6 +16,12 @@ import { useRouter } from 'next/navigation';
 
 type Role = 'student' | 'teacher' | 'ngo' | null;
 
+const roleTitles: Record<NonNullable<Role>, string> = {
+  student: 'Student Portal',
+  teacher: 'Teacher Portal',
+  ngo: 'NGO Portal',
+}
+
 export default function DashboardLayout({
   children,
 }: {
@@ -59,12 +65,14 @@ export default function DashboardLayout({
     );
   }
 
+  const portalTitle = roleTitles[role] || 'Eco Journey';
+
   return (
     <div className="relative min-h-screen w-full bg-background">
       <SidebarProvider>
         <Sidebar>
           <SidebarHeader className="p-4">
-            <Logo />
+            <Logo title={portalTitle} />
           </SidebarHeader>
           <SidebarContent>
             <MainNav role={role} />
