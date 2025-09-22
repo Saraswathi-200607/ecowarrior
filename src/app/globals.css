@@ -4,11 +4,11 @@
 
 @layer base {
   :root {
-    --background: 60 56% 91%; /* Light Beige */
+    --background: 60 56% 96%; /* Light Beige */
     --foreground: 240 10% 3.9%;
-    --card: 60 56% 95%;
+    --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
-    --popover: 60 56% 95%;
+    --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
     --primary: 122 45% 42%; /* Forest Green */
     --primary-foreground: 122 25% 95%;
@@ -20,8 +20,8 @@
     --accent-foreground: 240 10% 3.9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 122 20% 80%;
-    --input: 122 20% 88%;
+    --border: 122 20% 88%;
+    --input: 122 20% 92%;
     --ring: 122 45% 42%;
     --radius: 0.5rem;
     --chart-1: 122 45% 42%;

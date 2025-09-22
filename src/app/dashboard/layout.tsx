@@ -61,25 +61,23 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-green-50 via-yellow-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
-      <div>
-        <SidebarProvider>
-          <Sidebar>
-            <SidebarHeader className="p-4">
-              <Logo />
-            </SidebarHeader>
-            <SidebarContent>
-              <MainNav role={role} />
-            </SidebarContent>
-          </Sidebar>
-          <SidebarInset>
-            <DashboardHeader userName={userName} />
-            <main className="p-4 sm:p-6 lg:p-8 bg-transparent min-h-full">
-              {children}
-            </main>
-          </SidebarInset>
-        </SidebarProvider>
-      </div>
+    <div className="min-h-screen w-full">
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarHeader className="p-4">
+            <Logo />
+          </SidebarHeader>
+          <SidebarContent>
+            <MainNav role={role} />
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <DashboardHeader userName={userName} />
+          <main className="p-4 sm:p-6 lg:p-8">
+            {children}
+          </main>
+        </SidebarInset>
+      </SidebarProvider>
     </div>
   );
 }
