@@ -26,6 +26,7 @@
   "nav_student_quizzes": "کوئز",
   "nav_student_badges": "بیجز",
   "nav_student_games": "گیمز",
+  "nav_student_sdg": "SDG اہداف",
   "nav_teacher_status": "طالب علم کی حیثیت",
   "nav_teacher_task_tracking": "ٹاسک ٹریکنگ",
   "nav_teacher_leaderboard": "ٹاپ طلباء",
@@ -64,10 +65,6 @@
   "student_dashboard_learn_waste_title": "فضلہ کے بارے میں جانیں",
   "student_dashboard_learn_waste_desc": "مناسب ٹھکانے لگانے سے ہمارا سیارہ کیسے بچ سکتا ہے۔",
   "student_dashboard_learn_waste_text": "فضلہ کو غلط طریقے سے ٹھکانے لگانے سے زمین اور پانی کی آلودگی ہوتی ہے۔ جانیں کہ اپنے فضلہ کو الگ کرنا کس طرح ایک بہت بڑا فرق ڈال سکتا ہے۔",
-  "student_dashboard_start_lesson_button": "سبق شروع کریں",
-  "student_dashboard_learn_trees_title": "درخت کیوں اہم ہیں",
-  "student_dashboard_learn_trees_desc": "ہمارے ماحول کے سپر ہیروز کو دریافت کریں۔",
-  "student_dashboard_learn_trees_text": "درخت آکسیجن پیدا کرتے ہیں، کاربن ڈائی آکسائیڈ جذب کرتے ہیں، اور جنگلی حیات کو گھر فراہم کرتے ہیں۔ وہ ایک صحت مند سیارے کے لیے ضروری ہیں۔",
   "student_dashboard_new_task_title": "نیا ٹاسک دستیاب ہے!",
   "student_dashboard_new_task_desc": "\"ہوم ویسٹ آڈٹ\" ٹاسک مکمل کریں اور 100 ایکو پوائنٹس حاصل کریں۔",
   "student_dashboard_new_task_text": "ایک دن کے لیے اپنے گھریلو فضلہ کا تجزیہ کریں۔ اسے زمروں میں الگ کریں اور اپنے ترتیب شدہ فضلہ کی تصویر اپ لوڈ کریں۔ دیکھتے ہیں آپ کیسا کرتے ہیں!",
@@ -95,5 +92,7 @@
   "game_energy_sources_title": "توانائی کے ذرائع",
   "game_energy_sources_desc": "توانائی کے ذرائع کو قابل تجدید اور ناقابل تجدید میں ترتیب دیں۔",
   "game_animal_habitats_title": "جانوروں کے مسکن",
-  "game_animal_habitats_desc": "ہر جانور یا پودے کو اس کے قدرتی مسکن سے ملائیں۔"
+  "game_animal_habitats_desc": "ہر جانور یا پودے کو اس کے قدرتی مسکن سے ملائیں۔",
+  "sdg_page_title": "پائیدار ترقی کے اہداف",
+  "sdg_page_description": "17 SDGs اور وہ ہمارے ماحول سے کیسے متعلق ہیں، اس کے بارے میں جانیں۔"
 }

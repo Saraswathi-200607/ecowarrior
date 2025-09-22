@@ -26,6 +26,7 @@
   "nav_student_quizzes": "प्रश्नोत्तरी",
   "nav_student_badges": "बैज",
   "nav_student_games": "खेल",
+  "nav_student_sdg": "एसडीजी लक्ष्य",
   "nav_teacher_status": "छात्र स्थिति",
   "nav_teacher_task_tracking": "कार्य ट्रैकिंग",
   "nav_teacher_leaderboard": "शीर्ष छात्र",
@@ -95,5 +96,7 @@
   "game_energy_sources_title": "ऊर्जा स्रोत",
   "game_energy_sources_desc": "ऊर्जा स्रोतों को नवीकरणीय और गैर-नवीकरणीय में छाँटें।",
   "game_animal_habitats_title": "जानवरों के आवास",
-  "game_animal_habitats_desc": "प्रत्येक जानवर या पौधे को उसके प्राकृतिक आवास से मिलाएं।"
+  "game_animal_habitats_desc": "प्रत्येक जानवर या पौधे को उसके प्राकृतिक आवास से मिलाएं।",
+  "sdg_page_title": "सतत विकास लक्ष्य",
+  "sdg_page_description": "17 एसडीजी और वे हमारे पर्यावरण से कैसे संबंधित हैं, इसके बारे में जानें।"
 }

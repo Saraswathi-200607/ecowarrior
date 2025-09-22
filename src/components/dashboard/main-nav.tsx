@@ -17,6 +17,7 @@ import {
   Share2,
   Gamepad2,
   Lightbulb,
+  Target,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -38,6 +39,7 @@ const studentNav: NavItem[] = [
   { href: '/dashboard/student/quizzes', labelKey: 'nav_student_quizzes', icon: ClipboardList },
   { href: '/dashboard/student/badges', labelKey: 'nav_student_badges', icon: Award },
   { href: '/dashboard/student/games', labelKey: 'nav_student_games', icon: Gamepad2 },
+  { href: '/dashboard/student/sdg', labelKey: 'nav_student_sdg', icon: Target },
 ];
 
 const teacherNav: NavItem[] = [

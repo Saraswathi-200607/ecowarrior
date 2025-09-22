@@ -6,7 +6,7 @@
   :root {
     --background: 240 5% 96%; /* Light Grey */
     --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
+    --card: 255 255% 255% / 0.7; /* Semi-transparent white for glass effect */
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
@@ -20,7 +20,7 @@
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
+    --border: 240 5.9% 90% / 0.5; /* Semi-transparent border */
     --input: 240 5.9% 90%;
     --ring: 217.2 91.2% 59.8%;
     --radius: 0.5rem;
@@ -42,7 +42,7 @@
   .dark {
     --background: 240 5% 10%;
     --foreground: 60 56% 91%;
-    --card: 240 5% 12%;
+    --card: 240 5% 12% / 0.7; /* Semi-transparent dark for glass effect */
     --card-foreground: 60 56% 91%;
     --popover: 240 5% 12%;
     --popover-foreground: 60 56% 91%;
@@ -56,7 +56,7 @@
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5% 25%;
+    --border: 240 5% 25% / 0.5; /* Semi-transparent border */
     --input: 240 5% 25%;
     --ring: 217.2 91.2% 59.8%;
     --sidebar-background: 240 5.9% 10%;

@@ -6,7 +6,7 @@ import { TopicSearch } from './topic-search';
 
 export function DashboardHeader({ userName }: { userName: string }) {
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-card px-4 sm:px-6">
+    <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-card px-4 sm:px-6 backdrop-blur-sm">
       <SidebarTrigger className="md:hidden" />
       <div className="flex-1">
         <TopicSearch />
