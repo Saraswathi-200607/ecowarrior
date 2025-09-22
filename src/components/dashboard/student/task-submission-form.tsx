@@ -4,14 +4,6 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-} from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -32,7 +24,8 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription
+  DialogDescription,
+  DialogFooter,
 } from "@/components/ui/dialog";
 
 const formSchema = z.object({
@@ -40,7 +33,13 @@ const formSchema = z.object({
   image: z.any().refine((files) => files?.length == 1, 'Image is required.'),
 });
 
-export function TaskSubmissionForm() {
+interface TaskSubmissionFormProps {
+    taskTitle: string;
+    isOpen: boolean;
+    onClose: () => void;
+}
+
+export function TaskSubmissionForm({ taskTitle, isOpen, onClose }: TaskSubmissionFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const [result, setResult] = useState<AnalyzeEcoTaskImageOutput | null>(null);
@@ -96,67 +95,75 @@ export function TaskSubmissionForm() {
     }
   }
 
+  const handleCloseResult = () => {
+    setResult(null);
+    onClose();
+    form.reset();
+    setPreview(null);
+  }
+
   return (
     <>
-      <Card>
-        <CardHeader>
-          <CardTitle>Submit a Completed Task</CardTitle>
-          <CardDescription>Upload a photo of your work to get feedback and earn points!</CardDescription>
-        </CardHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="taskDescription"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Task Description</FormLabel>
-                    <FormControl>
-                      <Textarea placeholder="I planted a small mango tree in my backyard..." {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
+      <Dialog open={isOpen} onOpenChange={onClose}>
+        <DialogContent className="sm:max-w-[525px]">
+          <DialogHeader>
+            <DialogTitle>Submit: {taskTitle}</DialogTitle>
+            <DialogDescription>Upload a photo of your work to get feedback and earn points!</DialogDescription>
+          </DialogHeader>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="taskDescription"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Task Description</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="I planted a small mango tree in my backyard..." {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="image"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Upload Photo</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="file"
+                          accept="image/*"
+                          className="file:text-primary file:font-semibold"
+                          onChange={(e) => {
+                            field.onChange(e.target.files);
+                            handleFileChange(e);
+                          }}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                {preview && (
+                  <div className="relative w-full h-48 mt-4 border rounded-md">
+                    <Image src={preview} alt="Image preview" layout="fill" objectFit="contain" className="rounded-md" />
+                  </div>
                 )}
-              />
-              <FormField
-                control={form.control}
-                name="image"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Upload Photo</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="file"
-                        accept="image/*"
-                        className="file:text-primary file:font-semibold"
-                        onChange={(e) => {
-                          field.onChange(e.target.files);
-                          handleFileChange(e);
-                        }}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              {preview && (
-                <div className="relative w-full h-64 mt-4 border rounded-md">
-                  <Image src={preview} alt="Image preview" layout="fill" objectFit="contain" className="rounded-md" />
-                </div>
-              )}
-            </CardContent>
-            <CardFooter>
-              <Button type="submit" disabled={isLoading}>
-                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                Analyze My Work
-              </Button>
-            </CardFooter>
-          </form>
-        </Form>
-      </Card>
+                <DialogFooter>
+                    <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+                    <Button type="submit" disabled={isLoading}>
+                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                        Analyze My Work
+                    </Button>
+                </DialogFooter>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
 
-      <Dialog open={!!result} onOpenChange={() => setResult(null)}>
+      <Dialog open={!!result} onOpenChange={handleCloseResult}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-2xl text-primary">
