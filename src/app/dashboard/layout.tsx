@@ -63,8 +63,8 @@ export default function DashboardLayout({
     <div className="relative min-h-screen w-full">
       <div 
         className="absolute inset-0 bg-cover bg-center opacity-20 bg-pan-and-zoom"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop')" }}
-        data-ai-hint="deep forest"
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1426604966848-d7adac402bff?q=80&w=2070&auto=format&fit=crop')" }}
+        data-ai-hint="lush forest"
       ></div>
       <div className="relative min-h-screen w-full bg-background/80">
         <SidebarProvider>
