@@ -1,22 +1,90 @@
 'use client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useApp } from "@/context/app-context";
 import { Target } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 
-const goals = [
-  { id: 1, title: 'No Poverty', imageUrl: 'https://picsum.photos/seed/sdg1/200/200', imageHint: "community help" },
-  { id: 6, title: 'Clean Water and Sanitation', imageUrl: 'https://picsum.photos/seed/sdg6/200/200', imageHint: "clean water" },
-  { id: 7, title: 'Affordable and Clean Energy', imageUrl: 'https://picsum.photos/seed/sdg7/200/200', imageHint: "solar panels" },
-  { id: 11, title: 'Sustainable Cities and Communities', imageUrl: 'https://picsum.photos/seed/sdg11/200/200', imageHint: "sustainable city" },
-  { id: 12, title: 'Responsible Consumption and Production', imageUrl: 'https://picsum.photos/seed/sdg12/200/200', imageHint: "recycling bins" },
-  { id: 13, title: 'Climate Action', imageUrl: 'https://picsum.photos/seed/sdg13/200/200', imageHint: "earth protest" },
-  { id: 14, title: 'Life Below Water', imageUrl: 'https://picsum.photos/seed/sdg14/200/200', imageHint: "coral reef" },
-  { id: 15, title: 'Life on Land', imageUrl: 'https://picsum.photos/seed/sdg15/200/200', imageHint: "forest trees" },
+type Goal = {
+  id: number;
+  title: string;
+  description: string;
+  longDescription: string;
+  imageUrl: string;
+  imageHint: string;
+};
+
+const goals: Goal[] = [
+  { 
+    id: 1, 
+    title: 'No Poverty', 
+    description: 'End poverty in all its forms everywhere.',
+    longDescription: 'Goal 1 is about ending poverty in all its forms everywhere. This includes eradicating extreme poverty, ensuring everyone has equal rights to economic resources, and building resilience to climate-related extreme events.',
+    imageUrl: 'https://picsum.photos/seed/sdg-poverty/200/200', 
+    imageHint: "helping poor" 
+  },
+  { 
+    id: 6, 
+    title: 'Clean Water and Sanitation', 
+    description: 'Ensure availability and sustainable management of water and sanitation for all.',
+    longDescription: 'Goal 6 aims to ensure everyone has access to safe and affordable drinking water, sanitation, and hygiene. It also involves improving water quality by reducing pollution and protecting water-related ecosystems.',
+    imageUrl: 'https://picsum.photos/seed/sdg-water/200/200', 
+    imageHint: "clean water tap" 
+  },
+  { 
+    id: 7, 
+    title: 'Affordable and Clean Energy', 
+    description: 'Ensure access to affordable, reliable, sustainable and modern energy for all.',
+    longDescription: 'Goal 7 focuses on ensuring access to affordable, reliable, and modern energy. It promotes increasing the share of renewable energy in the global energy mix and improving energy efficiency.',
+    imageUrl: 'https://picsum.photos/seed/sdg-energy/200/200', 
+    imageHint: "wind turbines" 
+  },
+  { 
+    id: 11, 
+    title: 'Sustainable Cities', 
+    description: 'Make cities and human settlements inclusive, safe, resilient and sustainable.',
+    longDescription: 'Goal 11 is about making cities inclusive, safe, resilient, and sustainable. This includes providing access to safe and affordable housing, upgrading slums, and investing in public transport.',
+    imageUrl: 'https://picsum.photos/seed/sdg-cities/200/200', 
+    imageHint: "green city" 
+  },
+  { 
+    id: 12, 
+    title: 'Responsible Consumption', 
+    description: 'Ensure sustainable consumption and production patterns.',
+    longDescription: 'Goal 12 aims to promote resource and energy efficiency, sustainable infrastructure, and providing access to basic services. It encourages reducing waste and moving towards a circular economy.',
+    imageUrl: 'https://picsum.photos/seed/sdg-consumption/200/200', 
+    imageHint: "recycling logo" 
+  },
+  { 
+    id: 13, 
+    title: 'Climate Action', 
+    description: 'Take urgent action to combat climate change and its impacts.',
+    longDescription: 'Goal 13 calls for urgent action to combat climate change. This involves strengthening resilience to climate-related hazards and integrating climate change measures into national policies.',
+    imageUrl: 'https://picsum.photos/seed/sdg-climate/200/200', 
+    imageHint: "earth hour" 
+  },
+  { 
+    id: 14, 
+    title: 'Life Below Water', 
+    description: 'Conserve and sustainably use the oceans, seas and marine resources.',
+    longDescription: 'Goal 14 is about conserving and sustainably using the oceans, seas, and marine resources. It aims to prevent marine pollution, protect marine ecosystems, and end overfishing.',
+    imageUrl: 'https://picsum.photos/seed/sdg-ocean/200/200', 
+    imageHint: "sea turtle" 
+  },
+  { 
+    id: 15, 
+    title: 'Life on Land', 
+    description: 'Protect, restore and promote sustainable use of terrestrial ecosystems.',
+    longDescription: 'Goal 15 aims to protect, restore, and promote the sustainable use of terrestrial ecosystems. This includes sustainably managing forests, combating desertification, and halting biodiversity loss.',
+    imageUrl: 'https://picsum.photos/seed/sdg-land/200/200', 
+    imageHint: "amazon rainforest" 
+  },
 ];
 
 export default function SDGPage() {
   const { t } = useApp();
+  const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
 
   return (
     <div className="space-y-8">
@@ -37,7 +105,11 @@ export default function SDGPage() {
         </CardHeader>
         <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {goals.map((goal) => (
-            <Card key={goal.id} className="text-center p-0 overflow-hidden hover:shadow-lg transition-shadow">
+            <Card 
+              key={goal.id} 
+              className="text-center p-0 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
+              onClick={() => setSelectedGoal(goal)}
+            >
                <div className="relative aspect-square">
                 <Image 
                     src={goal.imageUrl}
@@ -81,6 +153,31 @@ export default function SDGPage() {
             </div>
         </CardContent>
       </Card>
+
+      <Dialog open={!!selectedGoal} onOpenChange={() => setSelectedGoal(null)}>
+        <DialogContent className="sm:max-w-lg">
+          {selectedGoal && (
+            <>
+              <DialogHeader>
+                <div className="relative h-40 w-full mb-4 rounded-lg overflow-hidden">
+                    <Image 
+                        src={selectedGoal.imageUrl.replace('200/200', '600/300')}
+                        alt={selectedGoal.title}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={selectedGoal.imageHint}
+                    />
+                </div>
+                <DialogTitle className="text-2xl text-primary">Goal {selectedGoal.id}: {selectedGoal.title}</DialogTitle>
+                <DialogDescription>{selectedGoal.description}</DialogDescription>
+              </DialogHeader>
+              <div className="mt-4 text-muted-foreground">
+                <p>{selectedGoal.longDescription}</p>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
