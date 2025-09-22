@@ -1,0 +1,114 @@
+'use server';
+/**
+ * @fileOverview Implements an AI voice translator that transcribes audio, translates, gets an answer, and returns spoken audio.
+ *
+ * - aiVoiceTranslator - The main function for the voice translation flow.
+ * - AiVoiceTranslatorInput - The input type for the aiVoiceTranslator function.
+ * - AiVoiceTranslatorOutput - The return type for the aiVoiceTranslator function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+import wav from 'wav';
+
+const LANGUAGE_MAP: Record<string, string> = {
+  en: 'English',
+  hi: 'Hindi',
+  pa: 'Punjabi',
+  ur: 'Urdu',
+};
+
+const AiVoiceTranslatorInputSchema = z.object({
+  audioDataUri: z
+    .string()
+    .describe(
+      "A recording of the user's question, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+  language: z.string().describe('The target language code (e.g., "en", "hi").'),
+});
+export type AiVoiceTranslatorInput = z.infer<typeof AiVoiceTranslatorInputSchema>;
+
+const AiVoiceTranslatorOutputSchema = z.object({
+  media: z.string().describe('The audio data URI containing the spoken response.'),
+});
+export type AiVoiceTranslatorOutput = z.infer<typeof AiVoiceTranslatorOutputSchema>;
+
+export async function aiVoiceTranslator(input: AiVoiceTranslatorInput): Promise<AiVoiceTranslatorOutput> {
+  return aiVoiceTranslatorFlow(input);
+}
+
+const toWav = async (
+  pcmData: Buffer,
+  channels = 1,
+  rate = 24000,
+  sampleWidth = 2
+): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const writer = new wav.Writer({
+      channels,
+      sampleRate: rate,
+      bitDepth: sampleWidth * 8,
+    });
+    const bufs: Buffer[] = [];
+    writer.on('error', reject);
+    writer.on('data', (d) => bufs.push(d));
+    writer.on('end', () => resolve(Buffer.concat(bufs).toString('base64')));
+    writer.write(pcmData);
+    writer.end();
+  });
+};
+
+const aiVoiceTranslatorFlow = ai.defineFlow(
+  {
+    name: 'aiVoiceTranslatorFlow',
+    inputSchema: AiVoiceTranslatorInputSchema,
+    outputSchema: AiVoiceTranslatorOutputSchema,
+  },
+  async (input) => {
+    // 1. Transcribe audio to text
+    const { text: transcribedText } = await ai.generate({
+      model: 'googleai/gemini-2.5-flash-aot-transcription',
+      prompt: [{ media: { url: input.audioDataUri } }],
+    });
+
+    if (!transcribedText) {
+      throw new Error('Could not transcribe audio.');
+    }
+    
+    const targetLanguage = LANGUAGE_MAP[input.language] || 'English';
+
+    // 2. Get answer in the target language
+    const { text: answerText } = await ai.generate({
+        prompt: `You are a helpful assistant. The user's question is: "${transcribedText}". Answer this question in ${targetLanguage}.`,
+    });
+
+    // 3. Convert answer text to speech
+    const { media: ttsMedia } = await ai.generate({
+      model: 'googleai/gemini-2.5-flash-preview-tts',
+      config: {
+        responseModalities: ['AUDIO'],
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: { voiceName: 'Algenib' },
+          },
+        },
+      },
+      prompt: answerText,
+    });
+
+    if (!ttsMedia) {
+      throw new Error('Text-to-speech conversion failed.');
+    }
+
+    // 4. Convert PCM audio to WAV
+    const audioBuffer = Buffer.from(
+      ttsMedia.url.substring(ttsMedia.url.indexOf(',') + 1),
+      'base64'
+    );
+    const wavBase64 = await toWav(audioBuffer);
+    
+    return {
+      media: 'data:audio/wav;base64,' + wavBase64,
+    };
+  }
+);

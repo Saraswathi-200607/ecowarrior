@@ -11,10 +11,12 @@ import {
   DialogDescription,
   DialogFooter,
 } from '@/components/ui/dialog';
-import { aiVoiceAssistant } from '@/ai/flows/ai-voice-assistant';
+import { aiVoiceTranslator } from '@/ai/flows/ai-voice-translator';
 import { useToast } from '@/hooks/use-toast';
+import { useApp } from '@/context/app-context';
 
 export function AIVoiceAssistant() {
+  const { language } = useApp();
   const [isOpen, setIsOpen] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -30,11 +32,18 @@ export function AIVoiceAssistant() {
     }
   }, [audioUrl]);
   
+  const toBase64 = (blob: Blob): Promise<string> => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(blob);
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = error => reject(error);
+  });
+
   const handleStartRecording = async () => {
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorderRef.current = new MediaRecorder(stream);
+        mediaRecorderRef.current = new MediaRecorder(stream, { mimeType: 'audio/webm' });
         mediaRecorderRef.current.ondataavailable = (event) => {
           audioChunksRef.current.push(event.data);
         };
@@ -68,12 +77,14 @@ export function AIVoiceAssistant() {
   }
 
   const handleProcessRecording = async () => {
+      if (audioChunksRef.current.length === 0) return;
       setIsProcessing(true);
 
-      const mockQuery = "Tell me about the importance of planting trees for our environment and how it helps combat climate change.";
+      const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+      const audioDataUri = await toBase64(audioBlob);
 
       try {
-        const result = await aiVoiceAssistant({ query: mockQuery });
+        const result = await aiVoiceTranslator({ audioDataUri, language });
         setAudioUrl(result.media);
       } catch (error) {
         console.error('AI Voice Assistant error:', error);
@@ -104,9 +115,9 @@ export function AIVoiceAssistant() {
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>AI Voice Assistant</DialogTitle>
+            <DialogTitle>AI Voice Translator</DialogTitle>
             <DialogDescription>
-              Ask a question about the environment. I will answer with my voice.
+              Tap the mic, ask a question in any language, and I will answer in your selected language.
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center justify-center gap-6 py-8">
@@ -124,7 +135,7 @@ export function AIVoiceAssistant() {
             </Button>
             <p className="text-sm text-muted-foreground">
               {isProcessing
-                ? 'Thinking...'
+                ? 'Translating & Thinking...'
                 : isRecording
                 ? 'Recording... Tap to stop.'
                 : 'Tap to ask a question.'}

@@ -15,6 +15,7 @@ import {
   Building,
   Handshake,
   Share2,
+  Gamepad2,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -26,6 +27,7 @@ const studentNav = [
   { href: '/dashboard/student/tasks', label: 'Tasks', icon: BookCheck },
   { href: '/dashboard/student/quizzes', label: 'Quizzes', icon: ClipboardList },
   { href: '/dashboard/student/badges', label: 'Badges', icon: Award },
+  { href: '/dashboard/student/games', label: 'Games', icon: Gamepad2 },
 ];
 
 const teacherNav = [
@@ -63,12 +65,9 @@ export function MainNav({ role }: { role: Role }) {
                 isActive={pathname === item.href || (item.href !== `/dashboard/${role}` && pathname.startsWith(item.href))}
                 tooltip={item.label}
                 className="justify-start"
-                asChild
               >
-                <div>
-                  <item.icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                </div>
+                <item.icon className="h-4 w-4" />
+                <span>{item.label}</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
