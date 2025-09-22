@@ -58,8 +58,8 @@ export function SignupForm() {
     localStorage.setItem('userName', values.name);
 
     toast({
-      title: 'Account Created!',
-      description: 'Redirecting you to the dashboard...',
+      title: t('signup_success_title'),
+      description: t('signup_success_description'),
     });
 
     router.push(`/dashboard/${values.role}`);
@@ -74,11 +74,11 @@ export function SignupForm() {
           name="role"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Are you a...</FormLabel>
+              <FormLabel>{t('form_label_role_signup')}</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select your role" />
+                    <SelectValue placeholder={t('select_role_placeholder')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -96,7 +96,7 @@ export function SignupForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Full Name</FormLabel>
+              <FormLabel>{t('form_label_name')}</FormLabel>
               <FormControl>
                 <Input placeholder="John Doe" {...field} />
               </FormControl>
@@ -109,7 +109,7 @@ export function SignupForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t('form_label_email')}</FormLabel>
               <FormControl>
                 <Input placeholder="name@example.com" {...field} />
               </FormControl>
@@ -122,7 +122,7 @@ export function SignupForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t('form_label_password')}</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -132,7 +132,7 @@ export function SignupForm() {
         />
         <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled={isLoading}>
           {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Create Account
+          {t('signup_button')}
         </Button>
       </form>
     </Form>

@@ -1,3 +1,5 @@
+'use client';
+
 import { AuthLayout } from '@/components/auth/auth-layout';
 import { LoginForm } from '@/components/auth/login-form';
 import {
@@ -11,21 +13,22 @@ import { useApp } from '@/context/app-context';
 import Link from 'next/link';
 
 export default function LoginPage() {
+  const { t } = useApp();
   return (
     <AuthLayout>
       <Card>
         <CardHeader>
-          <CardTitle>Welcome Back!</CardTitle>
+          <CardTitle>{t('login_welcome')}</CardTitle>
           <CardDescription>
-            Enter your credentials to access your dashboard.
+            {t('login_description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <LoginForm />
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            Don&apos;t have an account?{' '}
+            {t('login_signup_prompt')}{' '}
             <Link href="/signup" className="font-semibold text-primary hover:underline">
-              Sign up
+              {t('login_signup_link')}
             </Link>
           </p>
         </CardContent>

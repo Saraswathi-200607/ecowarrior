@@ -20,34 +20,41 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useApp } from '@/context/app-context';
 
 type Role = 'student' | 'teacher' | 'ngo';
 
-const studentNav = [
-  { href: '/dashboard/student', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/dashboard/student/learn', label: 'Learn', icon: Lightbulb },
-  { href: '/dashboard/student/tasks', label: 'Tasks', icon: BookCheck },
-  { href: '/dashboard/student/quizzes', label: 'Quizzes', icon: ClipboardList },
-  { href: '/dashboard/student/badges', label: 'Badges', icon: Award },
-  { href: '/dashboard/student/games', label: 'Games', icon: Gamepad2 },
+type NavItem = {
+  href: string;
+  labelKey: any; // Using `any` for simplicity with `t` function
+  icon: React.ElementType;
+}
+
+const studentNav: NavItem[] = [
+  { href: '/dashboard/student', labelKey: 'nav_student_dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/student/learn', labelKey: 'nav_student_learn', icon: Lightbulb },
+  { href: '/dashboard/student/tasks', labelKey: 'nav_student_tasks', icon: BookCheck },
+  { href: '/dashboard/student/quizzes', labelKey: 'nav_student_quizzes', icon: ClipboardList },
+  { href: '/dashboard/student/badges', labelKey: 'nav_student_badges', icon: Award },
+  { href: '/dashboard/student/games', labelKey: 'nav_student_games', icon: Gamepad2 },
 ];
 
-const teacherNav = [
-  { href: '/dashboard/teacher', label: 'Student Status', icon: Users },
-  { href: '/dashboard/teacher/tasks', label: 'Task Tracking', icon: ClipboardList },
-  { href: '/dashboard/teacher/leaderboard', label: 'Top Students', icon: Award },
-  { href: '/dashboard/teacher/assign-tasks', label: 'Assign Tasks', icon: UserCheck },
+const teacherNav: NavItem[] = [
+  { href: '/dashboard/teacher', labelKey: 'nav_teacher_status', icon: Users },
+  { href: '/dashboard/teacher/tasks', labelKey: 'nav_teacher_task_tracking', icon: ClipboardList },
+  { href: '/dashboard/teacher/leaderboard', labelKey: 'nav_teacher_leaderboard', icon: Award },
+  { href: '/dashboard/teacher/assign-tasks', labelKey: 'nav_teacher_assign_tasks', icon: UserCheck },
 ];
 
-const ngoNav = [
-  { href: '/dashboard/ngo', label: 'School Status', icon: Building },
-  { href: '/dashboard/ngo/students', label: 'Student Status', icon: Users },
-  { href: '/dashboard/ngo/assign-tasks', label: 'Assign Tasks', icon: Handshake },
-  { href: '/dashboard/ngo/appreciate', label: 'Appreciate', icon: Award },
-  { href: '/dashboard/ngo/share', label: 'Share Activities', icon: Share2 },
+const ngoNav: NavItem[] = [
+  { href: '/dashboard/ngo', labelKey: 'nav_ngo_school_status', icon: Building },
+  { href: '/dashboard/ngo/students', labelKey: 'nav_ngo_student_status', icon: Users },
+  { href: '/dashboard/ngo/assign-tasks', labelKey: 'nav_ngo_assign_tasks', icon: Handshake },
+  { href: '/dashboard/ngo/appreciate', labelKey: 'nav_ngo_appreciate', icon: Award },
+  { href: '/dashboard/ngo/share', labelKey: 'nav_ngo_share', icon: Share2 },
 ];
 
-const navItems = {
+const navItems: Record<Role, NavItem[]> = {
   student: studentNav,
   teacher: teacherNav,
   ngo: ngoNav,
@@ -55,6 +62,7 @@ const navItems = {
 
 export function MainNav({ role }: { role: Role }) {
   const pathname = usePathname();
+  const { t } = useApp();
   const items = navItems[role];
 
   return (
@@ -65,11 +73,11 @@ export function MainNav({ role }: { role: Role }) {
             <Link href={item.href}>
               <SidebarMenuButton
                 isActive={pathname === item.href || (item.href !== `/dashboard/${role}` && pathname.startsWith(item.href))}
-                tooltip={item.label}
+                tooltip={t(item.labelKey)}
                 className="justify-start"
               >
                 <item.icon className="h-4 w-4" />
-                <span>{item.label}</span>
+                <span>{t(item.labelKey)}</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>

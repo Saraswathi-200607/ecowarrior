@@ -33,9 +33,13 @@ export default function DashboardLayout({
     const storedName = localStorage.getItem('userName');
 
     let currentRole: Role | null = null;
-    if (pathname.includes('/dashboard/student')) currentRole = 'student';
-    else if (pathname.includes('/dashboard/teacher')) currentRole = 'teacher';
-    else if (pathname.includes('/dashboard/ngo')) currentRole = 'ngo';
+    const pathSegments = pathname.split('/');
+    if (pathSegments.length > 2 && pathSegments[1] === 'dashboard') {
+        const roleFromPath = pathSegments[2];
+        if (['student', 'teacher', 'ngo'].includes(roleFromPath)) {
+            currentRole = roleFromPath as Role;
+        }
+    }
     
     if (!storedRole || !storedName || (currentRole && storedRole !== currentRole)) {
       // If role in URL doesn't match stored role, or no auth info, redirect to login
