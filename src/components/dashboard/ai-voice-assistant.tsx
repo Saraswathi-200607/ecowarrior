@@ -109,7 +109,7 @@ export function AIVoiceAssistant() {
   return (
     <>
       <Button variant="ghost" size="icon" onClick={() => setIsOpen(true)}>
-        <Bot className="h-5 w-5" />
+        <Mic className="h-5 w-5" />
         <span className="sr-only">{t('ai_voice_assistant_tooltip')}</span>
       </Button>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
