@@ -70,5 +70,22 @@ export const games: Game[] = [
                 { name: "Cactus", category: "Desert" },
             ]
         }
+    },
+    {
+        id: "water-usage",
+        titleKey: "game_water_usage_title",
+        descriptionKey: "game_water_usage_desc",
+        data: {
+            categories: ["Water Saving", "Water Wasting"],
+            items: [
+                { name: "Fixing Leaks", category: "Water Saving" },
+                { name: "Short Shower", category: "Water Saving" },
+                { name: "Running Tap While Brushing", category: "Water Wasting" },
+                { name: "Watering Lawn at Noon", category: "Water Wasting" },
+                { name: "Using a Bucket for Car Wash", category: "Water Saving" },
+                { name: "Full Laundry Load", category: "Water Saving" },
+                { name: "Long Bath", category: "Water Wasting" },
+            ]
+        }
     }
 ]
