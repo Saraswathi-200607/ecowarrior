@@ -87,5 +87,23 @@ export const games: Game[] = [
                 { name: "Long Bath", category: "Water Wasting" },
             ]
         }
+    },
+    {
+        id: "community-actions",
+        titleKey: "game_community_actions_title",
+        descriptionKey: "game_community_actions_desc",
+        data: {
+            categories: ["Helpful Actions", "Harmful Actions"],
+            items: [
+                { name: "Planting Trees", category: "Helpful Actions" },
+                { name: "Littering in a Park", category: "Harmful Actions" },
+                { name: "Organizing a Cleanup", category: "Helpful Actions" },
+                { name: "Wasting Water", category: "Harmful Actions" },
+                { name: "Using a Bicycle", category: "Helpful Actions" },
+                { name: "Leaving Lights On", category: "Harmful Actions" },
+                { name: "Volunteering for an NGO", category: "Helpful Actions" },
+                { name: "Single-Use Plastics", category: "Harmful Actions" },
+            ]
+        }
     }
 ]
