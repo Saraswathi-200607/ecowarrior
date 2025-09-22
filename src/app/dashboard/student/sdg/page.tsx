@@ -1,7 +1,7 @@
 'use client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useApp } from "@/context/app-context";
-import { Target, Globe, Heart, Leaf, Lightbulb, Droplets, Zap } from "lucide-react";
+import { Target, Globe, Heart, Leaf, Lightbulb, Droplets, Zap, Building } from "lucide-react";
 import Image from "next/image";
 
 const goals = [
