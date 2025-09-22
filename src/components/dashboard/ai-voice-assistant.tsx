@@ -16,7 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useApp } from '@/context/app-context';
 
 export function AIVoiceAssistant() {
-  const { language } = useApp();
+  const { language, t } = useApp();
   const [isOpen, setIsOpen] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -55,16 +55,16 @@ export function AIVoiceAssistant() {
       } catch (err) {
         toast({
           variant: 'destructive',
-          title: 'Microphone Error',
-          description: 'Could not access the microphone. Please check your browser permissions.',
+          title: t('toast_mic_error_title'),
+          description: t('toast_mic_error_desc'),
         });
         console.error('Microphone access denied:', err);
       }
     } else {
        toast({
           variant: 'destructive',
-          title: 'Unsupported Browser',
-          description: 'Your browser does not support the required audio features.',
+          title: t('toast_unsupported_browser_title'),
+          description: t('toast_unsupported_browser_desc'),
         });
     }
   };
@@ -90,8 +90,8 @@ export function AIVoiceAssistant() {
         console.error('AI Voice Assistant error:', error);
         toast({
           variant: 'destructive',
-          title: 'AI Assistant Error',
-          description: 'Could not get a response from the assistant.',
+          title: t('toast_ai_assistant_error_title'),
+          description: t('toast_ai_assistant_error_desc'),
         });
       } finally {
         setIsProcessing(false);
@@ -110,14 +110,14 @@ export function AIVoiceAssistant() {
     <>
       <Button variant="ghost" size="icon" onClick={() => setIsOpen(true)}>
         <Bot className="h-5 w-5" />
-        <span className="sr-only">AI Voice Assistant</span>
+        <span className="sr-only">{t('ai_voice_assistant_tooltip')}</span>
       </Button>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>AI Voice Translator</DialogTitle>
+            <DialogTitle>{t('ai_voice_translator_title')}</DialogTitle>
             <DialogDescription>
-              Tap the mic, ask a question in any language, and I will answer in your selected language.
+              {t('ai_voice_translator_desc')}
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center justify-center gap-6 py-8">
@@ -135,15 +135,15 @@ export function AIVoiceAssistant() {
             </Button>
             <p className="text-sm text-muted-foreground">
               {isProcessing
-                ? 'Translating & Thinking...'
+                ? t('ai_voice_translator_status_processing')
                 : isRecording
-                ? 'Recording... Tap to stop.'
-                : 'Tap to ask a question.'}
+                ? t('ai_voice_translator_status_recording')
+                : t('ai_voice_translator_status_idle')}
             </p>
              {audioUrl && <audio ref={audioRef} src={audioUrl} controls className="w-full mt-4" />}
           </div>
           <DialogFooter>
-             <Button variant="outline" onClick={() => setIsOpen(false)}>Close</Button>
+             <Button variant="outline" onClick={() => setIsOpen(false)}>{t('dialog_close_button')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

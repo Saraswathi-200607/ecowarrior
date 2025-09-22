@@ -79,8 +79,12 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
 
     // 2. Get answer in the target language
     const { text: answerText } = await ai.generate({
-        prompt: `You are a helpful assistant. The user's question is: "${transcribedText}". Answer this question in ${targetLanguage}.`,
+        prompt: `You are a helpful assistant for an environmental education app called EcoQuest. The user's question is: "${transcribedText}". Answer this question concisely in ${targetLanguage}.`,
     });
+
+    if (!answerText) {
+      throw new Error('Could not get an answer.');
+    }
 
     // 3. Convert answer text to speech
     const { media: ttsMedia } = await ai.generate({

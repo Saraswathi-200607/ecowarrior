@@ -11,10 +11,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useApp } from '@/context/app-context';
 import { useRouter } from 'next/navigation';
 
 export function UserNav({ userName }: { userName: string }) {
   const router = useRouter();
+  const { t } = useApp();
 
   const handleLogout = () => {
     localStorage.removeItem('userRole');
@@ -53,12 +55,12 @@ export function UserNav({ userName }: { userName: string }) {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuItem>{t('user_nav_profile')}</DropdownMenuItem>
+          <DropdownMenuItem>{t('user_nav_settings')}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout}>
-          Log out
+          {t('user_nav_logout')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
