@@ -1,174 +1,95 @@
 'use client';
 
-import { useState } from 'react';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Button } from '@/components/ui/button';
-import { useToast } from '@/hooks/use-toast';
-import { CheckCircle2, ClipboardList, PartyPopper, XCircle } from 'lucide-react';
-import { useApp } from '@/context/app-context';
-import type { TranslationKeys } from '@/lib/locales/en.json';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useApp } from "@/context/app-context";
+import { ArrowRight, BookOpen, Recycle, Leaf, Droplet, Wind, Sun, Trash2 } from "lucide-react";
+import Link from "next/link";
+import type { TranslationKeys } from "@/lib/locales/en.json";
 
-type QuizQuestion = {
-  questionKey: TranslationKeys;
-  options: { key: TranslationKeys; value: string }[];
-  correctAnswer: string;
-  explanationKey: TranslationKeys;
-};
-
-type Quiz = {
-  id: string;
+type QuizTopic = {
   titleKey: TranslationKeys;
   descriptionKey: TranslationKeys;
-  questions: QuizQuestion[];
+  icon: React.ElementType;
+  learnTopic: string;
 };
 
-const quizzes: Quiz[] = [
+const quizTopics: QuizTopic[] = [
   {
-    id: 'waste-management',
-    titleKey: 'quiz_waste_management_title',
-    descriptionKey: 'quiz_waste_management_desc',
-    questions: [
-      {
-        questionKey: 'quiz_waste_q1_question',
-        options: [
-          { key: 'quiz_waste_q1_opt1', value: 'a' },
-          { key: 'quiz_waste_q1_opt2', value: 'b' },
-          { key: 'quiz_waste_q1_opt3', value: 'c' },
-          { key: 'quiz_waste_q1_opt4', value: 'd' },
-        ],
-        correctAnswer: 'b',
-        explanationKey: 'quiz_waste_q1_exp',
-      },
-      {
-        questionKey: 'quiz_waste_q2_question',
-        options: [
-          { key: 'quiz_waste_q2_opt1', value: 'a' },
-          { key: 'quiz_waste_q2_opt2', value: 'b' },
-          { key: 'quiz_waste_q2_opt3', value: 'c' },
-          { key: 'quiz_waste_q2_opt4', value: 'd' },
-        ],
-        correctAnswer: 'a',
-        explanationKey: 'quiz_waste_q2_exp',
-      },
-    ],
+    titleKey: "quiz_topic_climate_change_title",
+    descriptionKey: "quiz_topic_climate_change_desc",
+    icon: Wind,
+    learnTopic: "climate change",
   },
   {
-    id: 'renewable-energy',
-    titleKey: 'quiz_renewable_energy_title',
-    descriptionKey: 'quiz_renewable_energy_desc',
-    questions: [
-      {
-        questionKey: 'quiz_energy_q1_question',
-        options: [
-          { key: 'quiz_energy_q1_opt1', value: 'a' },
-          { key: 'quiz_energy_q1_opt2', value: 'b' },
-          { key: 'quiz_energy_q1_opt3', value: 'c' },
-          { key: 'quiz_energy_q1_opt4', value: 'd' },
-        ],
-        correctAnswer: 'c',
-        explanationKey: 'quiz_energy_q1_exp',
-      },
-    ],
+    titleKey: "quiz_topic_recycling_waste_title",
+    descriptionKey: "quiz_topic_recycling_waste_desc",
+    icon: Recycle,
+    learnTopic: "recycling and waste",
+  },
+  {
+    titleKey: "quiz_topic_renewable_energy_title",
+    descriptionKey: "quiz_topic_renewable_energy_desc",
+    icon: Sun,
+    learnTopic: "renewable energy",
+  },
+  {
+    titleKey: "quiz_topic_deforestation_title",
+    descriptionKey: "quiz_topic_deforestation_desc",
+    icon: Leaf,
+    learnTopic: "deforestation",
+  },
+  {
+    titleKey: "quiz_topic_water_conservation_title",
+    descriptionKey: "quiz_topic_water_conservation_desc",
+    icon: Droplet,
+    learnTopic: "water conservation",
+  },
+  {
+    titleKey: "quiz_topic_plastic_pollution_title",
+    descriptionKey: "quiz_topic_plastic_pollution_desc",
+    icon: Trash2,
+    learnTopic: "plastic pollution",
   },
 ];
 
-type QuizStatus = 'unanswered' | 'correct' | 'incorrect';
-
-function QuizCard({ quiz }: { quiz: Quiz }) {
-  const { t } = useApp();
-  const { toast } = useToast();
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
-  const [quizStatus, setQuizStatus] = useState<Record<number, QuizStatus>>({});
-
-  const handleAnswerChange = (questionIndex: number, answer: string) => {
-    setSelectedAnswers((prev) => ({ ...prev, [questionIndex]: answer }));
-  };
-
-  const checkAnswer = (questionIndex: number) => {
-    const question = quiz.questions[questionIndex];
-    const selectedAnswer = selectedAnswers[questionIndex];
-
-    if (selectedAnswer === question.correctAnswer) {
-      setQuizStatus((prev) => ({ ...prev, [questionIndex]: 'correct' }));
-      toast({
-        title: 'Correct!',
-        description: 'Great job!',
-        duration: 2000,
-      });
-    } else {
-      setQuizStatus((prev) => ({ ...prev, [questionIndex]: 'incorrect' }));
-      toast({
-        variant: 'destructive',
-        title: 'Not quite...',
-        description: 'Try again or check the explanation.',
-        duration: 3000,
-      });
-    }
-  };
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2"><PartyPopper /> {t(quiz.titleKey)}</CardTitle>
-        <CardDescription>{t(quiz.descriptionKey)}</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        {quiz.questions.map((q, i) => (
-          <div key={i} className="space-y-4 p-4 border rounded-lg">
-            <p className="font-semibold">Question {i + 1}: {t(q.questionKey)}</p>
-            <RadioGroup
-              onValueChange={(value) => handleAnswerChange(i, value)}
-              value={selectedAnswers[i]}
-              disabled={quizStatus[i] === 'correct'}
-            >
-              {q.options.map((opt, j) => (
-                <div key={j} className="flex items-center space-x-2">
-                  <RadioGroupItem value={opt.value} id={`q${i}-opt${j}`} />
-                  <label htmlFor={`q${i}-opt${j}`}>{t(opt.key)}</label>
-                </div>
-              ))}
-            </RadioGroup>
-            <Button onClick={() => checkAnswer(i)} disabled={!selectedAnswers[i] || quizStatus[i] === 'correct'}>
-              Check Answer
-            </Button>
-            {quizStatus[i] === 'correct' && (
-              <div className="p-3 rounded-md bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 flex items-start gap-3">
-                <CheckCircle2 className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                <div>
-                  <h4 className="font-bold">Correct!</h4>
-                  <p className="text-sm">{t(q.explanationKey)}</p>
-                </div>
-              </div>
-            )}
-            {quizStatus[i] === 'incorrect' && (
-              <div className="p-3 rounded-md bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-200 flex items-start gap-3">
-                <XCircle className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                <div>
-                  <h4 className="font-bold">Not quite...</h4>
-                  <p className="text-sm">Give it another try!</p>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
-      </CardContent>
-    </Card>
-  );
-}
 
 export default function StudentQuizzesPage() {
     const { t } = useApp();
     return (
         <div className="space-y-8">
-            <div className="flex items-center gap-2">
-                <ClipboardList className="h-8 w-8 text-primary" />
-                <h1 className="text-3xl font-bold">{t('nav_student_quizzes')}</h1>
+            <div className="text-center">
+                <h1 className="text-4xl font-bold text-primary flex items-center justify-center gap-3">
+                    <BookOpen className="w-10 h-10" />
+                    AI Quiz Challenge
+                </h1>
+                <p className="mt-2 text-lg text-muted-foreground">
+                    {t('quiz_page_subtitle')}
+                </p>
             </div>
-            <p className="text-muted-foreground">{t('quiz_page_desc')}</p>
-            <div className="space-y-6">
-                {quizzes.map((quiz) => (
-                    <QuizCard key={quiz.id} quiz={quiz} />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {quizTopics.map((topic) => (
+                    <Card key={topic.learnTopic} className="flex flex-col hover:shadow-lg transition-shadow">
+                        <CardHeader className="flex-row items-center gap-4 space-y-0">
+                            <div className="p-3 bg-muted rounded-full">
+                                <topic.icon className="h-6 w-6 text-primary" />
+                            </div>
+                            <div>
+                                <CardTitle className="text-xl">{t(topic.titleKey)}</CardTitle>
+                            </div>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                             <p className="text-muted-foreground text-sm">{t(topic.descriptionKey)}</p>
+                        </CardContent>
+                        <div className="p-6 pt-0">
+                             <Button asChild className="w-full">
+                                <Link href={`/dashboard/student/learn?q=${encodeURIComponent(topic.learnTopic)}`}>
+                                    Start Quiz <ArrowRight className="ml-2 h-4 w-4" />
+                                </Link>
+                            </Button>
+                        </div>
+                    </Card>
                 ))}
             </div>
         </div>
