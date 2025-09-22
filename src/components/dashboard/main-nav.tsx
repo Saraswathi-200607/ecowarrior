@@ -58,14 +58,17 @@ export function MainNav({ role }: { role: Role }) {
       <SidebarMenu>
         {items.map((item) => (
           <SidebarMenuItem key={item.href}>
-            <Link href={item.href} legacyBehavior passHref>
+            <Link href={item.href}>
               <SidebarMenuButton
                 isActive={pathname === item.href || (item.href !== `/dashboard/${role}` && pathname.startsWith(item.href))}
                 tooltip={item.label}
                 className="justify-start"
+                asChild
               >
-                <item.icon className="h-4 w-4" />
-                <span>{item.label}</span>
+                <div>
+                  <item.icon className="h-4 w-4" />
+                  <span>{item.label}</span>
+                </div>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
