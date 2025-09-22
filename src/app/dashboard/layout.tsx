@@ -61,13 +61,8 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="relative min-h-screen">
-       <div 
-        className="absolute inset-0 bg-cover bg-center opacity-20 bg-pan-and-zoom"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1426604966848-d7adac402bff?q=80&w=2070&auto=format&fit=crop')"}}
-        data-ai-hint="rainforest canopy"
-      ></div>
-      <div className="relative">
+    <div className="relative min-h-screen bg-gradient-to-br from-green-50 via-yellow-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+      <div>
         <SidebarProvider>
           <Sidebar>
             <SidebarHeader className="p-4">
