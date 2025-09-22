@@ -3,10 +3,18 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Award, BookCheck, Users, TrendingUp } from "lucide-react";
-import Image from 'next/image';
 import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
 import { useApp } from "@/context/app-context";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
+
+
+const weeklyData = [
+  { week: "Week 1", tasks: 3, points: 350 },
+  { week: "Week 2", tasks: 5, points: 550 },
+  { week: "Week 3", tasks: 2, points: 200 },
+  { week: "Week 4", tasks: 4, points: 400 },
+];
 
 export default function StudentDashboardPage() {
   const { t } = useApp();
@@ -67,47 +75,32 @@ export default function StudentDashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2">
-        <Card className="flex flex-col">
-            <CardHeader>
-                <CardTitle>{t('student_dashboard_learn_waste_title')}</CardTitle>
-                <CardDescription>{t('student_dashboard_learn_waste_desc')}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow">
-                <div className="aspect-video overflow-hidden rounded-lg">
-                    <Image src="https://picsum.photos/seed/101/600/400" alt="Waste Segregation" width={600} height={400} className="object-cover w-full h-full" data-ai-hint="waste segregation" />
-                </div>
-                <p className="mt-4 text-sm text-muted-foreground">
-                    {t('student_dashboard_learn_waste_text')}
-                </p>
-            </CardContent>
-            <CardFooter>
-                <Button asChild>
-                    <Link href="/dashboard/student/learn?q=waste%20segregation">{t('student_dashboard_start_lesson_button')}</Link>
-                </Button>
-            </CardFooter>
-        </Card>
-
-        <Card className="flex flex-col">
-            <CardHeader>
-                <CardTitle>{t('student_dashboard_learn_trees_title')}</CardTitle>
-                <CardDescription>{t('student_dashboard_learn_trees_desc')}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow">
-                 <div className="aspect-video overflow-hidden rounded-lg">
-                    <Image src="https://picsum.photos/seed/102/600/400" alt="Planting a tree" width={600} height={400} className="object-cover w-full h-full" data-ai-hint="tree planting" />
-                </div>
-                <p className="mt-4 text-sm text-muted-foreground">
-                    {t('student_dashboard_learn_trees_text')}
-                </p>
-            </CardContent>
-            <CardFooter>
-                 <Button asChild>
-                    <Link href="/dashboard/student/learn?q=why%20trees%20matter">{t('student_dashboard_start_lesson_button')}</Link>
-                </Button>
-            </CardFooter>
-        </Card>
-      </div>
+       <Card>
+        <CardHeader>
+          <CardTitle>{t('student_dashboard_weekly_performance_title')}</CardTitle>
+          <CardDescription>{t('student_dashboard_weekly_performance_desc')}</CardDescription>
+        </CardHeader>
+        <CardContent className="pl-2">
+          <ResponsiveContainer width="100%" height={350}>
+            <BarChart data={weeklyData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="week" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis yAxisId="left" orientation="left" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--primary))" fontSize={12} tickLine={false} axisLine={false} />
+              <Tooltip
+                contentStyle={{ 
+                    backgroundColor: "hsl(var(--background))",
+                    borderColor: "hsl(var(--border))",
+                    borderRadius: "var(--radius)"
+                }}
+              />
+              <Legend iconType="circle" />
+              <Bar yAxisId="left" dataKey="tasks" name="Tasks Completed" fill="hsl(var(--secondary-foreground))" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="right" dataKey="points" name="Points Obtained" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
 
        <Card>
           <CardHeader>

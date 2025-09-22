@@ -75,6 +75,8 @@
   "student_dashboard_new_task_desc": "Complete the \"Home Waste Audit\" task and earn 100 eco-points.",
   "student_dashboard_new_task_text": "Analyze your household waste for a day. Separate it into categories and upload a photo of your sorted waste. Let's see how you do!",
   "student_dashboard_new_task_button": "Go to Tasks",
+  "student_dashboard_weekly_performance_title": "Weekly Performance",
+  "student_dashboard_weekly_performance_desc": "A summary of your tasks and points over the last 4 weeks.",
   "badges_title": "Your Badges",
   "badge_recycler": "Recycler",
   "badge_tree_planter": "Tree Planter",
