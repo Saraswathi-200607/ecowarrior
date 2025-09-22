@@ -74,7 +74,7 @@ export function LearningContent() {
              toast({
                 variant: 'destructive',
                 title: 'Video Generation Failed',
-                description: 'Sorry, I couldn\'t create the video. Please try again later.',
+                description: 'Sorry, I couldn\'t create the video. This feature may require a billing-enabled account.',
              });
         } finally {
             setIsVideoGenerating(false);
@@ -242,3 +242,5 @@ export function LearningContent() {
         </div>
     );
 }
+
+    
