@@ -16,6 +16,7 @@ import {
   Handshake,
   Share2,
   Gamepad2,
+  Lightbulb,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -24,6 +25,7 @@ type Role = 'student' | 'teacher' | 'ngo';
 
 const studentNav = [
   { href: '/dashboard/student', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/student/learn', label: 'Learn', icon: Lightbulb },
   { href: '/dashboard/student/tasks', label: 'Tasks', icon: BookCheck },
   { href: '/dashboard/student/quizzes', label: 'Quizzes', icon: ClipboardList },
   { href: '/dashboard/student/badges', label: 'Badges', icon: Award },

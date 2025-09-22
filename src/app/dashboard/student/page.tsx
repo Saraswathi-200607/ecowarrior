@@ -77,7 +77,9 @@ export default function StudentDashboardPage() {
                 </p>
             </CardContent>
             <CardFooter>
-                <Button>Watch Video</Button>
+                <Button asChild>
+                    <Link href="/dashboard/student/learn?q=waste%20segregation">Start Lesson</Link>
+                </Button>
             </CardFooter>
         </Card>
 
@@ -95,7 +97,9 @@ export default function StudentDashboardPage() {
                 </p>
             </CardContent>
             <CardFooter>
-                <Button>Start Lesson</Button>
+                 <Button asChild>
+                    <Link href="/dashboard/student/learn?q=why%20trees%20matter">Start Lesson</Link>
+                </Button>
             </CardFooter>
         </Card>
       </div>
