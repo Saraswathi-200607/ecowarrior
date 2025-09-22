@@ -19,6 +19,7 @@ import {
   Lightbulb,
   Target,
   Bot,
+  Flame,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -33,6 +34,10 @@ type NavItem = {
   icon: React.ElementType;
 }
 
+const sharedNav: NavItem[] = [
+    { href: '/dashboard/community', labelKey: 'nav_community_hub', icon: Flame },
+];
+
 const studentNav: NavItem[] = [
   { href: '/dashboard/student', labelKey: 'nav_student_dashboard', icon: LayoutDashboard },
   { href: '/dashboard/student/learn', labelKey: 'nav_student_learn', icon: Lightbulb },
@@ -42,6 +47,7 @@ const studentNav: NavItem[] = [
   { href: '/dashboard/student/eco-bot', labelKey: 'nav_student_ecobot', icon: Bot },
   { href: '/dashboard/student/games', labelKey: 'nav_student_games', icon: Gamepad2 },
   { href: '/dashboard/student/sdg', labelKey: 'nav_student_sdg', icon: Target },
+  ...sharedNav
 ];
 
 const teacherNav: NavItem[] = [
@@ -49,6 +55,7 @@ const teacherNav: NavItem[] = [
   { href: '/dashboard/teacher/tasks', labelKey: 'nav_teacher_task_tracking', icon: ClipboardList },
   { href: '/dashboard/teacher/leaderboard', labelKey: 'nav_teacher_leaderboard', icon: Award },
   { href: '/dashboard/teacher/assign-tasks', labelKey: 'nav_teacher_assign_tasks', icon: UserCheck },
+  ...sharedNav
 ];
 
 const ngoNav: NavItem[] = [
@@ -57,6 +64,7 @@ const ngoNav: NavItem[] = [
   { href: '/dashboard/ngo/assign-tasks', labelKey: 'nav_ngo_assign_tasks', icon: Handshake },
   { href: '/dashboard/ngo/appreciate', labelKey: 'nav_ngo_appreciate', icon: Award },
   { href: '/dashboard/ngo/share', labelKey: 'nav_ngo_share', icon: Share2 },
+  ...sharedNav
 ];
 
 const navItems: Record<Role, NavItem[]> = {
