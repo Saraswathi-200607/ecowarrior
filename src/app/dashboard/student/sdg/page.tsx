@@ -1,18 +1,18 @@
 'use client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useApp } from "@/context/app-context";
-import { Target, Globe, Heart, Leaf, Lightbulb, Droplets, Zap, Building } from "lucide-react";
+import { Target } from "lucide-react";
 import Image from "next/image";
 
 const goals = [
-  { id: 1, title: 'No Poverty', icon: Globe },
-  { id: 6, title: 'Clean Water and Sanitation', icon: Droplets },
-  { id: 7, title: 'Affordable and Clean Energy', icon: Zap },
-  { id: 11, title: 'Sustainable Cities and Communities', icon: Building },
-  { id: 12, title: 'Responsible Consumption and Production', icon: Heart },
-  { id: 13, title: 'Climate Action', icon: Globe },
-  { id: 14, title: 'Life Below Water', icon: Droplets },
-  { id: 15, title: 'Life on Land', icon: Leaf },
+  { id: 1, title: 'No Poverty', imageUrl: 'https://picsum.photos/seed/sdg1/200/200', imageHint: "community help" },
+  { id: 6, title: 'Clean Water and Sanitation', imageUrl: 'https://picsum.photos/seed/sdg6/200/200', imageHint: "clean water" },
+  { id: 7, title: 'Affordable and Clean Energy', imageUrl: 'https://picsum.photos/seed/sdg7/200/200', imageHint: "solar panels" },
+  { id: 11, title: 'Sustainable Cities and Communities', imageUrl: 'https://picsum.photos/seed/sdg11/200/200', imageHint: "sustainable city" },
+  { id: 12, title: 'Responsible Consumption and Production', imageUrl: 'https://picsum.photos/seed/sdg12/200/200', imageHint: "recycling bins" },
+  { id: 13, title: 'Climate Action', imageUrl: 'https://picsum.photos/seed/sdg13/200/200', imageHint: "earth protest" },
+  { id: 14, title: 'Life Below Water', imageUrl: 'https://picsum.photos/seed/sdg14/200/200', imageHint: "coral reef" },
+  { id: 15, title: 'Life on Land', imageUrl: 'https://picsum.photos/seed/sdg15/200/200', imageHint: "forest trees" },
 ];
 
 export default function SDGPage() {
@@ -32,15 +32,25 @@ export default function SDGPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Focus Goals for Eco Journey</CardTitle>
-          <CardDescription>We focus on the SDGs most directly related to environmental action.</CardDescription>
+          <CardTitle>{t('sdg_focus_title')}</CardTitle>
+          <CardDescription>{t('sdg_focus_desc')}</CardDescription>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {goals.map((goal) => (
-            <Card key={goal.id} className="text-center p-4 flex flex-col items-center justify-center hover:bg-accent/20 transition-colors">
-              <goal.icon className="h-10 w-10 text-accent mb-3" />
-              <p className="font-semibold text-sm">Goal {goal.id}</p>
-              <p className="text-xs text-muted-foreground">{goal.title}</p>
+            <Card key={goal.id} className="text-center p-0 overflow-hidden hover:shadow-lg transition-shadow">
+               <div className="relative aspect-square">
+                <Image 
+                    src={goal.imageUrl}
+                    alt={`SDG ${goal.id}: ${goal.title}`}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={goal.imageHint}
+                />
+               </div>
+               <div className="p-3">
+                <p className="font-semibold text-sm">Goal {goal.id}</p>
+                <p className="text-xs text-muted-foreground">{goal.title}</p>
+               </div>
             </Card>
           ))}
         </CardContent>
@@ -48,15 +58,15 @@ export default function SDGPage() {
       
        <Card>
         <CardHeader>
-            <CardTitle>What are the SDGs?</CardTitle>
+            <CardTitle>{t('sdg_what_are_sdgs_title')}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col md:flex-row items-center gap-6">
             <div className="md:w-2/3 space-y-4">
                  <p className="text-base text-muted-foreground">
-                    The Sustainable Development Goals (SDGs), also known as the Global Goals, were adopted by the United Nations in 2015 as a universal call to action to end poverty, protect the planet, and ensure that by 2030 all people enjoy peace and prosperity.
+                    {t('sdg_what_are_sdgs_p1')}
                 </p>
                 <p className="text-base text-muted-foreground">
-                    The 17 SDGs are integrated—they recognize that action in one area will affect outcomes in others, and that development must balance social, economic and environmental sustainability. Through the pledge to Leave No One Behind, countries have committed to fast-track progress for those furthest behind first.
+                    {t('sdg_what_are_sdgs_p2')}
                 </p>
             </div>
             <div className="md:w-1/3">

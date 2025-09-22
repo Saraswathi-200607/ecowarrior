@@ -33,8 +33,9 @@ const SortingGameSchema = z.object({
 });
 
 const GenerateLearningContentOutputSchema = z.object({
-  explanation: z.string().describe("A detailed but easy-to-understand explanation of the topic, suitable for a 12-14 year old student."),
-  animatedVideoIdea: z.string().describe("A concept for a short (less than 2 minute) animated video to explain the topic visually. Describe the key scenes and narration."),
+  explanation: z.string().describe("A detailed but easy-to-understand explanation of the topic, formatted with paragraphs separated by double newlines for readability. Suitable for a 12-14 year old student."),
+  imageUrl: z.string().url().describe("The URL of a relevant image for the topic from `picsum.photos`."),
+  imageHint: z.string().describe("One or two keywords for the generated image for AI hint purposes."),
   quiz: z.array(QuizQuestionSchema).describe("An array of 3 multiple-choice questions to test the user's knowledge on the topic."),
   game: SortingGameSchema.describe("A simple sorting game concept related to the topic."),
 });
@@ -61,10 +62,11 @@ const generateLearningContentFlow = ai.defineFlow(
       The user wants to learn about the following topic: "${topic}"
       
       Please generate the following content based on this topic:
-      1.  **Explanation**: A detailed but simple explanation of the topic.
-      2.  **Animated Video Idea**: A creative concept for a short animated video.
-      3.  **Quiz**: Three multiple-choice questions with clear options, a correct answer, and a brief explanation for each.
-      4.  **Game**: A simple and fun sorting game. It must have a title, description, a list of 2-4 categories, and a list of 6-8 items that belong to those categories. For example, for 'waste management', categories could be 'Recyclable', 'Organic', 'Landfill'. Items would be things like 'Plastic Bottle' (Recyclable).
+      1.  **Explanation**: A detailed but simple explanation of the topic. Format the explanation into multiple paragraphs, separated by double newlines, to make it easy to read.
+      2.  **Image**: Provide a relevant image URL using picsum.photos. The format should be https://picsum.photos/seed/{a-word-related-to-the-topic}/600/400.
+      3.  **Image Hint**: Provide one or two keywords for the generated image that can be used for AI hints.
+      4.  **Quiz**: Three multiple-choice questions with clear options, a correct answer, and a brief explanation for each.
+      5.  **Game**: A simple and fun sorting game. It must have a title, description, a list of 2-4 categories, and a list of 6-8 items that belong to those categories. For example, for 'waste management', categories could be 'Recyclable', 'Organic', 'Landfill'. Items would be things like 'Plastic Bottle' (Recyclable).
       
       Your response must be in the structured JSON format defined.`,
     });
