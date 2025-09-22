@@ -1,9 +1,10 @@
+
 {
   "login_welcome": "Welcome Back!",
   "login_description": "Enter your credentials to access your dashboard.",
   "login_signup_prompt": "Don't have an account?",
   "login_signup_link": "Sign up",
-  "signup_welcome": "Join EcoQuest",
+  "signup_welcome": "Join Eco Journey",
   "signup_description": "Create an account to start your eco-friendly journey.",
   "signup_login_prompt": "Already have an account?",
   "signup_login_link": "Log in",
@@ -110,6 +111,8 @@
   "game_water_usage_desc": "Sort these actions into 'Water Saving' or 'Water Wasting'.",
   "game_community_actions_title": "Community Actions",
   "game_community_actions_desc": "Decide if these actions are helpful or harmful to the environment.",
+  "game_recycling_actions_title": "Reduce, Reuse, Recycle",
+  "game_recycling_actions_desc": "Sort these actions into the correct 'R' category.",
   "sdg_page_title": "Sustainable Development Goals",
   "sdg_page_description": "Learn about the 17 SDGs and how they relate to our environment.",
   "learn_page_title": "Explore & Learn",

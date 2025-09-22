@@ -1,9 +1,10 @@
+
 {
   "login_welcome": "ਜੀ ਆਇਆਂ ਨੂੰ!",
   "login_description": "ਆਪਣੇ ਡੈਸ਼ਬੋਰਡ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਆਪਣੇ ਪ੍ਰਮਾਣ ਪੱਤਰ ਦਾਖਲ ਕਰੋ।",
   "login_signup_prompt": "ਖਾਤਾ ਨਹੀਂ ਹੈ?",
   "login_signup_link": "ਸਾਈਨ ਅੱਪ ਕਰੋ",
-  "signup_welcome": "ਈਕੋਕੁਐਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
+  "signup_welcome": "ਈਕੋ ਜਰਨੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
   "signup_description": "ਆਪਣੀ ਵਾਤਾਵਰਣ-ਪੱਖੀ ਯਾਤਰਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇੱਕ ਖਾਤਾ ਬਣਾਓ।",
   "signup_login_prompt": "ਪਹਿਲਾਂ ਤੋਂ ਹੀ ਖਾਤਾ ਹੈ?",
   "signup_login_link": "ਲਾਗਿਨ ਕਰੋ",
@@ -110,6 +111,8 @@
   "game_water_usage_desc": "ਇਹਨਾਂ ਕਿਰਿਆਵਾਂ ਨੂੰ 'ਪਾਣੀ ਦੀ ਬੱਚਤ' ਜਾਂ 'ਪਾਣੀ ਦੀ ਬਰਬਾਦੀ' ਵਿੱਚ ਛਾਂਟੋ।",
   "game_community_actions_title": "ਕਮਿਊਨਿਟੀ ਐਕਸ਼ਨਜ਼",
   "game_community_actions_desc": "ਫੈਸਲਾ ਕਰੋ ਕਿ ਕੀ ਇਹ ਕਾਰਵਾਈਆਂ ਵਾਤਾਵਰਣ ਲਈ ਮਦਦਗਾਰ ਹਨ ਜਾਂ ਨੁਕਸਾਨਦੇਹ।",
+  "game_recycling_actions_title": "ਘਟਾਓ, ਮੁੜ ਵਰਤੋਂ, ਰੀਸਾਈਕਲ ਕਰੋ",
+  "game_recycling_actions_desc": "ਇਹਨਾਂ ਕਿਰਿਆਵਾਂ ਨੂੰ ਸਹੀ 'R' ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਛਾਂਟੋ।",
   "sdg_page_title": "ਟਿਕਾਊ ਵਿਕਾਸ ਟੀਚੇ",
   "sdg_page_description": "17 SDGs ਅਤੇ ਉਹ ਸਾਡੇ ਵਾਤਾਵਰਣ ਨਾਲ ਕਿਵੇਂ ਸਬੰਧਤ ਹਨ ਬਾਰੇ ਜਾਣੋ।",
   "learn_page_title": "ਪੜਚੋਲ ਕਰੋ ਅਤੇ ਸਿੱਖੋ",

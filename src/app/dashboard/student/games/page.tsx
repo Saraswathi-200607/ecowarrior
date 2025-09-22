@@ -20,7 +20,7 @@ export default function StudentGamesPage() {
       <Card>
         <CardContent className="p-6">
           <Tabs defaultValue={games[0].id}>
-            <TabsList className="grid w-full grid-cols-1 md:grid-cols-5">
+            <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
               {games.map((game) => (
                 <TabsTrigger key={game.id} value={game.id}>{t(game.titleKey)}</TabsTrigger>
               ))}

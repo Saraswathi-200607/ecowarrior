@@ -89,6 +89,24 @@ export const games: Game[] = [
         }
     },
     {
+        id: "recycling-actions",
+        titleKey: "game_recycling_actions_title",
+        descriptionKey: "game_recycling_actions_desc",
+        data: {
+            categories: ["Reduce", "Reuse", "Recycle"],
+            items: [
+                { name: "Using a cloth bag", category: "Reuse" },
+                { name: "Turning off lights", category: "Reduce" },
+                { name: "Crushing cans", category: "Recycle" },
+                { name: "Refilling a water bottle", category: "Reuse" },
+                { name: "Taking shorter showers", category: "Reduce" },
+                { name: "Sorting paper from plastic", category: "Recycle" },
+                { name: "Donating old clothes", category: "Reuse" },
+                { name: "Buying products with less packaging", category: "Reduce" },
+            ]
+        }
+    },
+    {
         id: "community-actions",
         titleKey: "game_community_actions_title",
         descriptionKey: "game_community_actions_desc",
