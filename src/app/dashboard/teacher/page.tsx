@@ -9,6 +9,8 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Activity, Users } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
 
 const students = [
   { name: "Ananya Sharma", class: "8th A", points: 1250, tasks: 12, rank: 3 },
@@ -20,11 +22,36 @@ const students = [
   { name: "Meera Iyer", class: "8th A", points: 1150, tasks: 11, rank: 4 },
 ];
 
+const totalStudents = students.length;
+
 export default function TeacherDashboardPage() {
     return (
         <div className="space-y-8">
             <h1 className="text-3xl font-bold">Student Status</h1>
             <p className="text-muted-foreground">Overview of your students&apos; performance in Eco Journey.</p>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Total Students</CardTitle>
+                    <Users className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">{totalStudents}</div>
+                    <p className="text-xs text-muted-foreground">in classes 8A & 8B</p>
+                  </CardContent>
+                </Card>
+                 <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Weekly Student Activity</CardTitle>
+                    <Activity className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">86%</div>
+                     <Progress value={86} className="mt-2 h-2" />
+                  </CardContent>
+                </Card>
+            </div>
             
             <Card>
               <CardHeader>
