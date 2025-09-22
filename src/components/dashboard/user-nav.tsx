@@ -12,6 +12,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useApp } from '@/context/app-context';
+import { Flame } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export function UserNav({ userName }: { userName: string }) {
@@ -56,6 +58,12 @@ export function UserNav({ userName }: { userName: string }) {
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>{t('user_nav_profile')}</DropdownMenuItem>
+          <DropdownMenuItem asChild>
+             <Link href="/dashboard/community">
+                <Flame className="mr-2 h-4 w-4" />
+                {t('nav_community_hub')}
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem>{t('user_nav_settings')}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
