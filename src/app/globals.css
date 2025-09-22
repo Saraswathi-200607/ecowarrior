@@ -29,13 +29,13 @@
     --chart-3: 43.8 95.5% 58.8%;
     --chart-4: 12 85% 60%;
     --chart-5: 290 85% 60%;
-    --sidebar-background: 142 80% 25%; /* Deeper Light Green */
-    --sidebar-foreground: 142 76% 98%;
-    --sidebar-primary: 142 76% 45%;
+    --sidebar-background: 142 90% 96%; /* Very Light Green */
+    --sidebar-foreground: 142 80% 20%;
+    --sidebar-primary: 142 76% 40%;
     --sidebar-primary-foreground: 142 76% 98%;
-    --sidebar-accent: 142 80% 30%;
-    --sidebar-accent-foreground: 142 76% 98%;
-    --sidebar-border: 142 80% 30%;
+    --sidebar-accent: 142 80% 90%;
+    --sidebar-accent-foreground: 142 80% 15%;
+    --sidebar-border: 142 80% 90%;
     --sidebar-ring: 142 76% 45%;
   }
 
@@ -59,13 +59,13 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 142 60% 55%;
-    --sidebar-background: 220 20% 12%;
-    --sidebar-foreground: 210 40% 98%;
+    --sidebar-background: 142 80% 15%; /* Dark Green */
+    --sidebar-foreground: 142 60% 90%;
     --sidebar-primary: 142 60% 55%;
     --sidebar-primary-foreground: 142 80% 10%;
-    --sidebar-accent: 217.2 32.6% 22.5%;
-    --sidebar-accent-foreground: 142 60% 90%;
-    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-accent: 142 80% 20%;
+    --sidebar-accent-foreground: 142 60% 95%;
+    --sidebar-border: 142 80% 20%;
     --sidebar-ring: 142 60% 55%;
   }
 }
