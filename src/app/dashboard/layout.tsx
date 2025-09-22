@@ -42,13 +42,12 @@ export default function DashboardLayout({
     }
     
     if (!storedRole || !storedName || (currentRole && storedRole !== currentRole)) {
-      // If role in URL doesn't match stored role, or no auth info, redirect to login
       router.replace('/login');
       return;
     }
 
     setRole(storedRole);
-    setUserName(storedName);
+    setUserName(storedName || '');
 
   }, [pathname, router]);
 
@@ -61,7 +60,7 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen w-full">
+    <div className="min-h-screen w-full bg-background">
       <SidebarProvider>
         <Sidebar>
           <SidebarHeader className="p-4">

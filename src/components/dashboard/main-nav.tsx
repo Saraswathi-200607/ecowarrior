@@ -21,12 +21,13 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useApp } from '@/context/app-context';
+import type { TranslationKeys } from '@/lib/locales/en.json';
 
 type Role = 'student' | 'teacher' | 'ngo';
 
 type NavItem = {
   href: string;
-  labelKey: any; // Using `any` for simplicity with `t` function
+  labelKey: TranslationKeys;
   icon: React.ElementType;
 }
 
