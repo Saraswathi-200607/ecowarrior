@@ -24,7 +24,7 @@ export default function TeacherDashboardPage() {
     return (
         <div className="space-y-8">
             <h1 className="text-3xl font-bold">Student Status</h1>
-            <p className="text-muted-foreground">Overview of your students&apos; performance in EcoQuest.</p>
+            <p className="text-muted-foreground">Overview of your students&apos; performance in Eco Journey.</p>
             
             <Card>
               <CardHeader>

@@ -49,7 +49,7 @@ export function UserNav({ userName }: { userName: string }) {
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium leading-none capitalize">{userName}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              {userName.toLowerCase().replace(' ', '.')}@ecoquest.com
+              {userName.toLowerCase().replace(' ', '.')}@ecojourney.com
             </p>
           </div>
         </DropdownMenuLabel>
