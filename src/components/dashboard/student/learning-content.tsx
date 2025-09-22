@@ -64,17 +64,27 @@ export function LearningContent() {
         setVideoUrl(null);
         try {
             const result = await generateVideo({ prompt: `Create a short, engaging animated video for students about ${topic}. The key points are: ${content.explanation.substring(0, 500)}` });
-            setVideoUrl(result.videoDataUri);
-            toast({
-                title: 'Video Ready!',
-                description: 'Your animated video has been generated.',
-            });
+            
+            if (result.videoDataUri) {
+                setVideoUrl(result.videoDataUri);
+                toast({
+                    title: 'Video Ready!',
+                    description: 'Your animated video has been generated.',
+                });
+            } else {
+                 toast({
+                    variant: 'destructive',
+                    title: 'Video Generation Failed',
+                    description: 'This feature requires a billing-enabled Google Cloud account. Please check your project setup.',
+                    duration: 8000,
+                 });
+            }
         } catch (err) {
              console.error("Failed to generate video:", err);
              toast({
                 variant: 'destructive',
                 title: 'Video Generation Failed',
-                description: 'Sorry, I couldn\'t create the video. This feature may require a billing-enabled account.',
+                description: 'An unexpected error occurred while creating the video.',
              });
         } finally {
             setIsVideoGenerating(false);
@@ -242,5 +252,3 @@ export function LearningContent() {
         </div>
     );
 }
-
-    
