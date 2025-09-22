@@ -29,6 +29,7 @@
   "nav_student_games": "Games",
   "nav_student_sdg": "SDG Goals",
   "nav_student_ecobot": "EcoBot",
+  "nav_student_local_action": "Local Action Plan",
   "nav_teacher_status": "Student Status",
   "nav_teacher_task_tracking": "Task Tracking",
   "nav_teacher_leaderboard": "Top Students",
@@ -152,5 +153,22 @@
   "ecobot_placeholder": "e.g., Why is the ocean salty?",
   "ecobot_ask_button": "Ask EcoBot",
   "ecobot_thinking": "EcoBot is thinking...",
-  "ecobot_initial_message": "Hello! I'm EcoBot. What environmental topic are you curious about today?"
+  "ecobot_initial_message": "Hello! I'm EcoBot. What environmental topic are you curious about today?",
+  "local_action_title": "Local Action Plan",
+  "local_action_subtitle": "Identify local environmental issues and propose solutions.",
+  "local_action_scan_button": "Scan My Area for Issues",
+  "local_action_scanning": "Scanning for environmental hotspots...",
+  "local_action_hotspots_found": "Pollution Hotspots Identified!",
+  "local_action_hotspot_desc": "Click on a hotspot to learn more and propose a solution.",
+  "local_action_river_pollution_title": "River Contamination",
+  "local_action_river_pollution_desc": "Industrial waste is being dumped into the nearby river.",
+  "local_action_illegal_dumping_title": "Illegal Garbage Dumping",
+  "local_action_illegal_dumping_desc": "Waste is being illegally dumped in a vacant lot.",
+  "local_action_air_pollution_title": "High Air Pollution",
+  "local_action_air_pollution_desc": "Vehicle emissions are causing smog in the city center.",
+  "local_action_your_plan_title": "Your Preventive Measures",
+  "local_action_plan_placeholder": "Describe your ideas to solve this issue. For example: 'Organize a community cleanup drive', 'Start a petition to the local council'...",
+  "local_action_save_plan_button": "Save Action Plan",
+  "local_action_plan_saved_toast": "Your action plan has been saved!"
 }
+

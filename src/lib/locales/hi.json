@@ -29,6 +29,7 @@
   "nav_student_games": "खेल",
   "nav_student_sdg": "एसडीजी लक्ष्य",
   "nav_student_ecobot": "इकोबॉट",
+  "nav_student_local_action": "स्थानीय कार्य योजना",
   "nav_teacher_status": "छात्र स्थिति",
   "nav_teacher_task_tracking": "कार्य ट्रैकिंग",
   "nav_teacher_leaderboard": "शीर्ष छात्र",
@@ -152,5 +153,22 @@
   "ecobot_placeholder": "जैसे, समुद्र नमकीन क्यों है?",
   "ecobot_ask_button": "इकोबॉट से पूछें",
   "ecobot_thinking": "इकोबॉट सोच रहा है...",
-  "ecobot_initial_message": "नमस्ते! मैं इकोबॉट हूँ। आज आप किस पर्यावरणीय विषय के बारे में उत्सुक हैं?"
+  "ecobot_initial_message": "नमस्ते! मैं इकोबॉट हूँ। आज आप किस पर्यावरणीय विषय के बारे में उत्सुक हैं?",
+  "local_action_title": "स्थानीय कार्य योजना",
+  "local_action_subtitle": "स्थानीय पर्यावरणीय मुद्दों की पहचान करें और समाधान प्रस्तावित करें।",
+  "local_action_scan_button": "मुद्दों के लिए मेरे क्षेत्र को स्कैन करें",
+  "local_action_scanning": "पर्यावरणीय हॉटस्पॉट के लिए स्कैनिंग...",
+  "local_action_hotspots_found": "प्रदूषण हॉटस्पॉट की पहचान!",
+  "local_action_hotspot_desc": "अधिक जानने और समाधान प्रस्तावित करने के लिए हॉटस्पॉट पर क्लिक करें।",
+  "local_action_river_pollution_title": "नदी का प्रदूषण",
+  "local_action_river_pollution_desc": "औद्योगिक कचरा पास की नदी में डाला जा रहा है।",
+  "local_action_illegal_dumping_title": "अवैध कचरा डंपिंग",
+  "local_action_illegal_dumping_desc": "एक खाली भूखंड में अवैध रूप से कचरा डाला जा रहा है।",
+  "local_action_air_pollution_title": "उच्च वायु प्रदूषण",
+  "local_action_air_pollution_desc": "शहर के केंद्र में वाहनों के उत्सर्जन से स्मॉग हो रहा है।",
+  "local_action_your_plan_title": "आपके निवारक उपाय",
+  "local_action_plan_placeholder": "इस मुद्दे को हल करने के लिए अपने विचार बताएं। उदाहरण के लिए: 'एक सामुदायिक सफाई अभियान आयोजित करें', 'स्थानीय परिषद को एक याचिका शुरू करें'...",
+  "local_action_save_plan_button": "कार्य योजना सहेजें",
+  "local_action_plan_saved_toast": "आपकी कार्य योजना सहेज ली गई है!"
 }
+

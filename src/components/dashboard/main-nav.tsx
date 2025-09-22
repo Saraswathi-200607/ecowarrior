@@ -19,6 +19,7 @@ import {
   Lightbulb,
   Target,
   Bot,
+  MapPin,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -41,6 +42,7 @@ const studentNav: NavItem[] = [
   { href: '/dashboard/student/badges', labelKey: 'nav_student_badges', icon: Award },
   { href: '/dashboard/student/eco-bot', labelKey: 'nav_student_ecobot', icon: Bot },
   { href: '/dashboard/student/games', labelKey: 'nav_student_games', icon: Gamepad2 },
+  { href: '/dashboard/student/local-action', labelKey: 'nav_student_local_action', icon: MapPin },
   { href: '/dashboard/student/sdg', labelKey: 'nav_student_sdg', icon: Target },
 ];
 
@@ -87,6 +89,18 @@ export function MainNav({ role }: { role: Role }) {
             </Link>
           </SidebarMenuItem>
         ))}
+         <SidebarMenuItem>
+            <Link href="/dashboard/community">
+                <SidebarMenuButton
+                    isActive={pathname === '/dashboard/community'}
+                    tooltip={t('nav_community_hub')}
+                    className="justify-start"
+                >
+                    <Users className="h-4 w-4" />
+                    <span>{t('nav_community_hub')}</span>
+                </SidebarMenuButton>
+            </Link>
+        </SidebarMenuItem>
       </SidebarMenu>
     </nav>
   );
