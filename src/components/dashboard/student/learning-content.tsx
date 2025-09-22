@@ -1,7 +1,6 @@
 'use client';
 
 import { generateLearningContent, GenerateLearningContentOutput } from "@/ai/flows/generate-learning-content";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -9,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { CheckCircle2, Gamepad2, Loader2, PartyPopper, Sparkles, Video, XCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { SortingGame } from "./sorting-game";
 
 type QuizStatus = 'unanswered' | 'correct' | 'incorrect';
 
@@ -113,37 +113,31 @@ export function LearningContent() {
                 </CardContent>
             </Card>
 
-            <div className="grid md:grid-cols-2 gap-8">
-                {/* Animated Video Section */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><Video /> Animated Video Idea</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground italic">{content.animatedVideoIdea}</p>
-                    </CardContent>
-                     <CardFooter>
-                        <Button variant="outline" disabled>
-                            Watch Animation (Coming Soon)
-                        </Button>
-                    </CardFooter>
-                </Card>
-                {/* Game Section */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><Gamepad2 /> Eco-Game Concept</CardTitle>
-                         <CardDescription>{content.game.title}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground">{content.game.description}</p>
-                    </CardContent>
-                     <CardFooter>
-                        <Button variant="outline" disabled>
-                            Play Game (Coming Soon)
-                        </Button>
-                    </CardFooter>
-                </Card>
-            </div>
+             {/* Animated Video Section */}
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Video /> Animated Video Idea</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground italic">{content.animatedVideoIdea}</p>
+                </CardContent>
+                    <CardFooter>
+                    <Button variant="outline" disabled>
+                        Watch Animation (Coming Soon)
+                    </Button>
+                </CardFooter>
+            </Card>
+            
+            {/* Game Section */}
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Gamepad2 /> Eco-Game: {content.game.title}</CardTitle>
+                        <CardDescription>{content.game.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                   <SortingGame gameData={content.game} />
+                </CardContent>
+            </Card>
 
             {/* Quiz Section */}
             <Card>

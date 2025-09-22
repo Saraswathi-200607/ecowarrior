@@ -8,7 +8,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 
 const GenerateLearningContentInputSchema = z.object({
   topic: z.string().describe('The environmental topic to learn about.'),
@@ -22,14 +22,21 @@ const QuizQuestionSchema = z.object({
     explanation: z.string().describe('A brief explanation of why the answer is correct.'),
 });
 
+const SortingGameSchema = z.object({
+  title: z.string().describe("The title of a simple, fun web game to reinforce the learning."),
+  description: z.string().describe("A brief description of how the game works."),
+  categories: z.array(z.string()).describe("An array of 2 to 4 category names for the sorting game (e.g., 'Recyclable', 'Organic')."),
+  items: z.array(z.object({
+    name: z.string().describe("The name of an item to be sorted."),
+    category: z.string().describe("The correct category this item belongs to. Must be one of the specified categories."),
+  })).describe("An array of 6 to 8 items to be sorted into the categories."),
+});
+
 const GenerateLearningContentOutputSchema = z.object({
   explanation: z.string().describe("A detailed but easy-to-understand explanation of the topic, suitable for a 12-14 year old student."),
   animatedVideoIdea: z.string().describe("A concept for a short (less than 2 minute) animated video to explain the topic visually. Describe the key scenes and narration."),
   quiz: z.array(QuizQuestionSchema).describe("An array of 3 multiple-choice questions to test the user's knowledge on the topic."),
-  game: z.object({
-    title: z.string().describe("The title of a simple, fun web game to reinforce the learning."),
-    description: z.string().describe("A brief description of how the game works."),
-  }).describe("A simple game concept related to the topic."),
+  game: SortingGameSchema.describe("A simple sorting game concept related to the topic."),
 });
 export type GenerateLearningContentOutput = z.infer<typeof GenerateLearningContentOutputSchema>;
 
@@ -57,7 +64,7 @@ const generateLearningContentFlow = ai.defineFlow(
       1.  **Explanation**: A detailed but simple explanation of the topic.
       2.  **Animated Video Idea**: A creative concept for a short animated video.
       3.  **Quiz**: Three multiple-choice questions with clear options, a correct answer, and a brief explanation for each.
-      4.  **Game**: A simple and fun game idea.
+      4.  **Game**: A simple and fun sorting game. It must have a title, description, a list of 2-4 categories, and a list of 6-8 items that belong to those categories. For example, for 'waste management', categories could be 'Recyclable', 'Organic', 'Landfill'. Items would be things like 'Plastic Bottle' (Recyclable).
       
       Your response must be in the structured JSON format defined.`,
     });
