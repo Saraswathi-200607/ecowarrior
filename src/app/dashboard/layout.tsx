@@ -61,21 +61,30 @@ export default function DashboardLayout({
   }
 
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader className="p-4">
-          <Logo />
-        </SidebarHeader>
-        <SidebarContent>
-          <MainNav role={role} />
-        </SidebarContent>
-      </Sidebar>
-      <SidebarInset>
-        <DashboardHeader userName={userName} />
-        <main className="p-4 sm:p-6 lg:p-8 bg-background/80 min-h-full">
-          {children}
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className="relative min-h-screen">
+       <div 
+        className="absolute inset-0 bg-cover bg-center opacity-10 bg-pan-and-zoom"
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop')"}}
+        data-ai-hint="lush green forest"
+      ></div>
+      <div className="relative">
+        <SidebarProvider>
+          <Sidebar>
+            <SidebarHeader className="p-4">
+              <Logo />
+            </SidebarHeader>
+            <SidebarContent>
+              <MainNav role={role} />
+            </SidebarContent>
+          </Sidebar>
+          <SidebarInset>
+            <DashboardHeader userName={userName} />
+            <main className="p-4 sm:p-6 lg:p-8 bg-transparent min-h-full">
+              {children}
+            </main>
+          </SidebarInset>
+        </SidebarProvider>
+      </div>
+    </div>
   );
 }

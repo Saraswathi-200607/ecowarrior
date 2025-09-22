@@ -78,3 +78,25 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .bg-pan-and-zoom {
+    animation: panAndZoom 60s ease-in-out infinite alternate;
+    background-size: 150% 150%;
+  }
+}
+
+@keyframes panAndZoom {
+  0% {
+    background-position: 0% 0%;
+    background-size: 150% 150%;
+  }
+  50% {
+    background-position: 100% 100%;
+    background-size: 120% 120%;
+  }
+  100% {
+    background-position: 0% 0%;
+    background-size: 150% 150%;
+  }
+}
