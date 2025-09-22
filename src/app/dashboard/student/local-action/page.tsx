@@ -7,9 +7,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { useApp } from "@/context/app-context";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { AlertTriangle, Loader2, MapPin, Search, Sparkles, Wind, Droplets, Trash2 } from "lucide-react";
+import { AlertTriangle, Loader2, MapPin, Search, Sparkles, Wind, Droplets, Trash2, Camera } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
 
 type Hotspot = {
     id: string;
@@ -33,11 +34,13 @@ export default function LocalActionPage() {
   const [showHotspots, setShowHotspots] = useState(false);
   const [selectedHotspot, setSelectedHotspot] = useState<Hotspot | null>(null);
   const [plan, setPlan] = useState('');
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const handleScan = () => {
     setIsScanning(true);
     setSelectedHotspot(null);
     setPlan('');
+    setImagePreview(null);
     setTimeout(() => {
         setShowHotspots(true);
         setIsScanning(false);
@@ -47,7 +50,19 @@ export default function LocalActionPage() {
   const handleSelectHotspot = (hotspot: Hotspot) => {
     setSelectedHotspot(hotspot);
     setPlan('');
+    setImagePreview(null);
   }
+
+   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleSavePlan = () => {
     if(!plan.trim()){
@@ -63,6 +78,7 @@ export default function LocalActionPage() {
     });
     setSelectedHotspot(null);
     setPlan('');
+    setImagePreview(null);
   }
 
   return (
@@ -130,14 +146,14 @@ export default function LocalActionPage() {
             </div>
 
             <div className="md:col-span-1">
-                <Card className="h-full">
+                <Card className="h-full flex flex-col">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                            <Sparkles className="text-accent" />
                            {t('local_action_your_plan_title')}
                         </CardTitle>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex-grow">
                         {selectedHotspot ? (
                             <div className="space-y-4">
                                 <div>
@@ -148,11 +164,20 @@ export default function LocalActionPage() {
                                     <p className="text-sm text-muted-foreground">{t(selectedHotspot.descriptionKey)}</p>
                                 </div>
                                 <Textarea 
-                                    rows={8}
+                                    rows={5}
                                     placeholder={t('local_action_plan_placeholder')}
                                     value={plan}
                                     onChange={(e) => setPlan(e.target.value)}
                                 />
+                                 <div className="space-y-2">
+                                    <label htmlFor="photo-upload" className="text-sm font-medium flex items-center gap-2"><Camera/> Upload a Photo</label>
+                                    <Input id="photo-upload" type="file" accept="image/*" onChange={handleFileChange} />
+                                 </div>
+                                 {imagePreview && (
+                                    <div className="relative w-full aspect-video mt-2 border rounded-md overflow-hidden">
+                                        <Image src={imagePreview} alt="Uploaded preview" layout="fill" objectFit="cover" />
+                                    </div>
+                                 )}
                             </div>
                         ) : (
                             <div className="text-center text-muted-foreground h-full flex items-center justify-center">
@@ -172,5 +197,5 @@ export default function LocalActionPage() {
         </div>
     </div>
   );
-}
 
+    
