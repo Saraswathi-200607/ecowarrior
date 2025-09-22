@@ -2,84 +2,59 @@
 'use client';
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useApp } from "@/context/app-context";
 import { useToast } from "@/hooks/use-toast";
-import { cn } from "@/lib/utils";
-import { AlertTriangle, Loader2, MapPin, Search, Sparkles, Wind, Droplets, Trash2, Camera } from "lucide-react";
-import Image from "next/image";
+import { Loader2, MapPin, Search, Sparkles, Wind, Droplets, Trash2, Waves, Building } from "lucide-react";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { analyzeLocalEnvironment, type LocalEnvironmentAnalysis } from "@/ai/flows/analyze-local-environment";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-type Hotspot = {
-    id: string;
-    titleKey: "local_action_river_pollution_title" | "local_action_illegal_dumping_title" | "local_action_air_pollution_title";
-    descriptionKey: "local_action_river_pollution_desc" | "local_action_illegal_dumping_desc" | "local_action_air_pollution_desc";
-    icon: React.ElementType;
-    position: { top: string; left: string };
-}
-
-const hotspots: Hotspot[] = [
-    { id: 'river', titleKey: 'local_action_river_pollution_title', descriptionKey: 'local_action_river_pollution_desc', icon: Droplets, position: { top: '35%', left: '60%' } },
-    { id: 'dumping', titleKey: 'local_action_illegal_dumping_title', descriptionKey: 'local_action_illegal_dumping_desc', icon: Trash2, position: { top: '65%', left: '25%' } },
-    { id: 'air', titleKey: 'local_action_air_pollution_title', descriptionKey: 'local_action_air_pollution_desc', icon: Wind, position: { top: '20%', left: '15%' } },
-];
+const pollutionIconMap: Record<string, React.ElementType> = {
+    "Air Pollution": Wind,
+    "Water Pollution": Droplets,
+    "Land Pollution": Trash2,
+    "Noise Pollution": Waves,
+    "Industrial Pollution": Building,
+};
 
 
 export default function LocalActionPage() {
   const { t } = useApp();
   const { toast } = useToast();
-  const [isScanning, setIsScanning] = useState(false);
-  const [showHotspots, setShowHotspots] = useState(false);
-  const [selectedHotspot, setSelectedHotspot] = useState<Hotspot | null>(null);
-  const [plan, setPlan] = useState('');
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [location, setLocation] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [analysis, setAnalysis] = useState<LocalEnvironmentAnalysis | null>(null);
 
-  const handleScan = () => {
-    setIsScanning(true);
-    setSelectedHotspot(null);
-    setPlan('');
-    setImagePreview(null);
-    setTimeout(() => {
-        setShowHotspots(true);
-        setIsScanning(false);
-    }, 2000);
-  };
-
-  const handleSelectHotspot = (hotspot: Hotspot) => {
-    setSelectedHotspot(hotspot);
-    setPlan('');
-    setImagePreview(null);
-  }
-
-   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleSavePlan = () => {
-    if(!plan.trim()){
+  const handleAnalyze = async () => {
+    if (!location.trim()) {
         toast({
-            variant: 'destructive',
-            title: 'Empty Plan',
-            description: 'Please write down some preventive measures before saving.'
+            variant: "destructive",
+            title: "Location is required",
+            description: "Please enter a location to analyze.",
         });
         return;
     }
-    toast({
-        title: t('local_action_plan_saved_toast')
-    });
-    setSelectedHotspot(null);
-    setPlan('');
-    setImagePreview(null);
-  }
+    
+    setIsLoading(true);
+    setAnalysis(null);
+
+    try {
+        const result = await analyzeLocalEnvironment({ location });
+        setAnalysis(result);
+    } catch (error) {
+        console.error("Error analyzing environment:", error);
+        toast({
+            variant: "destructive",
+            title: "Analysis Failed",
+            description: "Could not analyze the location. Please try again.",
+        });
+    } finally {
+        setIsLoading(false);
+    }
+  };
+
 
   return (
     <div className="space-y-8">
@@ -89,113 +64,77 @@ export default function LocalActionPage() {
                 {t('local_action_title')}
             </h1>
             <p className="mt-2 text-lg text-muted-foreground">
-                {t('local_action_subtitle')}
+                {t('local_action_subtitle_new')}
             </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-            <div className="md:col-span-2">
-                <Card className="overflow-hidden">
-                    <div className="relative aspect-video w-full bg-muted/30">
-                        <Image src="https://picsum.photos/seed/map/1200/675" layout="fill" objectFit="cover" alt="Area map" data-ai-hint="city map illustration" />
-                        
-                        {isScanning && (
-                            <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white backdrop-blur-sm">
-                                <Loader2 className="h-12 w-12 animate-spin mb-4" />
-                                <p className="text-lg font-semibold">{t('local_action_scanning')}</p>
-                            </div>
-                        )}
-
-                        {showHotspots && (
-                            <div className="absolute inset-0">
-                                {hotspots.map(spot => (
-                                    <button 
-                                        key={spot.id} 
-                                        className={cn(
-                                            "absolute p-2 rounded-full bg-destructive text-destructive-foreground animate-pulse flex items-center justify-center",
-                                            selectedHotspot?.id === spot.id && "ring-4 ring-offset-2 ring-destructive ring-offset-background"
-                                        )}
-                                        style={{ top: spot.position.top, left: spot.position.left }}
-                                        onClick={() => handleSelectHotspot(spot)}
-                                        title={t(spot.titleKey)}
-                                    >
-                                        <spot.icon className="h-6 w-6" />
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                    <CardFooter className="p-4 bg-muted/50">
-                        {!showHotspots ? (
-                            <Button onClick={handleScan} disabled={isScanning} className="w-full">
-                                {isScanning ? (
-                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                ) : (
-                                    <Search className="mr-2 h-4 w-4" />
-                                )}
-                                {t('local_action_scan_button')}
-                            </Button>
-                        ) : (
-                            <div className="text-center w-full">
-                                <h3 className="font-semibold text-primary">{t('local_action_hotspots_found')}</h3>
-                                <p className="text-sm text-muted-foreground">{t('local_action_hotspot_desc')}</p>
-                            </div>
-                        )}
-                    </CardFooter>
-                </Card>
+        <Card>
+            <CardHeader>
+                <CardTitle>{t('local_action_enter_location_title')}</CardTitle>
+                <CardDescription>{t('local_action_enter_location_desc')}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col sm:flex-row gap-4">
+                <Input 
+                    placeholder={t('local_action_location_placeholder')}
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    disabled={isLoading}
+                    className="flex-1"
+                />
+                <Button onClick={handleAnalyze} disabled={isLoading} className="w-full sm:w-auto">
+                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Search className="mr-2 h-4 w-4" />}
+                    {t('local_action_analyze_button')}
+                </Button>
+            </CardContent>
+        </Card>
+        
+        {isLoading && (
+             <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
+                <Loader2 className="h-12 w-12 animate-spin text-primary" />
+                <h2 className="text-2xl font-semibold">{t('local_action_analyzing_toast')} '{location}'...</h2>
+                <p className="text-muted-foreground">{t('local_action_ai_working_toast')}</p>
             </div>
+        )}
 
-            <div className="md:col-span-1">
-                <Card className="h-full flex flex-col">
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                           <Sparkles className="text-accent" />
-                           {t('local_action_your_plan_title')}
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                        {selectedHotspot ? (
-                            <div className="space-y-4">
-                                <div>
-                                    <h4 className="font-bold flex items-center gap-2">
-                                        <AlertTriangle className="text-destructive" />
-                                        {t(selectedHotspot.titleKey)}
-                                    </h4>
-                                    <p className="text-sm text-muted-foreground">{t(selectedHotspot.descriptionKey)}</p>
-                                </div>
-                                <Textarea 
-                                    rows={5}
-                                    placeholder={t('local_action_plan_placeholder')}
-                                    value={plan}
-                                    onChange={(e) => setPlan(e.target.value)}
-                                />
-                                 <div className="space-y-2">
-                                    <label htmlFor="photo-upload" className="text-sm font-medium flex items-center gap-2"><Camera/> Upload a Photo</label>
-                                    <Input id="photo-upload" type="file" accept="image/*" onChange={handleFileChange} />
-                                 </div>
-                                 {imagePreview && (
-                                    <div className="relative w-full aspect-video mt-2 border rounded-md overflow-hidden">
-                                        <Image src={imagePreview} alt="Uploaded preview" layout="fill" objectFit="cover" />
+        {analysis && (
+            <div className="space-y-6">
+                <Alert>
+                    <Sparkles className="h-4 w-4" />
+                    <AlertTitle className="font-bold">{t('local_action_summary_title')} {analysis.location}</AlertTitle>
+                    <AlertDescription>{analysis.overall_summary}</AlertDescription>
+                </Alert>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                    {analysis.pollution_types.map((p, index) => {
+                        const Icon = pollutionIconMap[p.type] || MapPin;
+                        return (
+                             <Card key={index}>
+                                <CardHeader>
+                                    <CardTitle className="flex items-center gap-3">
+                                        <Icon className="w-6 h-6 text-primary"/>
+                                        {p.type}
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div>
+                                        <h4 className="font-semibold mb-1">{t('local_action_potential_causes_title')}</h4>
+                                        <p className="text-sm text-muted-foreground">{p.potential_causes}</p>
                                     </div>
-                                 )}
-                            </div>
-                        ) : (
-                            <div className="text-center text-muted-foreground h-full flex items-center justify-center">
-                                <p>{showHotspots ? 'Select a pollution hotspot on the map to start.' : 'Scan the area to identify issues.'}</p>
-                            </div>
-                        )}
-                    </CardContent>
-                    {selectedHotspot && (
-                        <CardFooter>
-                            <Button className="w-full" onClick={handleSavePlan}>
-                                {t('local_action_save_plan_button')}
-                            </Button>
-                        </CardFooter>
-                    )}
-                </Card>
+                                     <div>
+                                        <h4 className="font-semibold mb-1">{t('local_action_preventive_measures_title')}</h4>
+                                        <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                                            {p.preventive_measures.map((measure, i) => (
+                                                <li key={i}>{measure}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        )
+                    })}
+                </div>
             </div>
-        </div>
+        )}
     </div>
   );
-
-    
+}
