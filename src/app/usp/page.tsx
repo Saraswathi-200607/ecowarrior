@@ -1,6 +1,6 @@
 import { Logo } from "@/components/logo";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BrainCircuit, Languages, MapPin, Sparkles } from "lucide-react";
+import { BrainCircuit, Languages, MapPin, Sparkles, Target, Users } from "lucide-react";
 
 const usps = [
     {
@@ -22,6 +22,16 @@ const usps = [
         icon: Languages,
         title: "AI Voice Translator",
         description: "An integrated voice assistant that understands and responds in multiple languages (English, Hindi, etc.) to make learning accessible for all."
+    },
+    {
+        icon: Target,
+        title: "SDG Explorer",
+        description: "An interactive guide to all 17 of the UN's Sustainable Development Goals, explaining what they are and why they matter."
+    },
+    {
+        icon: Users,
+        title: "Community Hub",
+        description: "A collaborative space connecting students, teachers, and NGOs to share ideas, post project updates, and inspire one another."
     }
 ];
 
@@ -37,7 +47,7 @@ export default function UspPage() {
         </header>
 
         <main>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {usps.map((usp, index) => (
                     <Card key={index} className="text-center hover:shadow-2xl hover:-translate-y-2 transition-transform duration-300">
                         <CardHeader className="items-center">
