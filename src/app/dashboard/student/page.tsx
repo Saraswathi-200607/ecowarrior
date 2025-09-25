@@ -2,11 +2,14 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Award, BookCheck, Users, TrendingUp } from "lucide-react";
+import { Award, BookCheck, Users, TrendingUp, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { Progress } from "@/components/ui/progress";
 import { useApp } from "@/context/app-context";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { Calendar } from "@/components/ui/calendar";
+import { useEffect, useState } from "react";
+import { isSameDay, startOfMonth, eachDayOfInterval, isBefore, subDays, endOfDay } from "date-fns";
 
 
 const weeklyData = [
@@ -18,6 +21,37 @@ const weeklyData = [
 
 export default function StudentDashboardPage() {
   const { t } = useApp();
+  const [activeDays, setActiveDays] = useState<Date[]>([]);
+  const [missedDays, setMissedDays] = useState<Date[]>([]);
+
+  useEffect(() => {
+    // This effect runs only on the client
+    const today = new Date();
+    
+    // Get stored active days
+    const storedActiveDays = JSON.parse(localStorage.getItem('activeDays') || '[]').map((dayStr: string) => new Date(dayStr));
+
+    // Check if today is already marked as active
+    const isTodayActive = storedActiveDays.some((day: Date) => isSameDay(day, today));
+    
+    let updatedActiveDays = [...storedActiveDays];
+    if (!isTodayActive) {
+      updatedActiveDays.push(today);
+      localStorage.setItem('activeDays', JSON.stringify(updatedActiveDays));
+    }
+    
+    setActiveDays(updatedActiveDays);
+
+    // Calculate missed days for the current month
+    const startOfThisMonth = startOfMonth(today);
+    const allDaysInMonthSoFar = eachDayOfInterval({ start: startOfThisMonth, end: today });
+    
+    const missed = allDaysInMonthSoFar.filter(day => 
+      !updatedActiveDays.some(activeDay => isSameDay(day, activeDay)) && isBefore(day, endOfDay(subDays(today,1)))
+    );
+    setMissedDays(missed);
+
+  }, []);
 
   return (
     <div className="space-y-8">
@@ -31,6 +65,34 @@ export default function StudentDashboardPage() {
             <p className="text-5xl font-bold text-accent-foreground drop-shadow-md" style={{color: "hsl(var(--accent))"}}>1,250</p>
         </div>
       </div>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <CalendarDays />
+            Your Activity Streak
+          </CardTitle>
+          <CardDescription>
+            You've been active on green days. Keep up the great work!
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex justify-center">
+            <Calendar
+              mode="multiple"
+              selected={[...activeDays, ...missedDays]}
+              onSelect={() => {}}
+              modifiers={{
+                active: activeDays,
+                missed: missedDays
+              }}
+              modifiersClassNames={{
+                active: 'day-active',
+                missed: 'day-missed',
+              }}
+              className="p-0"
+            />
+        </CardContent>
+      </Card>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>

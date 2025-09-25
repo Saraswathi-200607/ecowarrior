@@ -84,6 +84,20 @@
     animation: panAndZoom 60s ease-in-out infinite alternate;
     background-size: 150% 150%;
   }
+
+  /* Calendar day modifiers */
+  .day-active {
+    @apply bg-green-500 text-white hover:bg-green-600 focus:bg-green-600;
+  }
+  .dark .day-active {
+    @apply bg-green-600 text-green-50 hover:bg-green-700;
+  }
+  .day-missed {
+    @apply bg-red-200 text-red-800 hover:bg-red-300;
+  }
+   .dark .day-missed {
+    @apply bg-red-900/60 text-red-200 hover:bg-red-900/80;
+  }
 }
 
 @keyframes panAndZoom {
