@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, HelpCircle, Shuffle, ThumbsUp, XCircle } from 'lucide-react';
@@ -13,6 +13,8 @@ type Item = {
 };
 
 type GameData = {
+  title: string;
+  description: string;
   categories: string[];
   items: Item[];
 };
@@ -40,6 +42,13 @@ export function SortingGame({ gameData }: { gameData: GameData }) {
   
   const [draggedItem, setDraggedItem] = useState<Item | null>(null);
   const [isFinished, setIsFinished] = useState(false);
+
+  useEffect(() => {
+    const allCorrect = items.every(i => i.status === 'correct');
+    if (allCorrect) {
+        setIsFinished(true);
+    }
+  }, [items]);
 
   const unplacedItems = useMemo(() => items.filter(i => i.status === 'unplaced'), [items]);
   const placedItems = useMemo(() => {
@@ -73,10 +82,6 @@ export function SortingGame({ gameData }: { gameData: GameData }) {
     });
     
     setDraggedItem(null);
-
-    if (items.every(i => i.status === 'correct' || (i.item.name === draggedItem.name && isCorrect))) {
-        setIsFinished(true);
-    }
   };
 
   const handleDragOver = (e: React.DragEvent) => {
