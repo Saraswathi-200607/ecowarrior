@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import wav from 'wav';
 
 const EcoBotInputSchema = z.object({
   question: z.string().describe('The environmental question asked by the student.'),
@@ -24,6 +25,33 @@ export type EcoBotOutput = z.infer<typeof EcoBotOutputSchema>;
 
 export async function ecoBot(input: EcoBotInput): Promise<EcoBotOutput> {
   return ecoBotFlow(input);
+}
+
+async function toWav(
+  pcmData: Buffer,
+  channels = 1,
+  rate = 24000,
+  sampleWidth = 2
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const writer = new wav.Writer({
+      channels,
+      sampleRate: rate,
+      bitDepth: sampleWidth * 8,
+    });
+
+    let bufs = [] as any[];
+    writer.on('error', reject);
+    writer.on('data', function (d) {
+      bufs.push(d);
+    });
+    writer.on('end', function () {
+      resolve(Buffer.concat(bufs).toString('base64'));
+    });
+
+    writer.write(pcmData);
+    writer.end();
+  });
 }
 
 const ecoBotFlow = ai.defineFlow(
@@ -69,14 +97,19 @@ const ecoBotFlow = ai.defineFlow(
       throw new Error('Text-to-speech conversion failed.');
     }
 
-    // 3. Return the raw audio data
-    const audioBase64 = ttsMedia.url.substring(
-      ttsMedia.url.indexOf(',') + 1
+    // 3. Convert the raw PCM audio to WAV format
+    const pcmBuffer = Buffer.from(
+      ttsMedia.url.substring(
+        ttsMedia.url.indexOf(',') + 1
+      ),
+      'base64'
     );
+    
+    const wavBase64 = await toWav(pcmBuffer);
     
     return {
       answer: answerText,
-      audioDataUri: 'data:audio/wav;base64,' + audioBase64,
+      audioDataUri: 'data:audio/wav;base64,' + wavBase64,
     };
   }
 );
