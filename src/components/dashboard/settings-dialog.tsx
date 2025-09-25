@@ -14,7 +14,6 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { useApp } from '@/context/app-context';
-import { Bell, Clock } from 'lucide-react';
 
 interface SettingsDialogProps {
   isOpen: boolean;
