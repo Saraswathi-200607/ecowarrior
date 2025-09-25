@@ -79,21 +79,31 @@ const generateLearningContentFlow = ai.defineFlow(
         throw new Error('Failed to generate learning content text.');
     }
 
-    // 2. Generate a relevant image based on the topic.
-    const { media } = await ai.generate({
-      model: 'googleai/imagen-4.0-fast-generate-001',
-      prompt: `Create a colorful educational diagram or a simple, friendly animation-style image explaining the environmental topic of "${topic}". The image should be clear, simple, and suitable for a 12-14 year old student. No text in the image.`,
-    });
-    
-    const imageUrl = media.url;
-    if (!imageUrl) {
-        throw new Error('Failed to generate an image for the learning content.');
+    let imageUrl;
+    let imageHint = topic;
+
+    try {
+      // 2. Generate a relevant image based on the topic.
+      const { media } = await ai.generate({
+        model: 'googleai/imagen-4.0-fast-generate-001',
+        prompt: `Create a colorful educational diagram or a simple, friendly animation-style image explaining the environmental topic of "${topic}". The image should be clear, simple, and suitable for a 12-14 year old student. No text in the image.`,
+      });
+      imageUrl = media.url;
+
+      if (!imageUrl) {
+        throw new Error('AI did not return an image.');
+      }
+    } catch (error: any) {
+      console.error("Image generation failed:", error);
+      // Fallback to a placeholder if there's a billing error or other issue
+      imageUrl = "https://picsum.photos/seed/1/600/400";
+      imageHint = "placeholder environment";
     }
 
     return {
       ...textContent,
       imageUrl,
-      imageHint: topic, // Use the topic as the hint.
+      imageHint,
     };
   }
 );
