@@ -59,7 +59,7 @@ async function toWav(
       resolve(wavBuffer.toString('base64'));
     });
     writer.on('error', reject);
-
+    
     writer.end(pcmData);
   });
 }
