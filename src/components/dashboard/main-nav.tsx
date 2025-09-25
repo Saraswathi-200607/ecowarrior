@@ -44,7 +44,6 @@ const studentNav: NavItem[] = [
   { href: '/dashboard/student/games', labelKey: 'nav_student_games', icon: Gamepad2 },
   { href: '/dashboard/student/local-action', labelKey: 'nav_student_local_action', icon: MapPin },
   { href: '/dashboard/student/sdg', labelKey: 'nav_student_sdg', icon: Target },
-  { href: '/dashboard/community', labelKey: 'nav_community_hub', icon: Users },
 ];
 
 const teacherNav: NavItem[] = [
@@ -52,7 +51,6 @@ const teacherNav: NavItem[] = [
   { href: '/dashboard/teacher/tasks', labelKey: 'nav_teacher_task_tracking', icon: ClipboardList },
   { href: '/dashboard/teacher/leaderboard', labelKey: 'nav_teacher_leaderboard', icon: Award },
   { href: '/dashboard/teacher/assign-tasks', labelKey: 'nav_teacher_assign_tasks', icon: UserCheck },
-  { href: '/dashboard/community', labelKey: 'nav_community_hub', icon: Users },
 ];
 
 const ngoNav: NavItem[] = [
@@ -61,7 +59,6 @@ const ngoNav: NavItem[] = [
   { href: '/dashboard/ngo/assign-tasks', labelKey: 'nav_ngo_assign_tasks', icon: Handshake },
   { href: '/dashboard/ngo/appreciate', labelKey: 'nav_ngo_appreciate', icon: Award },
   { href: '/dashboard/ngo/share', labelKey: 'nav_ngo_share', icon: Share2 },
-  { href: '/dashboard/community', labelKey: 'nav_community_hub', icon: Users },
 ];
 
 const navItems: Record<Role, NavItem[]> = {
