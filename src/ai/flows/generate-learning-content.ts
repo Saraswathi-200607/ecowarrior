@@ -34,8 +34,6 @@ const SortingGameSchema = z.object({
 
 const GenerateLearningContentOutputSchema = z.object({
   explanation: z.string().describe("A detailed but easy-to-understand explanation of the topic, formatted with paragraphs separated by double newlines for readability. Suitable for a 12-14 year old student."),
-  imageUrl: z.string().url().describe("The data URI of a relevant, AI-generated image for the topic."),
-  imageHint: z.string().describe("One or two keywords for the generated image for AI hint purposes."),
   quiz: z.array(QuizQuestionSchema).describe("An array of 3 multiple-choice questions to test the user's knowledge on the topic."),
   game: SortingGameSchema.describe("A simple sorting game concept related to the topic."),
 });
@@ -54,13 +52,9 @@ const generateLearningContentFlow = ai.defineFlow(
     outputSchema: GenerateLearningContentOutputSchema,
   },
   async ({ topic }) => {
-    
-    // Define a schema for the text-based content only first.
-    const TextContentSchema = GenerateLearningContentOutputSchema.omit({ imageUrl: true, imageHint: true });
-
     const learningContentPrompt = ai.definePrompt({
       name: 'learningContentPrompt',
-      output: { schema: TextContentSchema },
+      output: { schema: GenerateLearningContentOutputSchema },
       prompt: `You are an expert environmental science educator creating content for a learning app for students aged 12-14.
       
       The user wants to learn about the following topic: "${topic}"
@@ -73,37 +67,11 @@ const generateLearningContentFlow = ai.defineFlow(
       Your response must be in the structured JSON format defined.`,
     });
 
-    // 1. Generate the text content first.
-    const { output: textContent } = await learningContentPrompt();
-    if (!textContent) {
+    const { output } = await learningContentPrompt();
+    if (!output) {
         throw new Error('Failed to generate learning content text.');
     }
 
-    let imageUrl;
-    let imageHint = topic;
-
-    try {
-      // 2. Generate a relevant image based on the topic.
-      const { media } = await ai.generate({
-        model: 'googleai/imagen-4.0-fast-generate-001',
-        prompt: `Create a colorful educational diagram or a simple, friendly animation-style image explaining the environmental topic of "${topic}". The image should be clear, simple, and suitable for a 12-14 year old student. No text in the image.`,
-      });
-      imageUrl = media.url;
-
-      if (!imageUrl) {
-        throw new Error('AI did not return an image.');
-      }
-    } catch (error: any) {
-      console.error("Image generation failed:", error);
-      // Fallback to a placeholder if there's a billing error or other issue
-      imageUrl = "https://picsum.photos/seed/1/600/400";
-      imageHint = "placeholder environment";
-    }
-
-    return {
-      ...textContent,
-      imageUrl,
-      imageHint,
-    };
+    return output;
   }
 );

@@ -10,7 +10,6 @@ import { CheckCircle2, Gamepad2, Loader2, PartyPopper, Sparkles, Video, XCircle 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, useMemo } from "react";
 import { SortingGame } from "./sorting-game";
-import Image from 'next/image';
 
 type QuizStatus = 'unanswered' | 'correct' | 'incorrect';
 
@@ -152,19 +151,9 @@ export function LearningContent() {
                         Let's Learn About: {topic}
                     </CardTitle>
                 </CardHeader>
-                <CardContent className="grid md:grid-cols-3 gap-8">
-                    <div className="md:col-span-2">
+                <CardContent>
+                    <div>
                         {formattedExplanation}
-                    </div>
-                     <div className="relative aspect-video rounded-lg overflow-hidden">
-                       <Image 
-                           src={content.imageUrl}
-                           alt={`An image related to ${topic}`}
-                           fill
-                           className="object-cover"
-                           data-ai-hint={content.imageHint}
-                           unoptimized // Required for data URIs
-                       />
                     </div>
                 </CardContent>
             </Card>
