@@ -45,6 +45,7 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
   async (input) => {
     // 1. Transcribe audio to text
     const { text: transcribedText } = await ai.generate({
+      model: 'googleai/gemini-2.5-flash-transcribe', // Use the specific model for transcription
       prompt: [{ media: { url: input.audioDataUri } }, {text: 'Transcribe the audio.'}],
     });
 
@@ -81,13 +82,13 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
       throw new Error('Text-to-speech conversion failed.');
     }
 
-    // 4. Return the raw PCM audio data URI
-    // The wav conversion step is removed as the 'wav' package can cause issues in serverless environments.
-    // Modern browsers can often play raw PCM audio if provided with the correct mime type.
-    const pcmBase64 = ttsMedia.url.substring(ttsMedia.url.indexOf(',') + 1);
+    // 4. Return the raw audio data URI
+    const pcmBase64 = ttsMedia.url.substring(
+      ttsMedia.url.indexOf(',') + 1
+    );
 
     return {
-      media: `data:audio/wav;base64,${pcmBase64}`,
+      media: 'data:audio/wav;base64,' + pcmBase64,
     };
   }
 );
