@@ -48,7 +48,7 @@ const aiVoiceAssistantFlow = ai.defineFlow(
       throw new Error('no media returned');
     }
     
-    // Return raw PCM audio data directly to avoid serverless environment issues with the 'wav' package.
+    // Return raw PCM audio data directly to avoid serverless environment issues.
     const pcmBase64 = media.url.substring(media.url.indexOf(',') + 1);
 
     return {
