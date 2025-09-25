@@ -5,20 +5,37 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useApp } from "@/context/app-context";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, MapPin, Search, Sparkles, Wind, Droplets, Trash2, Waves, Building } from "lucide-react";
+import { Loader2, MapPin, Search, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { analyzeLocalEnvironment, type LocalEnvironmentAnalysis } from "@/ai/flows/analyze-local-environment";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-const pollutionIconMap: Record<string, React.ElementType> = {
-    "Air Pollution": Wind,
-    "Water Pollution": Droplets,
-    "Land Pollution": Trash2,
-    "Noise Pollution": Waves,
-    "Industrial Pollution": Building,
-};
 
+function FormattedAnalysis({ text }: { text: string }) {
+    const lines = text.split('\n');
+    return (
+        <div className="space-y-4 text-muted-foreground">
+            {lines.map((line, index) => {
+                if (line.startsWith('###')) {
+                    return <h3 key={index} className="text-xl font-bold text-primary pt-4">{line.replace('###', '').trim()}</h3>
+                }
+                if (line.trim().startsWith('-')) {
+                    return <p key={index} className="pl-4">{line}</p>
+                }
+                 if (line.includes('**')) {
+                    const parts = line.split('**');
+                    return (
+                        <p key={index}>
+                            {parts.map((part, i) => i % 2 === 1 ? <strong key={i} className="font-semibold text-foreground">{part}</strong> : <span key={i}>{part}</span>)}
+                        </p>
+                    )
+                }
+                return <p key={index}>{line}</p>
+            })}
+        </div>
+    )
+}
 
 export default function LocalActionPage() {
   const { t } = useApp();
@@ -97,43 +114,17 @@ export default function LocalActionPage() {
         )}
 
         {analysis && (
-            <div className="space-y-6">
-                <Alert>
-                    <Sparkles className="h-4 w-4" />
-                    <AlertTitle className="font-bold">{t('local_action_summary_title')} {analysis.location}</AlertTitle>
-                    <AlertDescription>{analysis.overall_summary}</AlertDescription>
-                </Alert>
-
-                <div className="grid md:grid-cols-2 gap-6">
-                    {analysis.pollution_types.map((p, index) => {
-                        const Icon = pollutionIconMap[p.type] || MapPin;
-                        return (
-                             <Card key={index}>
-                                <CardHeader>
-                                    <CardTitle className="flex items-center gap-3">
-                                        <Icon className="w-6 h-6 text-primary"/>
-                                        {p.type}
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent className="space-y-4">
-                                    <div>
-                                        <h4 className="font-semibold mb-1">{t('local_action_potential_causes_title')}</h4>
-                                        <p className="text-sm text-muted-foreground">{p.potential_causes}</p>
-                                    </div>
-                                     <div>
-                                        <h4 className="font-semibold mb-1">{t('local_action_preventive_measures_title')}</h4>
-                                        <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                                            {p.preventive_measures.map((measure, i) => (
-                                                <li key={i}>{measure}</li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        )
-                    })}
-                </div>
-            </div>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-3">
+                        <Sparkles className="w-6 h-6 text-primary"/>
+                        Analysis for {analysis.location}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <FormattedAnalysis text={analysis.analysis_text} />
+                </CardContent>
+            </Card>
         )}
     </div>
   );

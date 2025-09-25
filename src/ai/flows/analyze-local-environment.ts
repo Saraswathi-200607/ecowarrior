@@ -16,18 +16,12 @@ const AnalyzeLocalEnvironmentInputSchema = z.object({
 });
 export type AnalyzeLocalEnvironmentInput = z.infer<typeof AnalyzeLocalEnvironmentInputSchema>;
 
-const PollutionTypeSchema = z.object({
-    type: z.string().describe("The type of pollution (e.g., 'Air Pollution', 'Water Pollution', 'Land Pollution', 'Noise Pollution')."),
-    potential_causes: z.string().describe("A brief summary of potential causes for this pollution type in the given location."),
-    preventive_measures: z.array(z.string()).describe("A list of 3-4 specific, actionable preventive measures a student or community can take.")
-});
-
-const LocalEnvironmentAnalysisSchema = z.object({
+const AnalyzeLocalEnvironmentOutputSchema = z.object({
   location: z.string().describe("The name of the location that was analyzed."),
-  overall_summary: z.string().describe("A brief, one-paragraph summary of the main environmental challenges in this location, written for a 12-14 year old student."),
-  pollution_types: z.array(PollutionTypeSchema).describe("An array of 3 to 4 major pollution types relevant to the specified location."),
+  analysis_text: z.string().describe("A formatted text string containing the full analysis, with headings for different sections.")
 });
-export type LocalEnvironmentAnalysis = z.infer<typeof LocalEnvironmentAnalysisSchema>;
+export type LocalEnvironmentAnalysis = z.infer<typeof AnalyzeLocalEnvironmentOutputSchema>;
+
 
 export async function analyzeLocalEnvironment(input: AnalyzeLocalEnvironmentInput): Promise<LocalEnvironmentAnalysis> {
   return analyzeLocalEnvironmentFlow(input);
@@ -37,28 +31,44 @@ const analyzeLocalEnvironmentFlow = ai.defineFlow(
   {
     name: 'analyzeLocalEnvironmentFlow',
     inputSchema: AnalyzeLocalEnvironmentInputSchema,
-    outputSchema: LocalEnvironmentAnalysisSchema,
+    outputSchema: AnalyzeLocalEnvironmentOutputSchema,
   },
   async ({ location }) => {
     const prompt = ai.definePrompt({
         name: "localEnvironmentPrompt",
-        output: { schema: LocalEnvironmentAnalysisSchema },
         prompt: `You are an environmental science expert educating a student (age 12-14) about pollution in their area. 
         
         The student has asked for an analysis of: "${location}".
         
-        Based on typical environmental data for a location of this type (e.g., a large city, a rural area, a coastal town), generate the following:
-        1.  **Location Name**: Return the name of the location as provided.
-        2.  **Overall Summary**: Write a short, simple paragraph summarizing the likely environmental challenges.
-        3.  **Pollution Types**: Identify 3-4 major types of pollution that are common in such a location. For each type:
-            -   Name the pollution type (e.g., 'Air Pollution').
-            -   Briefly explain its potential causes in that context (e.g., 'from heavy traffic and factories').
-            -   List 3-4 simple, actionable preventive measures a student or their community could take (e.g., 'Use public transport', 'Organize a tree-planting drive').
+        Based on typical environmental data for a location of this type, generate a formatted report. Use '###' for main headings.
+        
+        The report must include:
+        1.  Start with an overall summary paragraph.
+        2.  For 3-4 major pollution types (e.g., Air Pollution, Water Pollution):
+            -   Create a heading for the pollution type (e.g., '### Air Pollution').
+            -   Underneath, create a sub-section for 'Potential Causes' and list them.
+            -   Create another sub-section for 'Preventive Measures' and list 3-4 simple, actionable steps a student can take.
             
-        Keep the language encouraging and easy to understand. Your response must be in the structured JSON format defined.`
+        Keep the language encouraging and easy to understand.
+        Example for one section:
+        ### Air Pollution
+        **Potential Causes:** Heavy traffic, industrial emissions...
+        **Preventive Measures:**
+        - Use public transport or carpool.
+        - Encourage family to switch to cleaner energy.
+        - Plant more trees in your community.
+        `
     });
     
-    const { output } = await prompt();
-    return output!;
+    const { text } = await prompt();
+    
+    if(!text) {
+        throw new Error('Failed to get a response from the AI.');
+    }
+
+    return {
+        location,
+        analysis_text: text,
+    };
   }
 );
