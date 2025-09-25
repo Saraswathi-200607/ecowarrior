@@ -55,45 +55,17 @@ export default function StudentDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-xl bg-gradient-to-r from-green-100 via-yellow-50 to-blue-100 p-8 text-center md:text-left md:flex items-center justify-between shadow-inner-lg">
+      <div className="rounded-xl bg-gradient-to-r from-green-100 via-yellow-50 to-blue-100 dark:from-green-900/50 dark:via-yellow-900/50 dark:to-blue-900/50 p-8 text-center md:text-left md:flex items-center justify-between shadow-inner-lg">
         <div>
             <h1 className="text-4xl font-bold text-primary font-headline">{t('student_dashboard_welcome')}</h1>
             <p className="mt-2 text-lg text-muted-foreground">{t('student_dashboard_subtitle')}</p>
         </div>
         <div className="mt-4 md:mt-0 text-center">
-            <p className="text-sm font-semibold text-gray-600">{t('student_dashboard_eco_score')}</p>
+            <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">{t('student_dashboard_eco_score')}</p>
             <p className="text-5xl font-bold text-accent-foreground drop-shadow-md" style={{color: "hsl(var(--accent))"}}>1,250</p>
         </div>
       </div>
       
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CalendarDays />
-            Your Activity Streak
-          </CardTitle>
-          <CardDescription>
-            You've been active on green days. Keep up the great work!
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex justify-center">
-            <Calendar
-              mode="multiple"
-              selected={[...activeDays, ...missedDays]}
-              onSelect={() => {}}
-              modifiers={{
-                active: activeDays,
-                missed: missedDays
-              }}
-              modifiersClassNames={{
-                active: 'day-active',
-                missed: 'day-missed',
-              }}
-              className="p-0"
-            />
-        </CardContent>
-      </Card>
-
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -139,6 +111,34 @@ export default function StudentDashboardPage() {
 
        <Card>
         <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <CalendarDays />
+            Your Activity Streak
+          </CardTitle>
+          <CardDescription>
+            You've been active on green days. Missed days are shown in red. Keep up the great work!
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex justify-center">
+            <Calendar
+              mode="multiple"
+              selected={[...activeDays, ...missedDays]}
+              onSelect={() => {}}
+              modifiers={{
+                active: activeDays,
+                missed: missedDays
+              }}
+              modifiersClassNames={{
+                active: 'day-active',
+                missed: 'day-missed',
+              }}
+              className="p-0"
+            />
+        </CardContent>
+      </Card>
+
+       <Card>
+        <CardHeader>
           <CardTitle>{t('student_dashboard_weekly_performance_title')}</CardTitle>
           <CardDescription>{t('student_dashboard_weekly_performance_desc')}</CardDescription>
         </CardHeader>
@@ -146,8 +146,8 @@ export default function StudentDashboardPage() {
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={weeklyData}>
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="week" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis yAxisId="left" orientation="left" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+              <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis yAxisId="left" orientation="left" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
               <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--primary))" fontSize={12} tickLine={false} axisLine={false} />
               <Tooltip
                 contentStyle={{ 
@@ -157,8 +157,8 @@ export default function StudentDashboardPage() {
                 }}
               />
               <Legend iconType="circle" />
-              <Bar yAxisId="left" dataKey="tasks" name="Tasks Completed" fill="hsl(142 76% 80%)" radius={[4, 4, 0, 0]} />
-              <Bar yAxisId="right" dataKey="points" name="Points Obtained" fill="hsl(190 60% 70%)" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="left" dataKey="tasks" name="Tasks Completed" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
+              <Bar yAxisId="right" dataKey="points" name="Points Obtained" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

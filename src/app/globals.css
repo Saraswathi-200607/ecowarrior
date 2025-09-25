@@ -24,8 +24,8 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 142 76% 40%;
     --radius: 0.5rem;
-    --chart-1: 142 76% 40%;
-    --chart-2: 160 60% 45%;
+    --chart-1: 142 76% 70%;
+    --chart-2: 190 60% 70%;
     --chart-3: 43.8 95.5% 58.8%;
     --chart-4: 12 85% 60%;
     --chart-5: 290 85% 60%;
@@ -59,6 +59,8 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 142 60% 55%;
+    --chart-1: 142 60% 55%;
+    --chart-2: 190 50% 60%;
     --sidebar-background: 142 80% 15%; /* Dark Green */
     --sidebar-foreground: 142 60% 90%;
     --sidebar-primary: 142 60% 55%;
@@ -87,16 +89,12 @@
 
   /* Calendar day modifiers */
   .day-active {
-    @apply bg-green-500 text-white hover:bg-green-600 focus:bg-green-600;
+    @apply bg-green-500 text-white hover:bg-green-600 focus:bg-green-600 dark:bg-green-600 dark:text-green-50 dark:hover:bg-green-700;
   }
-  .dark .day-active {
-    @apply bg-green-600 text-green-50 hover:bg-green-700;
-  }
+  
   .day-missed {
-    @apply bg-red-200 text-red-800 hover:bg-red-300;
-  }
-   .dark .day-missed {
-    @apply bg-red-900/60 text-red-200 hover:bg-red-900/80;
+    @apply bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900/30 dark:text-red-300 dark:hover:bg-red-900/40;
+    @apply aria-selected:bg-red-100 aria-selected:text-red-700;
   }
 }
 
