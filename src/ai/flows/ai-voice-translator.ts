@@ -50,20 +50,19 @@ async function toWav(
       bitDepth: sampleWidth * 8,
     });
 
-    let bufs = [] as any[];
+    const chunks: Buffer[] = [];
+    writer.on('data', (chunk) => {
+      chunks.push(chunk);
+    });
+    writer.on('end', () => {
+      const wavBuffer = Buffer.concat(chunks);
+      resolve(wavBuffer.toString('base64'));
+    });
     writer.on('error', reject);
-    writer.on('data', function (d) {
-      bufs.push(d);
-    });
-    writer.on('end', function () {
-      resolve(Buffer.concat(bufs).toString('base64'));
-    });
 
-    writer.write(pcmData);
-    writer.end();
+    writer.end(pcmData);
   });
 }
-
 
 const aiVoiceTranslatorFlow = ai.defineFlow(
   {
