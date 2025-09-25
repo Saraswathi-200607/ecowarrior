@@ -57,3 +57,35 @@ Once both processes are running, open your web browser and navigate to:
 **http://localhost:9002**
 
 You should see the login page for the "Eco Journey" application. You can now explore all the features locally.
+
+## Deploying to Go Live (Creating a Preview)
+
+To create a live, public version of your app that you can share, you can deploy it using Firebase App Hosting.
+
+### 1. Prerequisites
+
+*   Make sure you have a Firebase account and have created a Firebase project in the [Firebase Console](https://console.firebase.google.com/).
+*   Install the Firebase CLI on your computer by running this command in your terminal:
+    ```bash
+    npm install -g firebase-tools
+    ```
+
+### 2. Deployment Steps
+
+1.  **Login to Firebase**: In your VS Code terminal, run the following command to log in to your Google account.
+    ```bash
+    firebase login
+    ```
+
+2.  **Connect Your Project**: Link your local code to your Firebase project.
+    ```bash
+    firebase use --add
+    ```
+    Then, select your Firebase project from the list that appears.
+
+3.  **Deploy Your App**: Run the final command to build and deploy your application.
+    ```bash
+    firebase deploy
+    ```
+
+After the command finishes, the terminal will provide a **Hosting URL** (e.g., `https://your-project-id.web.app`). This is your live app! Anyone with this link can view it.
