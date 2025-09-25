@@ -3,8 +3,8 @@
  * @fileOverview Implements an AI voice translator that transcribes audio, translates, gets an answer, and returns spoken audio.
  *
  * - aiVoiceTranslator - The main function for the voice translation flow.
- * - AiVoiceTranslatorInput - The input type for the aiVoiceTranslator function.
- * - AiVoiceTranslatorOutput - The return type for the aiVoiceTranslator function.
+ * - AiVoiceTranslatorInput - The input type for the aiVoiceTranslator function
+ * - AiVoiceTranslatorOutput - The return type for the aiVoiceTranslator function
  */
 
 import {ai} from '@/ai/genkit';
