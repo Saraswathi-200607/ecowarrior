@@ -163,6 +163,7 @@ export function LearningContent() {
                            fill
                            className="object-cover"
                            data-ai-hint={content.imageHint}
+                           unoptimized // Required for data URIs
                        />
                     </div>
                 </CardContent>
