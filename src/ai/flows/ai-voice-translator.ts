@@ -74,7 +74,7 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
   async (input) => {
     // 1. Transcribe audio to text
     const { text: transcribedText } = await ai.generate({
-      model: 'googleai/gemini-2.5-flash-transcribe', // Use the specific model for transcription
+      model: 'googleai/gemini-1.5-flash', // Use a valid multimodal model for transcription
       prompt: [{ media: { url: input.audioDataUri } }, {text: 'Transcribe the audio.'}],
     });
 
