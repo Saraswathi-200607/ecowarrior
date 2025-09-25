@@ -57,6 +57,7 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
 
     // 2. Get answer in the target language
     const { text: answerText } = await ai.generate({
+        model: 'googleai/gemini-1.5-flash',
         prompt: `You are a helpful assistant for an environmental education app called Eco Journey. The user's question is: "${transcribedText}". Answer this question concisely in ${targetLanguage}.`,
     });
 
@@ -82,7 +83,7 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
       throw new Error('Text-to-speech conversion failed.');
     }
 
-    // 4. Return the raw audio data URI
+    // 4. Return the raw audio data
     const pcmBase64 = ttsMedia.url.substring(
       ttsMedia.url.indexOf(',') + 1
     );
