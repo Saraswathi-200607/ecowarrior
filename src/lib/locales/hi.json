@@ -129,7 +129,7 @@
   "sdg_page_title": "सतत विकास लक्ष्य",
   "sdg_page_description": "17 एसडीजी और वे हमारे पर्यावरण से कैसे संबंधित हैं, इसके बारे में जानें।",
   "learn_page_title": "अन्वेषण करें और जानें",
-  "learn_page_subtitle": "आप जिस पर्यावरणीय विषय के بارے में जानना चाहते हैं, उसे खोजने के लिए ऊपर दिए गए खोज बार का उपयोग करें!",
+  "learn_page_subtitle": "आप जिस पर्यावरणीय विषय के बारे में जानना चाहते हैं, उसे खोजने के लिए ऊपर दिए गए खोज बार का उपयोग करें!",
   "sdg_focus_title": "इको जर्नी के लिए फोकस लक्ष्य",
   "sdg_focus_desc": "हम उन एसडीजी पर ध्यान केंद्रित करते हैं जो सीधे तौर पर पर्यावरणीय कार्रवाई से संबंधित हैं।",
   "sdg_what_are_sdgs_title": "एसडीजी क्या हैं?",
@@ -149,11 +149,11 @@
   "quiz_topic_plastic_pollution_title": "प्लास्टिक प्रदूषण",
   "quiz_topic_plastic_pollution_desc": "प्लास्टिक प्रदूषण और इसके समाधान की चुनौती का सामना करें।",
   "ecobot_title": "इकोबॉट के साथ चैट करें!",
-  "ecobot_subtitle": "मुझसे पर्यावरण के बारे में کچھ بھی پوچھیں، اور میں آپ کو ایک मौखिक جواب دوں گا۔",
+  "ecobot_subtitle": "मुझसे पर्यावरण के बारे में कुछ भी पूछें, और मैं आपको एक मौखिक जवाब दूंगा।",
   "ecobot_placeholder": "जैसे, समुद्र नमकीन क्यों है?",
   "ecobot_ask_button": "इकोबॉट से पूछें",
   "ecobot_thinking": "इकोबॉट सोच रहा है...",
-  "ecobot_initial_message": "नमस्ते! मैं इकोबॉट हूँ। आज आप किस पर्यावरणीय विषय के بارے में उत्सुक हैं?",
+  "ecobot_initial_message": "नमस्ते! मैं इकोबॉट हूँ। आज आप किस पर्यावरणीय विषय के बारे में उत्सुक हैं?",
   "local_action_title": "स्थानीय कार्य योजना",
   "local_action_subtitle_new": "अपने क्षेत्र में प्रदूषण का विश्लेषण करें और एआई-संचालित समाधान प्राप्त करें।",
   "local_action_enter_location_title": "अपना स्थान दर्ज करें",
@@ -164,7 +164,14 @@
   "local_action_ai_working_toast": "हमारा AI आपके क्षेत्र में आम पर्यावरणीय मुद्दों की जांच कर रहा है।",
   "local_action_summary_title": "के लिए पर्यावरणीय सारांश",
   "local_action_potential_causes_title": "संभावित कारण",
-  "local_action_preventive_measures_title": "सुझाए गए निवारक उपाय"
+  "local_action_preventive_measures_title": "सुझाए गए निवारक उपाय",
+  "settings_title": "सेटिंग्स",
+  "settings_desc": "अपनी सूचना वरीयताओं का प्रबंधन करें।",
+  "settings_reminders_label": "सीखने के रिमाइंडर",
+  "settings_reminders_desc": "अपने सीखने के लक्ष्यों को पूरा करने के लिए दैनिक रिमाइंडर प्राप्त करें।",
+  "settings_reminders_on_toast_title": "रिमाइंडर सक्षम",
+  "settings_reminders_on_toast_desc": "अब आपको दैनिक सीखने के रिमाइंडर मिलेंगे।",
+  "settings_reminders_off_toast_title": "रिमाइंडर अक्षम",
+  "settings_reminder_toast_title": "सीखने का समय!",
+  "settings_reminder_toast_desc": "आज एक नया लर्निंग मॉड्यूल देखना न भूलें।"
 }
-
-

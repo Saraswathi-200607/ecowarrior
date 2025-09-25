@@ -164,7 +164,14 @@
   "local_action_ai_working_toast": "ਸਾਡਾ AI ਤੁਹਾਡੇ ਖੇਤਰ ਵਿੱਚ ਆਮ ਵਾਤਾਵਰਣਕ ਮੁੱਦਿਆਂ ਦੀ ਜਾਂਚ ਕਰ ਰਿਹਾ ਹੈ।",
   "local_action_summary_title": "ਲਈ ਵਾਤਾਵਰਣਕ ਸਾਰ",
   "local_action_potential_causes_title": "ਸੰਭਾਵੀ ਕਾਰਨ",
-  "local_action_preventive_measures_title": "ਸੁਝਾਏ ਗਏ ਰੋਕਥਾਮ ਉਪਾਅ"
+  "local_action_preventive_measures_title": "ਸੁਝਾਏ ਗਏ ਰੋਕਥਾਮ ਉਪਾਅ",
+  "settings_title": "ਸੈਟਿੰਗਾਂ",
+  "settings_desc": "ਆਪਣੀ ਸੂਚਨਾ ਤਰਜੀਹਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ।",
+  "settings_reminders_label": "ਸਿੱਖਲਾਈ ਰੀਮਾਈਂਡਰ",
+  "settings_reminders_desc": "ਆਪਣੇ ਸਿੱਖਲਾਈ ਟੀਚਿਆਂ ਨੂੰ ਪੂਰਾ ਕਰਨ ਲਈ ਰੋਜ਼ਾਨਾ ਰੀਮਾਈਂਡਰ ਪ੍ਰਾਪਤ ਕਰੋ।",
+  "settings_reminders_on_toast_title": "ਰੀਮਾਈਂਡਰ ਚਾਲੂ",
+  "settings_reminders_on_toast_desc": "ਤੁਹਾਨੂੰ ਹੁਣ ਰੋਜ਼ਾਨਾ ਸਿੱਖਲਾਈ ਰੀਮਾਈਂਡਰ ਪ੍ਰਾਪਤ ਹੋਣਗੇ।",
+  "settings_reminders_off_toast_title": "ਰੀਮਾਈਂਡਰ ਬੰਦ",
+  "settings_reminder_toast_title": "ਸਿੱਖਣ ਦਾ ਸਮਾਂ!",
+  "settings_reminder_toast_desc": "ਅੱਜ ਇੱਕ ਨਵਾਂ ਸਿਖਲਾਈ ਮਾਡਿਊਲ ਦੇਖਣਾ ਨਾ ਭੁੱਲੋ।"
 }
-
-

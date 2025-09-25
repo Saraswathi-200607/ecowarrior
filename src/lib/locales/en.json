@@ -179,7 +179,14 @@
   "local_action_ai_working_toast": "Our AI is checking for common environmental issues in your area.",
   "local_action_summary_title": "Environmental Summary for",
   "local_action_potential_causes_title": "Potential Causes",
-  "local_action_preventive_measures_title": "Suggested Preventive Measures"
+  "local_action_preventive_measures_title": "Suggested Preventive Measures",
+  "settings_title": "Settings",
+  "settings_desc": "Manage your notification preferences.",
+  "settings_reminders_label": "Learning Reminders",
+  "settings_reminders_desc": "Get daily reminders to complete your learning goals.",
+  "settings_reminders_on_toast_title": "Reminders Enabled",
+  "settings_reminders_on_toast_desc": "You'll now receive daily learning reminders.",
+  "settings_reminders_off_toast_title": "Reminders Disabled",
+  "settings_reminder_toast_title": "Time to Learn!",
+  "settings_reminder_toast_desc": "Don't forget to check out a new learning module today."
 }
-
-
