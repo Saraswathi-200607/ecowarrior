@@ -54,6 +54,8 @@
   "ai_voice_translator_status_recording": "रिकॉर्डिंग... रोकने के लिए टैप करें।",
   "ai_voice_translator_status_idle": "प्रश्न पूछने के लिए टैప్ करें।",
   "dialog_close_button": "बंद करें",
+  "dialog_cancel_button": "रद्द करें",
+  "dialog_save_button": "बदलाव सहेजें",
   "toast_mic_error_title": "माइक्रोफोन त्रुटि",
   "toast_mic_error_desc": "माइक्रोफोन तक नहीं पहुंच सका। कृपया अपनी ब्राउज़र अनुमतियों की जांच करें।",
   "toast_unsupported_browser_title": "असमर्थित ब्राउज़र",
@@ -166,12 +168,15 @@
   "local_action_potential_causes_title": "संभावित कारण",
   "local_action_preventive_measures_title": "सुझाए गए निवारक उपाय",
   "settings_title": "सेटिंग्स",
-  "settings_desc": "अपनी सूचना वरीयताओं का प्रबंधन करें।",
+  "settings_desc": "अपनी ऐप वरीयताओं और सूचनाओं का प्रबंधन करें।",
   "settings_reminders_label": "सीखने के रिमाइंडर",
   "settings_reminders_desc": "अपने सीखने के लक्ष्यों को पूरा करने के लिए दैनिक रिमाइंडर प्राप्त करें।",
-  "settings_reminders_on_toast_title": "रिमाइंडर सक्षम",
+  "settings_reminders_on_toast_title": "रिमाइंडर सहेजे गए!",
   "settings_reminders_on_toast_desc": "अब आपको दैनिक सीखने के रिमाइंडर मिलेंगे।",
+  "settings_reminders_on_toast_desc_time": "आपका दैनिक रिमाइंडर",
   "settings_reminders_off_toast_title": "रिमाइंडर अक्षम",
   "settings_reminder_toast_title": "सीखने का समय!",
-  "settings_reminder_toast_desc": "आज एक नया लर्निंग मॉड्यूल देखना न भूलें।"
+  "settings_reminder_toast_desc": "आज एक नया लर्निंग मॉड्यूल देखना न भूलें।",
+  "settings_reminder_time_label": "रिमाइंडर का समय",
+  "settings_reminder_time_desc": "वह समय निर्धारित करें जब आप अपना दैनिक रिमाइंडर प्राप्त करना चाहते हैं।"
 }

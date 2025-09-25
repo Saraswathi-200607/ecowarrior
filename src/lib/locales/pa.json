@@ -54,6 +54,8 @@
   "ai_voice_translator_status_recording": "ਰਿਕਾਰਡਿੰਗ... ਰੋਕਣ ਲਈ ਟੈਪ ਕਰੋ।",
   "ai_voice_translator_status_idle": "ਸਵਾਲ ਪੁੱਛਣ ਲਈ ਟੈਪ ਕਰੋ।",
   "dialog_close_button": "ਬੰਦ ਕਰੋ",
+  "dialog_cancel_button": "ਰੱਦ ਕਰੋ",
+  "dialog_save_button": "ਬਦਲਾਅ ਸੁਰੱਖਿਅਤ ਕਰੋ",
   "toast_mic_error_title": "ਮਾਈਕ੍ਰੋਫੋਨ ਗਲਤੀ",
   "toast_mic_error_desc": "ਮਾਈਕ੍ਰੋਫੋਨ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਬ੍ਰਾਊਜ਼ਰ ਅਨੁਮਤੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ।",
   "toast_unsupported_browser_title": "ਗੈਰ-ਸਮਰਥਿਤ ਬ੍ਰਾਊਜ਼ਰ",
@@ -166,12 +168,15 @@
   "local_action_potential_causes_title": "ਸੰਭਾਵੀ ਕਾਰਨ",
   "local_action_preventive_measures_title": "ਸੁਝਾਏ ਗਏ ਰੋਕਥਾਮ ਉਪਾਅ",
   "settings_title": "ਸੈਟਿੰਗਾਂ",
-  "settings_desc": "ਆਪਣੀ ਸੂਚਨਾ ਤਰਜੀਹਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ।",
+  "settings_desc": "ਆਪਣੀ ਐਪ ਤਰਜੀਹਾਂ ਅਤੇ ਸੂਚਨਾਵਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ।",
   "settings_reminders_label": "ਸਿੱਖਲਾਈ ਰੀਮਾਈਂਡਰ",
   "settings_reminders_desc": "ਆਪਣੇ ਸਿੱਖਲਾਈ ਟੀਚਿਆਂ ਨੂੰ ਪੂਰਾ ਕਰਨ ਲਈ ਰੋਜ਼ਾਨਾ ਰੀਮਾਈਂਡਰ ਪ੍ਰਾਪਤ ਕਰੋ।",
-  "settings_reminders_on_toast_title": "ਰੀਮਾਈਂਡਰ ਚਾਲੂ",
+  "settings_reminders_on_toast_title": "ਰੀਮਾਈਂਡਰ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਗਏ!",
   "settings_reminders_on_toast_desc": "ਤੁਹਾਨੂੰ ਹੁਣ ਰੋਜ਼ਾਨਾ ਸਿੱਖਲਾਈ ਰੀਮਾਈਂਡਰ ਪ੍ਰਾਪਤ ਹੋਣਗੇ।",
+  "settings_reminders_on_toast_desc_time": "ਤੁਹਾਡਾ ਰੋਜ਼ਾਨਾ ਰੀਮਾਈਂਡਰ ਇਸ ਲਈ ਸੈੱਟ ਹੈ",
   "settings_reminders_off_toast_title": "ਰੀਮਾਈਂਡਰ ਬੰਦ",
   "settings_reminder_toast_title": "ਸਿੱਖਣ ਦਾ ਸਮਾਂ!",
-  "settings_reminder_toast_desc": "ਅੱਜ ਇੱਕ ਨਵਾਂ ਸਿਖਲਾਈ ਮਾਡਿਊਲ ਦੇਖਣਾ ਨਾ ਭੁੱਲੋ।"
+  "settings_reminder_toast_desc": "ਅੱਜ ਇੱਕ ਨਵਾਂ ਸਿਖਲਾਈ ਮਾਡਿਊਲ ਦੇਖਣਾ ਨਾ ਭੁੱਲੋ।",
+  "settings_reminder_time_label": "ਰੀਮਾਈਂਡਰ ਦਾ ਸਮਾਂ",
+  "settings_reminder_time_desc": "ਉਹ ਸਮਾਂ ਸੈੱਟ ਕਰੋ ਜਦੋਂ ਤੁਸੀਂ ਆਪਣਾ ਰੋਜ਼ਾਨਾ ਰੀਮਾਈਂਡਰ ਪ੍ਰਾਪਤ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ।"
 }

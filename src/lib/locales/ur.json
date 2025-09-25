@@ -54,6 +54,8 @@
   "ai_voice_translator_status_recording": "ریکارڈنگ... روکنے کے لیے ٹیپ کریں۔",
   "ai_voice_translator_status_idle": "سوال پوچھنے کے لیے ٹیپ کریں۔",
   "dialog_close_button": "بند کریں",
+  "dialog_cancel_button": "منسوخ کریں",
+  "dialog_save_button": "تبدیلیاں محفوظ کریں",
   "toast_mic_error_title": "مائیکروفون کی خرابی",
   "toast_mic_error_desc": "مائیکروفون تک رسائی حاصل نہیں ہو سکی۔ براہ کرم اپنے براؤज़र کی اجازتیں چیک کریں۔",
   "toast_unsupported_browser_title": "غیر تعاون یافتہ براؤزر",
@@ -162,12 +164,15 @@
   "local_action_potential_causes_title": "ممکنہ وجوہات",
   "local_action_preventive_measures_title": "تجویز کردہ حفاظتی اقدامات",
   "settings_title": "ترتیبات",
-  "settings_desc": "اپنی اطلاع کی ترجیحات کا نظم کریں۔",
+  "settings_desc": "اپنی ایپ کی ترجیحات اور اطلاعات کا نظم کریں۔",
   "settings_reminders_label": "سیکھنے کی یاد دہانیاں",
   "settings_reminders_desc": "اپنے سیکھنے کے اہداف کو مکمل کرنے کے لیے روزانہ یاد دہانیاں حاصل کریں۔",
-  "settings_reminders_on_toast_title": "یاد دہانیاں فعال ہیں",
+  "settings_reminders_on_toast_title": "یاد دہانیاں محفوظ ہو گئیں!",
   "settings_reminders_on_toast_desc": "اب آپ کو روزانہ سیکھنے کی یاد دہانیاں موصول ہوں گی۔",
+  "settings_reminders_on_toast_desc_time": "آپ کی روزانہ کی یاد دہانی کے لیے مقرر ہے",
   "settings_reminders_off_toast_title": "یاد دہانیاں غیر فعال ہیں",
   "settings_reminder_toast_title": "سیکھنے کا وقت!",
-  "settings_reminder_toast_desc": "آج ایک نیا سیکھنے کا ماڈیول دیکھنا نہ भूलیں।"
+  "settings_reminder_toast_desc": "آج ایک نیا سیکھنے کا ماڈیول دیکھنا نہ भूलیں।",
+  "settings_reminder_time_label": "یاد دہانی کا وقت",
+  "settings_reminder_time_desc": "وہ وقت مقرر کریں جب آپ اپنی روزانہ کی یاد دہانی حاصل کرنا چاہتے ہیں۔"
 }

@@ -54,6 +54,8 @@
   "ai_voice_translator_status_recording": "Recording... Tap to stop.",
   "ai_voice_translator_status_idle": "Tap to ask a question.",
   "dialog_close_button": "Close",
+  "dialog_cancel_button": "Cancel",
+  "dialog_save_button": "Save Changes",
   "toast_mic_error_title": "Microphone Error",
   "toast_mic_error_desc": "Could not access the microphone. Please check your browser permissions.",
   "toast_unsupported_browser_title": "Unsupported Browser",
@@ -181,12 +183,15 @@
   "local_action_potential_causes_title": "Potential Causes",
   "local_action_preventive_measures_title": "Suggested Preventive Measures",
   "settings_title": "Settings",
-  "settings_desc": "Manage your notification preferences.",
+  "settings_desc": "Manage your app preferences and notifications.",
   "settings_reminders_label": "Learning Reminders",
   "settings_reminders_desc": "Get daily reminders to complete your learning goals.",
-  "settings_reminders_on_toast_title": "Reminders Enabled",
+  "settings_reminders_on_toast_title": "Reminders Saved!",
   "settings_reminders_on_toast_desc": "You'll now receive daily learning reminders.",
+  "settings_reminders_on_toast_desc_time": "Your daily reminder is set for",
   "settings_reminders_off_toast_title": "Reminders Disabled",
   "settings_reminder_toast_title": "Time to Learn!",
-  "settings_reminder_toast_desc": "Don't forget to check out a new learning module today."
+  "settings_reminder_toast_desc": "Don't forget to check out a new learning module today.",
+  "settings_reminder_time_label": "Reminder Time",
+  "settings_reminder_time_desc": "Set the time you'd like to receive your daily reminder."
 }
