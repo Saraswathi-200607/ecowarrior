@@ -9,7 +9,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import wav from 'wav';
 
 const LANGUAGE_MAP: Record<string, string> = {
   en: 'English',
@@ -36,27 +35,6 @@ export type AiVoiceTranslatorOutput = z.infer<typeof AiVoiceTranslatorOutputSche
 export async function aiVoiceTranslator(input: AiVoiceTranslatorInput): Promise<AiVoiceTranslatorOutput> {
   return aiVoiceTranslatorFlow(input);
 }
-
-const toWav = async (
-  pcmData: Buffer,
-  channels = 1,
-  rate = 24000,
-  sampleWidth = 2
-): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const writer = new wav.Writer({
-      channels,
-      sampleRate: rate,
-      bitDepth: sampleWidth * 8,
-    });
-    const bufs: Buffer[] = [];
-    writer.on('error', reject);
-    writer.on('data', (d) => bufs.push(d));
-    writer.on('end', () => resolve(Buffer.concat(bufs).toString('base64')));
-    writer.write(pcmData);
-    writer.end();
-  });
-};
 
 const aiVoiceTranslatorFlow = ai.defineFlow(
   {
@@ -104,15 +82,13 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
       throw new Error('Text-to-speech conversion failed.');
     }
 
-    // 4. Convert PCM audio to WAV
-    const audioBuffer = Buffer.from(
-      ttsMedia.url.substring(ttsMedia.url.indexOf(',') + 1),
-      'base64'
-    );
-    const wavBase64 = await toWav(audioBuffer);
-    
+    // 4. Return the raw PCM audio data URI
+    // The wav conversion step is removed as the 'wav' package can cause issues in serverless environments.
+    // Modern browsers can often play raw PCM audio if provided with the correct mime type.
+    const pcmBase64 = ttsMedia.url.substring(ttsMedia.url.indexOf(',') + 1);
+
     return {
-      media: 'data:audio/wav;base64,' + wavBase64,
+      media: `data:audio/wav;base64,${pcmBase64}`,
     };
   }
 );
