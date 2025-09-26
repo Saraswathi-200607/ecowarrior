@@ -6,12 +6,12 @@ type Item = {
   category: string;
 };
 
-type GameData = {
+export type GameData = {
   categories: string[];
   items: Item[];
 };
 
-type Game = {
+export type Game = {
     id: string;
     titleKey: TranslationKeys;
     descriptionKey: TranslationKeys;
@@ -51,7 +51,7 @@ export const games: Game[] = [
         titleKey: "game_river_rescue_title",
         descriptionKey: "game_river_rescue_desc",
         ageGroup: '13-18',
-        data: null, // This is an action game, not a sorting game
+        data: { categories: [], items: [] }, // Action game, not sorting. Data is non-null to be playable.
     },
     {
         id: "sustainability-city",

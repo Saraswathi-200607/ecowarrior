@@ -9,6 +9,7 @@ import { useApp } from '@/context/app-context';
 import { Gamepad2, Loader2, Wrench } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { RiverRescueGame } from '@/components/dashboard/student/river-rescue-game';
 
 function PlayGameContent() {
     const { t } = useApp();
@@ -29,6 +30,37 @@ function PlayGameContent() {
         )
     }
 
+    const renderGame = () => {
+      switch(game.id) {
+        case 'river-rescue':
+          return <RiverRescueGame />;
+        case 'waste-sorting':
+        case 'policy-simulator':
+        case 'ecosystem-balance':
+          if (game.data) {
+            return <SortingGame gameData={game.data} />;
+          }
+          break;
+        default:
+          return (
+             <Card>
+                <CardHeader>
+                    <CardTitle>Coming Soon!</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col items-center justify-center text-center p-8">
+                    <Wrench className="h-16 w-16 text-muted-foreground mb-4" />
+                    <p className="text-muted-foreground mb-6">
+                        This game is under construction. Check back soon for a new way to play!
+                    </p>
+                    <Button asChild>
+                       <Link href="/dashboard/student/games">Back to Games</Link>
+                    </Button>
+                </CardContent>
+            </Card>
+          );
+      }
+    }
+
     return (
         <div className="space-y-8">
             <div className="text-center">
@@ -41,28 +73,11 @@ function PlayGameContent() {
                 </p>
             </div>
             
-            {game.data ? (
-                <Card>
-                    <CardContent className="p-6">
-                        <SortingGame gameData={game.data} />
-                    </CardContent>
-                </Card>
-            ) : (
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Coming Soon!</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex flex-col items-center justify-center text-center p-8">
-                        <Wrench className="h-16 w-16 text-muted-foreground mb-4" />
-                        <p className="text-muted-foreground mb-6">
-                            This game is under construction. Check back soon for a new way to play!
-                        </p>
-                        <Button asChild>
-                           <Link href="/dashboard/student/games">Back to Games</Link>
-                        </Button>
-                    </CardContent>
-                </Card>
-            )}
+            <Card>
+                <CardContent className="p-6">
+                    {renderGame()}
+                </CardContent>
+            </Card>
         </div>
     );
 }
