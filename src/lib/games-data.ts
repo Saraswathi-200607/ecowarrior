@@ -93,5 +93,19 @@ export const games: Game[] = [
                 { name: "Over-fishing", category: "Harms Ecosystem" },
             ]
         }
+    },
+    {
+        id: "eco-match",
+        titleKey: "game_eco_match_title",
+        descriptionKey: "game_eco_match_desc",
+        ageGroup: '5-12',
+        data: null
+    },
+    {
+        id: "eco-crossword",
+        titleKey: "game_eco_crossword_title",
+        descriptionKey: "game_eco_crossword_desc",
+        ageGroup: '13-18',
+        data: null
     }
 ]
