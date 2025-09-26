@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { Fish, Trash2, Play, RefreshCw, Star, Anchor, ShieldAlert } from 'lucide-react';
+import { Fish, Trash2, Play, RefreshCw, Star, Anchor, ShieldAlert, Trash } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 
@@ -163,7 +163,7 @@ export function RiverRescueGame() {
             <>
                 <h2 className="text-2xl font-bold mb-2">Save the River!</h2>
                 <p className="text-muted-foreground max-w-md mb-4">
-                    Use your Arrow Keys to move the boat. Collect trash to score points, but avoid the fish and obstacles!
+                    Use your Arrow Keys to move the dustbin. Collect trash to score points, but avoid the fish and other hazards!
                 </p>
             </>
           )}
@@ -181,12 +181,12 @@ export function RiverRescueGame() {
         {/* Render animated background */}
         <div className="absolute inset-0 bg-repeat-y animate-[flow_10s_linear_infinite]" style={{backgroundImage: 'linear-gradient(to bottom, hsl(var(--primary) / 0.1), transparent 50%)', backgroundSize: '100% 200px'}}></div>
 
-        {/* Player Boat */}
+        {/* Player Dustbin */}
         <div
           className="absolute bottom-[10px] transition-transform duration-75"
           style={{ left: playerX, width: PLAYER_WIDTH, height: PLAYER_HEIGHT }}
         >
-            <Anchor className="w-full h-full text-foreground/80"/>
+            <Trash className="w-full h-full text-foreground/80"/>
         </div>
 
         {/* Game Objects */}
