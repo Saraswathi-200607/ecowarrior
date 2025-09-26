@@ -1,12 +1,13 @@
+
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { games } from "@/lib/games-data";
 import { useApp } from "@/context/app-context";
-import { ArrowRight, Gamepad2, Recycle, Leaf, Droplet, Wind, Sun, Trash2, Users } from "lucide-react";
+import { ArrowRight, Gamepad2, Recycle, Leaf, Droplet, Wind, Sun, Scale, Sprout } from "lucide-react";
 import Link from "next/link";
-import type { TranslationKeys } from "@/lib/locales/en.json";
+import { Badge } from "@/components/ui/badge";
 
 const iconMap: Record<string, React.ElementType> = {
     "waste-sorting": Recycle,
@@ -15,10 +16,17 @@ const iconMap: Record<string, React.ElementType> = {
     "water-usage": Droplet,
     "recycling-actions": Wind,
     "community-actions": Users,
+    "policy-simulator": Scale,
+    "ecosystem-balance": Sprout,
 };
 
 export default function StudentGamesPage() {
   const { t } = useApp();
+
+  const sortedGames = [...games].sort((a, b) => {
+    const ageOrder = { '5-12': 1, '13-18': 2, '18-24': 3 };
+    return ageOrder[a.ageGroup] - ageOrder[b.ageGroup];
+  });
 
   return (
     <div className="space-y-8">
@@ -33,21 +41,23 @@ export default function StudentGamesPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {games.map((game) => {
+        {sortedGames.map((game) => {
             const Icon = iconMap[game.id] || Gamepad2;
             return (
               <Card key={game.id} className="flex flex-col hover:shadow-lg transition-shadow">
-                  <CardHeader className="flex-row items-center gap-4 space-y-0">
-                      <div className="p-3 bg-muted rounded-full">
-                          <Icon className="h-6 w-6 text-primary" />
+                  <CardHeader>
+                      <div className="flex justify-between items-center">
+                        <CardTitle className="text-xl">{t(game.titleKey)}</CardTitle>
+                        <Badge variant="secondary">{game.ageGroup}</Badge>
                       </div>
-                      <div>
-                          <CardTitle className="text-xl">{t(game.titleKey)}</CardTitle>
-                      </div>
+                      <CardDescription className="flex items-center gap-4 pt-2">
+                         <div className="p-3 bg-muted rounded-full">
+                            <Icon className="h-6 w-6 text-primary" />
+                         </div>
+                         <p className="text-muted-foreground text-sm flex-1">{t(game.descriptionKey)}</p>
+                      </CardDescription>
                   </CardHeader>
-                  <CardContent className="flex-grow">
-                        <p className="text-muted-foreground text-sm">{t(game.descriptionKey)}</p>
-                  </CardContent>
+                  <CardContent className="flex-grow" />
                   <div className="p-6 pt-0">
                         <Button asChild className="w-full">
                           <Link href={`/dashboard/student/play-game?id=${game.id}`}>

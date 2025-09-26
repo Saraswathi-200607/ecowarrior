@@ -1,3 +1,4 @@
+
 import type { TranslationKeys } from "./locales/en.json";
 
 type Item = {
@@ -15,6 +16,7 @@ type Game = {
     titleKey: TranslationKeys;
     descriptionKey: TranslationKeys;
     data: GameData;
+    ageGroup: '5-12' | '13-18' | '18-24';
 }
 
 export const games: Game[] = [
@@ -22,6 +24,7 @@ export const games: Game[] = [
         id: "waste-sorting",
         titleKey: "game_waste_sorting_title",
         descriptionKey: "game_waste_sorting_desc",
+        ageGroup: '5-12',
         data: {
             categories: ["Recyclable", "Organic", "Landfill"],
             items: [
@@ -40,6 +43,7 @@ export const games: Game[] = [
         id: "energy-sources",
         titleKey: "game_energy_sources_title",
         descriptionKey: "game_energy_sources_desc",
+        ageGroup: '5-12',
         data: {
             categories: ["Renewable", "Non-Renewable"],
             items: [
@@ -54,73 +58,36 @@ export const games: Game[] = [
         }
     },
     {
-        id: "animal-habitats",
-        titleKey: "game_animal_habitats_title",
-        descriptionKey: "game_animal_habitats_desc",
+        id: "policy-simulator",
+        titleKey: "game_policy_simulator_title",
+        descriptionKey: "game_policy_simulator_desc",
+        ageGroup: '18-24',
         data: {
-            categories: ["Rainforest", "Desert", "Arctic"],
+            categories: ["High Impact", "Medium Impact", "Low Impact"],
             items: [
-                { name: "Monkey", category: "Rainforest" },
-                { name: "Camel", category: "Desert" },
-                { name: "Polar Bear", category: "Arctic" },
-                { name: "Toucan", category: "Rainforest" },
-                { name: "Scorpion", category: "Desert" },
-                { name: "Seal", category: "Arctic" },
-                { name: "Orchid", category: "Rainforest" },
-                { name: "Cactus", category: "Desert" },
+                { name: "Carbon Tax", category: "High Impact" },
+                { name: "Nationwide Plastic Ban", category: "High Impact" },
+                { name: "Subsidize Electric Vehicles", category: "Medium Impact" },
+                { name: "Invest in Public Transit", category: "Medium Impact" },
+                { name: "Launch Awareness Campaign", category: "Low Impact" },
+                { name: "Promote Community Gardens", category: "Low Impact" },
             ]
         }
     },
     {
-        id: "water-usage",
-        titleKey: "game_water_usage_title",
-        descriptionKey: "game_water_usage_desc",
+        id: "ecosystem-balance",
+        titleKey: "game_ecosystem_balance_title",
+        descriptionKey: "game_ecosystem_balance_desc",
+        ageGroup: '13-18',
         data: {
-            categories: ["Water Saving", "Water Wasting"],
+            categories: ["Boosts Ecosystem", "Harms Ecosystem"],
             items: [
-                { name: "Fixing Leaks", category: "Water Saving" },
-                { name: "Short Shower", category: "Water Saving" },
-                { name: "Running Tap While Brushing", category: "Water Wasting" },
-                { name: "Watering Lawn at Noon", category: "Water Wasting" },
-                { name: "Using a Bucket for Car Wash", category: "Water Saving" },
-                { name: "Full Laundry Load", category: "Water Saving" },
-                { name: "Long Bath", category: "Water Wasting" },
-            ]
-        }
-    },
-    {
-        id: "recycling-actions",
-        titleKey: "game_recycling_actions_title",
-        descriptionKey: "game_recycling_actions_desc",
-        data: {
-            categories: ["Reduce", "Reuse", "Recycle"],
-            items: [
-                { name: "Using a cloth bag", category: "Reuse" },
-                { name: "Turning off lights", category: "Reduce" },
-                { name: "Crushing cans", category: "Recycle" },
-                { name: "Refilling a water bottle", category: "Reuse" },
-                { name: "Taking shorter showers", category: "Reduce" },
-                { name: "Sorting paper from plastic", category: "Recycle" },
-                { name: "Donating old clothes", category: "Reuse" },
-                { name: "Buying products with less packaging", category: "Reduce" },
-            ]
-        }
-    },
-    {
-        id: "community-actions",
-        titleKey: "game_community_actions_title",
-        descriptionKey: "game_community_actions_desc",
-        data: {
-            categories: ["Helpful Actions", "Harmful Actions"],
-            items: [
-                { name: "Planting Trees", category: "Helpful Actions" },
-                { name: "Littering in a Park", category: "Harmful Actions" },
-                { name: "Organizing a Cleanup", category: "Helpful Actions" },
-                { name: "Wasting Water", category: "Harmful Actions" },
-                { name: "Using a Bicycle", category: "Helpful Actions" },
-                { name: "Leaving Lights On", category: "Harmful Actions" },
-                { name: "Volunteering for an NGO", category: "Helpful Actions" },
-                { name: "Single-Use Plastics", category: "Harmful Actions" },
+                { name: "Introduce Native Plants", category: "Boosts Ecosystem" },
+                { name: "Reforestation Project", category: "Boosts Ecosystem" },
+                { name: "Industrial Runoff", category: "Harms Ecosystem" },
+                { name: "Introduce Invasive Species", category: "Harms Ecosystem" },
+                { name: "Create Wildlife Corridor", category: "Boosts Ecosystem" },
+                { name: "Over-fishing", category: "Harms Ecosystem" },
             ]
         }
     }
