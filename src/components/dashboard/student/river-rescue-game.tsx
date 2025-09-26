@@ -1,9 +1,10 @@
 
+
 'use client';
 
 import { useState, useEffect, useCallback, useRef, MouseEvent } from 'react';
 import { Button } from '@/components/ui/button';
-import { Fish, Play, Star } from 'lucide-react';
+import { Play, Star } from 'lucide-react';
 import { PlayerRaft } from './player-raft';
 import { TrashBottle, TrashTire, RealisticFish, LogObstacle, RealisticTurtle, RealisticCrab } from './trash-icons';
 
@@ -231,10 +232,12 @@ export function RiverRescueGame() {
 
     return (
       <div 
-        className="w-full h-full relative overflow-hidden bg-gradient-to-b from-blue-300 to-cyan-500 dark:from-blue-800 dark:to-cyan-900 cursor-none"
+        className="w-full h-full relative overflow-hidden cursor-none"
         onMouseMove={handleMouseMove}
       >
-        <div className="absolute inset-0 bg-repeat-y animate-[flow_10s_linear_infinite]" style={{backgroundImage: 'linear-gradient(to bottom, hsl(var(--primary) / 0.1), transparent 50%)', backgroundSize: '100% 200px'}}></div>
+        <div className="absolute inset-0 animate-flow bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(33,150,243,0.3),rgba(255,255,255,0))]" style={{backgroundSize: '200% 200%', animation: 'flow 8s linear infinite'}}></div>
+        <div className="absolute inset-0 bg-blue-500/30 dark:bg-blue-900/40"></div>
+
 
         <div
           className="absolute bottom-[20px] transition-transform duration-75 ease-linear"
@@ -293,8 +296,8 @@ export function RiverRescueGame() {
       </div>
        <style>{`
         @keyframes flow {
-            from { background-position-y: 0; }
-            to { background-position-y: 200px; }
+            from { background-position: 0% 0%; }
+            to { background-position: -200% 0%; }
         }
         @keyframes score-popup {
             0% { transform: translateY(0) scale(1); opacity: 1; }
@@ -303,7 +306,12 @@ export function RiverRescueGame() {
         .animate-score-popup {
             animation: score-popup 1s ease-out forwards;
         }
+        .animate-flow {
+            animation: flow 8s linear infinite;
+        }
       `}</style>
     </div>
   );
 }
+
+    
