@@ -15,7 +15,7 @@ type Game = {
     id: string;
     titleKey: TranslationKeys;
     descriptionKey: TranslationKeys;
-    data: GameData;
+    data: GameData | null; // Can be null for games not yet implemented or that don't use sorting
     ageGroup: '5-12' | '13-18' | '18-24';
 }
 
@@ -39,23 +39,19 @@ export const games: Game[] = [
             ]
         }
     },
+     {
+        id: "recycle-bot-workshop",
+        titleKey: "game_recycle_bot_workshop_title",
+        descriptionKey: "game_recycle_bot_workshop_desc",
+        ageGroup: '13-18',
+        data: null, // This is a puzzle game, not a sorting game
+    },
     {
-        id: "energy-sources",
-        titleKey: "game_energy_sources_title",
-        descriptionKey: "game_energy_sources_desc",
-        ageGroup: '5-12',
-        data: {
-            categories: ["Renewable", "Non-Renewable"],
-            items: [
-                { name: "Sunlight", category: "Renewable" },
-                { name: "Coal", category: "Non-Renewable" },
-                { name: "Wind", category: "Renewable" },
-                { name: "Natural Gas", category: "Non-Renewable" },
-                { name: "Water (Hydro)", category: "Renewable" },
-                { name: "Crude Oil", category: "Non-Renewable" },
-                { name: "Geothermal Heat", category: "Renewable" },
-            ]
-        }
+        id: "sustainability-city",
+        titleKey: "game_sustainability_city_title",
+        descriptionKey: "game_sustainability_city_desc",
+        ageGroup: '18-24',
+        data: null, // This is a city-builder game, not a sorting game
     },
     {
         id: "policy-simulator",

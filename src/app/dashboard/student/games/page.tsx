@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { games } from "@/lib/games-data";
 import { useApp } from "@/context/app-context";
-import { ArrowRight, Gamepad2, Recycle, Leaf, Droplet, Wind, Sun, Scale, Sprout, Users } from "lucide-react";
+import { ArrowRight, Gamepad2, Recycle, Leaf, Droplet, Wind, Sun, Scale, Sprout, Users, Building, Wrench } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 
@@ -18,6 +18,8 @@ const iconMap: Record<string, React.ElementType> = {
     "community-actions": Users,
     "policy-simulator": Scale,
     "ecosystem-balance": Sprout,
+    "sustainability-city": Building,
+    "recycle-bot-workshop": Wrench,
 };
 
 export default function StudentGamesPage() {
