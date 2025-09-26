@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { games } from "@/lib/games-data";
 import { useApp } from "@/context/app-context";
-import { ArrowRight, Gamepad2, Recycle, Leaf, Droplet, Wind, Sun, Scale, Sprout } from "lucide-react";
+import { ArrowRight, Gamepad2, Recycle, Leaf, Droplet, Wind, Sun, Scale, Sprout, Users } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 
