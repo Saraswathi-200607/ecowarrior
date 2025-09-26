@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Suspense } from 'react';
@@ -10,6 +11,7 @@ import { Gamepad2, Loader2, Wrench } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { RiverRescueGame } from '@/components/dashboard/student/river-rescue-game';
+import { EcoCrosswordGame } from '@/components/dashboard/student/eco-crossword-game';
 
 function PlayGameContent() {
     const { t } = useApp();
@@ -34,10 +36,15 @@ function PlayGameContent() {
       switch(game.id) {
         case 'river-rescue':
           return <RiverRescueGame />;
+        case 'eco-crossword':
+            if (game.data && 'grid' in game.data) {
+                return <EcoCrosswordGame gameData={game.data} />;
+            }
+            break;
         case 'waste-sorting':
         case 'policy-simulator':
         case 'ecosystem-balance':
-          if (game.data) {
+          if (game.data && 'categories' in game.data) {
             return <SortingGame gameData={game.data} />;
           }
           break;
