@@ -49,68 +49,72 @@ export function TrashTire({ className, size = 24 }: IconProps) {
   );
 }
 
-export function RealisticFish({ className, size = 24 }: IconProps) {
+export function RealisticFish({ className, size = 32 }: IconProps) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
             width={size}
             height={size}
             viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={cn("animate-pulse", className)}
+            className={cn("drop-shadow-lg", className)}
         >
-            <g transform="rotate(45 12 12)">
-                <path d="M6.5 12.5C6.5 12.5 2 11 2 8C2 5 6.5 4.5 6.5 4.5L14 12L6.5 19.5C6.5 19.5 2 17 2 14C2 11 6.5 12.5 6.5 12.5Z" fill="#F59E0B" stroke="#D97706"/>
-                <path d="M14 12L22 7V17L14 12Z" fill="#FBBE24" stroke="#D97706"/>
-                <circle cx="8" cy="9" r="1" fill="black" />
-            </g>
+            <defs>
+                <linearGradient id="fish-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style={{stopColor: '#f97316', stopOpacity: 1}} />
+                    <stop offset="100%" style={{stopColor: '#fde047', stopOpacity: 1}} />
+                </linearGradient>
+            </defs>
+            <path d="M21.08 11.23a1 1 0 0 0-1.12.18l-1.8 1.8a5.27 5.27 0 0 0-3.18-1.18c-3.8 0-6.19 2.87-7.23 4.14a.52.52 0 0 1-.7 0C5.92 14.87 3.53 12 0 12v1c3.1 0 4.93 2.58 6.13 4.05.74.9 1.55 1.95 2.87 1.95 1.5 0 2.4-1.23 3.32-2.31l.06-.07a9.54 9.54 0 0 0 2-2.84l1.8-1.8a1 1 0 0 0 .18-1.12z" fill="url(#fish-gradient)"/>
+            <path d="M15.42 15.45c.3.91 1.09 2.1 2.58 2.1s2-1.39 2.37-2.13a1 1 0 0 0-1-.61 10.2 10.2 0 0 1-3.34.43 1 1 0 0 0-.61 1.21z" fill="#f97316"/>
+            <path d="M15.16 8.5a1 1 0 0 0 .84-1.2A5.15 5.15 0 0 0 12.33 3a1 1 0 0 0-.25 2A3.15 3.15 0 0 1 14 7.3a1 1 0 0 0 1.16 1.2z" fill="#f97316"/>
+            <circle cx="17.5" cy="12.5" r="1.5" fill="#1e293b"/>
+            <circle cx="17.7" cy="12.3" r="0.5" fill="white"/>
         </svg>
     )
 }
 
-export function RealisticTurtle({ className, size = 24 }: IconProps) {
+export function RealisticTurtle({ className, size = 32 }: IconProps) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
             width={size}
             height={size}
             viewBox="0 0 24 24"
-            fill="#6A994E"
-            stroke="#386641"
-            strokeWidth="1"
-            className={cn("drop-shadow-md", className)}
+            className={cn("drop-shadow-lg", className)}
         >
-            <path d="M12 2 C16 2 20 6 20 12 S16 22 12 22 4 18 4 12 8 2 12 2 Z" fill="#A7C957" />
-            <path d="M12 3 C15.5 3 19 6.5 19 12 S15.5 21 12 21 5 17.5 5 12 8.5 3 12 3 Z" />
-            <path d="M9 9 L7 7 M15 9 L17 7 M9 15 L7 17 M15 15 L17 17" strokeLinecap="round" strokeWidth="1.5" />
-            <circle cx="12" cy="5" r="2" fill="#F2E8CF" />
-            <circle cx="12" cy="4.5" r="0.5" fill="black" />
+            <path d="M15.14 7.1L13 5.5l-2.14 1.6L13 8.44l2.14-1.34z" fill="#166534"/>
+            <path d="M11 5.5L8.86 7.1 11 8.44l-2.14 2.94L6.71 10.5 5.29 13.37l2.86.89 1 2.68L11 15.5l2-1.44 2 1.44 1.86-1.43-1-2.68 2.86-.89L17.29 10.5l-2.15-.88L13 8.44 11 5.5z" fill="#22c55e"/>
+            <path d="M11 15.5L9.14 16.94l1 2.68L11 21l2-1.38 2 1.38.86-1.38-1-2.68L13 15.5l-2 1.44-2-1.44z" fill="#16a34a"/>
+            <path d="M13 5.5l-2.14-2-1.57.9L11 5.5z" fill="#15803d"/>
+            <path d="M15.14 7.1l1.57-.9L18.86 9l-2.15.88L15.14 7.1z" fill="#15803d"/>
+            <circle cx="12" cy="4.5" r="2.5" fill="#16a34a"/>
+            <circle cx="12" cy="4" r="0.75" fill="#1e293b"/>
         </svg>
     )
 }
 
-export function RealisticCrab({ className, size = 24 }: IconProps) {
+export function RealisticCrab({ className, size = 32 }: IconProps) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
             width={size}
             height={size}
             viewBox="0 0 24 24"
-            fill="#E53E3E"
-            stroke="#9B2C2C"
-            strokeWidth="1"
-            className={cn("drop-shadow-md", className)}
+            className={cn("drop-shadow-lg", className)}
         >
-            <path d="M4 12c0-4.42 3.58-8 8-8s8 3.58 8 8c0 2.95-1.61 5.54-4 6.92V20H8v-1.08C5.61 17.54 4 14.95 4 12z" />
-            <path d="M2 12h2m16 0h2" />
-            <path d="M5 10l-3-2m17 2l3-2" />
-            <path d="M5 14l-3 2m17-2l3 2" />
-            <circle cx="9" cy="12" r="1" fill="white" stroke="black" strokeWidth="0.5" />
-            <circle cx="15" cy="12" r="1" fill="white" stroke="black" strokeWidth="0.5" />
+             <defs>
+                <linearGradient id="crab-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style={{stopColor: '#ef4444', stopOpacity: 1}} />
+                    <stop offset="100%" style={{stopColor: '#b91c1c', stopOpacity: 1}} />
+                </linearGradient>
+            </defs>
+            <path d="M22 10.5c0-4-3-4-3-4s-1 2-4 2-4-2-4-2-3 0-3 4c0 3.33 2 5.5 5 5.5h4c3 0 5-2.17 5-5.5z" fill="url(#crab-gradient)"/>
+            <path d="M2.68 15.15a1 1 0 0 0 1.25-.19l2.4-3.6a1 1 0 0 0-1.66-1.1l-2.4 3.6a1 1 0 0 0 .41 1.29z" fill="#b91c1c"/>
+            <path d="M21.32 15.15a1 1 0 0 1-1.25-.19l-2.4-3.6a1 1 0 1 1 1.66-1.1l2.4 3.6a1 1 0 0 1-.41 1.29z" fill="#b91c1c"/>
+            <path d="M6 16s-4 0-4 3h3c-1-1 0-3 1-3z" fill="#ef4444" stroke="#991b1b" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M18 16s4 0 4 3h-3c1-1 0-3-1-3z" fill="#ef4444" stroke="#991b1b" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M8.5 12.5a.5.5 0 0 1 1 0 .5.5 0 0 1-1 0z" fill="#f8fafc"/>
+            <path d="M14.5 12.5a.5.5 0 0 1 1 0 .5.5 0 0 1-1 0z" fill="#f8fafc"/>
         </svg>
     )
 }
@@ -131,3 +135,5 @@ export function LogObstacle({ className, size = 24 }: IconProps) {
         </svg>
     )
 }
+
+    
