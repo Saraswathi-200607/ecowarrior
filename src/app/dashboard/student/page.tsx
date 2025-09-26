@@ -9,7 +9,8 @@ import { useApp } from "@/context/app-context";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { Calendar } from "@/components/ui/calendar";
 import { useEffect, useState } from "react";
-import { isSameDay, startOfMonth, eachDayOfInterval, isBefore, subDays, endOfDay } from "date-fns";
+import { isSameDay, startOfMonth, eachDayOfInterval, isBefore, subDays, endOfDay, parseISO } from "date-fns";
+import { events } from "@/lib/events-data";
 
 
 const weeklyData = [
@@ -18,6 +19,8 @@ const weeklyData = [
   { week: "Week 3", tasks: 2, points: 200 },
   { week: "Week 4", tasks: 4, points: 400 },
 ];
+
+const eventDays = events.map(event => parseISO(event.date));
 
 export default function StudentDashboardPage() {
   const { t } = useApp();
@@ -116,21 +119,23 @@ export default function StudentDashboardPage() {
             Your Activity Streak
           </CardTitle>
           <CardDescription>
-            You've been active on green days. Missed days are shown in red. Keep up the great work!
+            You've been active on green days. Missed days are in red. Upcoming events are in blue!
           </CardDescription>
         </CardHeader>
         <CardContent className="flex justify-center">
             <Calendar
               mode="multiple"
-              selected={[...activeDays, ...missedDays]}
+              selected={[...activeDays, ...missedDays, ...eventDays]}
               onSelect={() => {}}
               modifiers={{
                 active: activeDays,
-                missed: missedDays
+                missed: missedDays,
+                event: eventDays,
               }}
               modifiersClassNames={{
                 active: 'day-active',
                 missed: 'day-missed',
+                event: 'day-event',
               }}
               className="p-0"
             />
