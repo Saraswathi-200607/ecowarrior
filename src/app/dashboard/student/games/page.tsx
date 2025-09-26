@@ -26,7 +26,7 @@ export default function StudentGamesPage() {
   const { t } = useApp();
 
   const sortedGames = [...games].sort((a, b) => {
-    const ageOrder = { '5-12': 1, '13-18': 2, '18-24': 3 };
+    const ageOrder: Record<string, number> = { '5-12': 1, '13-18': 2, '18-24': 3 };
     return ageOrder[a.ageGroup] - ageOrder[b.ageGroup];
   });
 
