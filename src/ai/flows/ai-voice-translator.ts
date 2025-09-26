@@ -74,7 +74,8 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
     // 1. Transcribe audio to text
     const transcriptionPrompt = ai.definePrompt({
       name: 'transcriptionPrompt',
-      input: { schema: AiVoiceTranslatorInputSchema },
+      input: { schema: z.object({ audioDataUri: z.string() }) },
+      model: 'googleai/gemini-1.5-flash',
       prompt: `You are an expert audio transcription service. Transcribe the user's audio accurately. The user has provided the following audio: {{media url=audioDataUri}}`,
     });
 
@@ -88,12 +89,12 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
 
     // 2. Get answer in the target language
     const { text: answerText } = await ai.generate({
-        model: 'googleai/gemini-1.5-flash',
+        model: 'googleai/gemini-2.5-flash',
         prompt: `You are a helpful assistant for an environmental education app called Eco Journey. The user's question is: "${transcribedText}". Answer this question concisely in ${targetLanguage}.`,
     });
 
     if (!answerText) {
-      throw new Error('Could not get an answer.');
+      throw new Error('Could not get an answer from the AI assistant.');
     }
 
     // 3. Convert answer text to speech
