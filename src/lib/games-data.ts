@@ -13,12 +13,13 @@ export type GameData = {
 
 export type CrosswordData = {
   theme: string;
-  grid: (string | null)[][];
+  grid: ({ num: number; letter: string } | null)[][];
   clues: {
-    across: { num: number, clue: string, answer: string }[];
-    down: { num: number, clue: string, answer: string }[];
+    across: { num: number; clue: string }[];
+    down: { num: number; clue: string }[];
   };
 };
+
 
 export type Game = {
     id: string;
@@ -98,7 +99,7 @@ export const games: Game[] = [
         titleKey: "game_eco_match_title",
         descriptionKey: "game_eco_match_desc",
         ageGroup: '5-12',
-        data: null
+        data: { categories: [], items: [] }
     },
     {
         id: "eco-crossword",
@@ -118,18 +119,25 @@ export const games: Game[] = [
             ],
             clues: {
                 across: [
-                    { num: 1, clue: 'Large area covered chiefly with trees and undergrowth', answer: 'FOREST' },
-                    { num: 4, clue: 'Land consisting of marshes or swamps', answer: 'WETLAND' },
-                    { num: 6, clue: 'A dry, barren area of land', answer: 'DESERT' },
-                    { num: 7, clue: 'Underwater ecosystem characterized by reef-building animals', answer: 'CORAL' },
+                    { num: 1, clue: 'Large area covered chiefly with trees and undergrowth' },
+                    { num: 4, clue: 'Land consisting of marshes or swamps' },
+                    { num: 6, clue: 'A dry, barren area of land' },
+                    { num: 7, clue: 'Underwater ecosystem characterized by reef-building animals' },
                 ],
                 down: [
-                    { num: 1, clue: 'A large body of water that is part of an ocean', answer: 'OCEAN' },
-                    { num: 2, clue: 'A community of interacting organisms and their physical environment', answer: 'ECOSYSTEM' },
-                    { num: 3, clue: 'A large, open area of country with grass and few trees', answer: 'GRASSLAND' },
-                    { num: 5, clue: 'A structure made by an animal, especially a bird, for laying eggs', answer: 'NEST' },
+                    { num: 1, clue: 'A large body of water that is part of an ocean' },
+                    { num: 2, clue: 'A community of interacting organisms and their physical environment' },
+                    { num: 3, clue: 'A large, open area of country with grass and few trees' },
+                    { num: 5, clue: 'A structure made by an animal, especially a bird, for laying eggs' },
                 ],
             }
         }
+    },
+    {
+        id: "forest-guardian",
+        titleKey: "game_forest_guardian_title",
+        descriptionKey: "game_forest_guardian_desc",
+        ageGroup: '13-18',
+        data: null
     }
 ]
