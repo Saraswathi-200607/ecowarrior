@@ -3,13 +3,11 @@
 
 import { useState, useEffect, useCallback, useRef, MouseEvent } from 'react';
 import { Button } from '@/components/ui/button';
-import { Fish, Play, RefreshCw, Star, ShieldAlert } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { Fish, Play, Star } from 'lucide-react';
 import { PlayerRaft } from './player-raft';
-import { TrashBottle, TrashTire, RealisticFish, LogObstacle } from './trash-icons';
+import { TrashBottle, TrashTire, RealisticFish, LogObstacle, RealisticTurtle, RealisticCrab } from './trash-icons';
 
-type GameObjectType = 'trash' | 'fish' | 'obstacle';
-type TrashType = 'bottle' | 'tire';
+type GameObjectType = 'trash' | 'fish' | 'obstacle' | 'animal';
 
 type GameObject = {
   id: number;
@@ -17,25 +15,30 @@ type GameObject = {
   x: number;
   y: number;
   element: React.ReactNode;
-  trashType?: TrashType;
+  points: number;
 };
 
-const GAME_WIDTH = 400;
+type ScoreAnimation = {
+  id: number;
+  value: number;
+  x: number;
+  y: number;
+}
+
+const GAME_WIDTH = '100%';
 const GAME_HEIGHT = 600;
 const GAME_DURATION = 45; // seconds
 const PLAYER_WIDTH = 80;
 const PLAYER_HEIGHT = 60;
 const OBJECT_SPEED = 2.5;
 
-const trashTypes: {type: TrashType, element: React.ReactNode}[] = [
-    { type: 'bottle', element: <TrashBottle className="w-6 h-6" /> },
-    { type: 'tire', element: <TrashTire className="w-6 h-6" /> },
-];
-
-const objectConfigs: {type: GameObjectType, element: React.ReactNode, points: number, weight: number}[] = [
-    { type: 'trash', element: <TrashBottle />, points: 10, weight: 6 },
-    { type: 'fish', element: <RealisticFish className="w-8 h-8" />, points: -20, weight: 2 },
-    { type: 'obstacle', element: <LogObstacle className="w-10 h-6" />, points: -15, weight: 2 },
+const objectConfigs: {type: GameObjectType, element: React.ReactNode, points: number, weight: number, size: {w: number, h: number}}[] = [
+    { type: 'trash', element: <TrashBottle />, points: 10, weight: 5, size: {w: 24, h: 24} },
+    { type: 'trash', element: <TrashTire />, points: 15, weight: 3, size: {w: 24, h: 24} },
+    { type: 'fish', element: <RealisticFish className="w-8 h-8" />, points: -20, weight: 2, size: {w: 32, h: 32} },
+    { type: 'animal', element: <RealisticTurtle className="w-8 h-8" />, points: -25, weight: 1.5, size: {w: 32, h: 32} },
+    { type: 'animal', element: <RealisticCrab className="w-8 h-8" />, points: -15, weight: 2, size: {w: 32, h: 32} },
+    { type: 'obstacle', element: <LogObstacle className="w-10 h-6" />, points: -10, weight: 2.5, size: {w: 40, h: 24} },
 ];
 const totalWeight = objectConfigs.reduce((sum, obj) => sum + obj.weight, 0);
 
@@ -45,15 +48,18 @@ export function RiverRescueGame() {
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(GAME_DURATION);
   const [objects, setObjects] = useState<GameObject[]>([]);
-  const [playerX, setPlayerX] = useState(GAME_WIDTH / 2 - PLAYER_WIDTH / 2);
+  const [playerX, setPlayerX] = useState(0);
   const [highScore, setHighScore] = useState(0);
+  const [scoreAnimations, setScoreAnimations] = useState<ScoreAnimation[]>([]);
   const gameLoopRef = useRef<number>();
   const gameContainerRef = useRef<HTMLDivElement>(null);
-  const { toast } = useToast();
 
   useEffect(() => {
     const storedHighScore = localStorage.getItem('riverRescueHighScore') || '0';
     setHighScore(parseInt(storedHighScore, 10));
+    if (gameContainerRef.current) {
+        setPlayerX(gameContainerRef.current.offsetWidth / 2 - PLAYER_WIDTH / 2);
+    }
   }, []);
 
   const startGame = () => {
@@ -61,11 +67,29 @@ export function RiverRescueGame() {
     setScore(0);
     setTimeLeft(GAME_DURATION);
     setObjects([]);
-    setPlayerX(GAME_WIDTH / 2 - PLAYER_WIDTH / 2);
+    setScoreAnimations([]);
+    if (gameContainerRef.current) {
+        setPlayerX(gameContainerRef.current.offsetWidth / 2 - PLAYER_WIDTH / 2);
+    }
     gameContainerRef.current?.focus();
+  };
+  
+  const createScoreAnimation = (value: number, x: number) => {
+    const newAnimation = {
+      id: Date.now(),
+      value,
+      x,
+      y: GAME_HEIGHT - PLAYER_HEIGHT - 50,
+    };
+    setScoreAnimations(prev => [...prev, newAnimation]);
+    setTimeout(() => {
+      setScoreAnimations(prev => prev.filter(anim => anim.id !== newAnimation.id));
+    }, 1000);
   };
 
   const spawnObject = useCallback(() => {
+    const gameWidth = gameContainerRef.current?.offsetWidth || 0;
+    if (gameWidth === 0) return;
     if (Math.random() < 0.95) return;
     
     let random = Math.random() * totalWeight;
@@ -79,23 +103,14 @@ export function RiverRescueGame() {
     }
 
     if (!selectedConfig) return;
-
-    let element = selectedConfig.element;
-    let trashType: TrashType | undefined;
-
-    if (selectedConfig.type === 'trash') {
-        const selectedTrash = trashTypes[Math.floor(Math.random() * trashTypes.length)];
-        element = selectedTrash.element;
-        trashType = selectedTrash.type;
-    }
     
     const newObject: GameObject = {
       id: Date.now() + Math.random(),
       type: selectedConfig.type,
-      x: Math.random() * (GAME_WIDTH - 30),
+      x: Math.random() * (gameWidth - selectedConfig.size.w),
       y: -40,
-      element: element,
-      trashType: trashType,
+      element: selectedConfig.element,
+      points: selectedConfig.points,
     };
     setObjects(prev => [...prev, newObject]);
   }, []);
@@ -108,10 +123,14 @@ export function RiverRescueGame() {
         let newScore = score;
         const remainingObjects = prevObjects.map(obj => ({ ...obj, y: obj.y + OBJECT_SPEED }))
             .filter(obj => {
-                if (obj.y > GAME_HEIGHT) return false;
+                const gameHeight = gameContainerRef.current?.offsetHeight || GAME_HEIGHT;
+                if (obj.y > gameHeight) return false;
 
-                const playerRect = { x: playerX, y: GAME_HEIGHT - PLAYER_HEIGHT - 20, width: PLAYER_WIDTH, height: PLAYER_HEIGHT };
-                const objectRect = { x: obj.x, y: obj.y, width: 30, height: 30 };
+                const playerRect = { x: playerX, y: gameHeight - PLAYER_HEIGHT - 20, width: PLAYER_WIDTH, height: PLAYER_HEIGHT };
+                
+                const config = objectConfigs.find(c => c.element === obj.element);
+                const objSize = config ? config.size : { w: 30, h: 30 };
+                const objectRect = { x: obj.x, y: obj.y, width: objSize.w, height: objSize.h };
 
                 if (
                     playerRect.x < objectRect.x + objectRect.width &&
@@ -119,10 +138,8 @@ export function RiverRescueGame() {
                     playerRect.y < objectRect.y + objectRect.height &&
                     playerRect.y + playerRect.height > objectRect.y
                 ) {
-                    const config = objectConfigs.find(o => o.type === obj.type);
-                    if (config) {
-                        newScore += config.points;
-                    }
+                    newScore += obj.points;
+                    createScoreAnimation(obj.points, playerRect.x + playerRect.width / 2);
                     return false;
                 }
                 return true;
@@ -168,11 +185,12 @@ export function RiverRescueGame() {
   }, [gameState, gameLoop, score, highScore]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (gameState !== 'playing') return;
+    if (gameState !== 'playing' || !gameContainerRef.current) return;
+    const gameWidth = gameContainerRef.current.offsetWidth;
     if (e.key === 'ArrowLeft') {
       setPlayerX(prev => Math.max(0, prev - 25));
     } else if (e.key === 'ArrowRight') {
-      setPlayerX(prev => Math.min(GAME_WIDTH - PLAYER_WIDTH, prev + 25));
+      setPlayerX(prev => Math.min(gameWidth - PLAYER_WIDTH, prev + 25));
     }
   };
 
@@ -181,7 +199,7 @@ export function RiverRescueGame() {
       const gameRect = gameContainerRef.current.getBoundingClientRect();
       const mouseX = e.clientX - gameRect.left;
       const newPlayerX = mouseX - PLAYER_WIDTH / 2;
-      setPlayerX(Math.max(0, Math.min(GAME_WIDTH - PLAYER_WIDTH, newPlayerX)));
+      setPlayerX(Math.max(0, Math.min(gameRect.width - PLAYER_WIDTH, newPlayerX)));
   }
 
 
@@ -220,7 +238,7 @@ export function RiverRescueGame() {
 
         <div
           className="absolute bottom-[20px] transition-transform duration-75 ease-linear"
-          style={{ left: playerX, width: PLAYER_WIDTH, height: PLAYER_HEIGHT }}
+          style={{ left: playerX, width: PLAYER_WIDTH, height: PLAYER_HEIGHT, transform: `translateX(${playerX}px)` }}
         >
             <PlayerRaft />
         </div>
@@ -228,10 +246,23 @@ export function RiverRescueGame() {
         {objects.map(obj => (
           <div
             key={obj.id}
-            className="absolute w-8 h-8 flex items-center justify-center"
+            className="absolute flex items-center justify-center"
             style={{ left: `${obj.x}px`, top: `${obj.y}px` }}
           >
             {obj.element}
+          </div>
+        ))}
+         {scoreAnimations.map(anim => (
+          <div
+            key={anim.id}
+            className="absolute font-bold text-lg animate-score-popup"
+            style={{
+              left: anim.x,
+              top: anim.y,
+              color: anim.value > 0 ? 'hsl(var(--primary))' : 'hsl(var(--destructive))',
+            }}
+          >
+            {anim.value > 0 ? `+${anim.value}` : anim.value}
           </div>
         ))}
       </div>
@@ -239,18 +270,22 @@ export function RiverRescueGame() {
   };
   
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4 w-full">
       <div className="w-full flex justify-around items-center font-bold text-lg p-2 bg-muted rounded-lg">
         <div className="flex items-center gap-2">
             <Star className="text-yellow-500 w-5 h-5" />
             <span>Score: {score}</span>
         </div>
         <div>Time: {timeLeft}s</div>
+         <div className="flex items-center gap-2">
+            <Star className="text-transparent w-5 h-5" />
+            <span>High Score: {highScore}</span>
+        </div>
       </div>
       <div 
         ref={gameContainerRef}
-        className="flex items-center justify-center border-4 border-muted rounded-lg overflow-hidden"
-        style={{ width: `${GAME_WIDTH}px`, height: `${GAME_HEIGHT}px` }}
+        className="w-full flex items-center justify-center border-4 border-muted rounded-lg overflow-hidden"
+        style={{ width: GAME_WIDTH, height: GAME_HEIGHT }}
         onKeyDown={handleKeyDown}
         tabIndex={0}
       >
@@ -260,6 +295,13 @@ export function RiverRescueGame() {
         @keyframes flow {
             from { background-position-y: 0; }
             to { background-position-y: 200px; }
+        }
+        @keyframes score-popup {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-50px) scale(1.2); opacity: 0; }
+        }
+        .animate-score-popup {
+            animation: score-popup 1s ease-out forwards;
         }
       `}</style>
     </div>

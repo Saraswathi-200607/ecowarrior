@@ -72,6 +72,50 @@ export function RealisticFish({ className, size = 24 }: IconProps) {
     )
 }
 
+export function RealisticTurtle({ className, size = 24 }: IconProps) {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={size}
+            height={size}
+            viewBox="0 0 24 24"
+            fill="#6A994E"
+            stroke="#386641"
+            strokeWidth="1"
+            className={cn("drop-shadow-md", className)}
+        >
+            <path d="M12 2 C16 2 20 6 20 12 S16 22 12 22 4 18 4 12 8 2 12 2 Z" fill="#A7C957" />
+            <path d="M12 3 C15.5 3 19 6.5 19 12 S15.5 21 12 21 5 17.5 5 12 8.5 3 12 3 Z" />
+            <path d="M9 9 L7 7 M15 9 L17 7 M9 15 L7 17 M15 15 L17 17" strokeLinecap="round" strokeWidth="1.5" />
+            <circle cx="12" cy="5" r="2" fill="#F2E8CF" />
+            <circle cx="12" cy="4.5" r="0.5" fill="black" />
+        </svg>
+    )
+}
+
+export function RealisticCrab({ className, size = 24 }: IconProps) {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={size}
+            height={size}
+            viewBox="0 0 24 24"
+            fill="#E53E3E"
+            stroke="#9B2C2C"
+            strokeWidth="1"
+            className={cn("drop-shadow-md", className)}
+        >
+            <path d="M4 12c0-4.42 3.58-8 8-8s8 3.58 8 8c0 2.95-1.61 5.54-4 6.92V20H8v-1.08C5.61 17.54 4 14.95 4 12z" />
+            <path d="M2 12h2m16 0h2" />
+            <path d="M5 10l-3-2m17 2l3-2" />
+            <path d="M5 14l-3 2m17-2l3 2" />
+            <circle cx="9" cy="12" r="1" fill="white" stroke="black" strokeWidth="0.5" />
+            <circle cx="15" cy="12" r="1" fill="white" stroke="black" strokeWidth="0.5" />
+        </svg>
+    )
+}
+
+
 export function LogObstacle({ className, size = 24 }: IconProps) {
     return (
          <svg

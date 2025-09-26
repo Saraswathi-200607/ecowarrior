@@ -74,7 +74,7 @@ function PlayGameContent() {
             </div>
             
             <Card>
-                <CardContent className="p-6">
+                <CardContent className="p-0 sm:p-6">
                     {renderGame()}
                 </CardContent>
             </Card>
