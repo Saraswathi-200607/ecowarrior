@@ -74,17 +74,7 @@ export const games: Game[] = [
         titleKey: "game_policy_simulator_title",
         descriptionKey: "game_policy_simulator_desc",
         ageGroup: '18-24',
-        data: {
-            categories: ["High Impact", "Medium Impact", "Low Impact"],
-            items: [
-                { name: "Carbon Tax", category: "High Impact" },
-                { name: "Nationwide Plastic Ban", category: "High Impact" },
-                { name: "Subsidize Electric Vehicles", category: "Medium Impact" },
-                { name: "Invest in Public Transit", category: "Medium Impact" },
-                { name: "Launch Awareness Campaign", category: "Low Impact" },
-                { name: "Promote Community Gardens", category: "Low Impact" },
-            ]
-        }
+        data: null
     },
     {
         id: "ecosystem-balance",
