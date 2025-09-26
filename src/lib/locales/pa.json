@@ -26,6 +26,7 @@
   "nav_student_tasks": "ਮੇਰੇ ਕਾਰਜ",
   "nav_student_quizzes": "ਕਵਿਜ਼",
   "nav_student_badges": "ਬੈਜ ਅਤੇ ਪੁਆਇੰਟ",
+  "nav_student_leaderboard": "ਲੀਡਰਬੋਰਡ",
   "nav_student_games": "ਖੇਡਾਂ",
   "nav_student_sdg": "SDG ਟੀਚੇ",
   "nav_student_ecobot": "ਈਕੋਬੋਟ",
@@ -178,7 +179,7 @@
   "settings_reminders_off_toast_title": "ਰੀਮਾਈਂਡਰ ਬੰਦ",
   "settings_reminder_toast_title": "ਸਿੱਖਣ ਦਾ ਸਮਾਂ!",
   "settings_reminder_toast_desc": "ਅੱਜ ਇੱਕ ਨਵਾਂ ਸਿਖਲਾਈ ਮਾਡਿਊਲ ਦੇਖਣਾ ਨਾ ਭੁੱਲੋ।",
-  "settings_reminder_time_label": "ਰੀਮਾਈਂダー ਦਾ ਸਮਾਂ",
+  "settings_reminder_time_label": "ਰੀਮਾਈਂਡダー ਦਾ ਸਮਾਂ",
   "settings_reminder_time_desc": "ਉਹ ਸਮਾਂ ਸੈੱਟ ਕਰੋ ਜਦੋਂ ਤੁਸੀਂ ਆਪਣਾ ਰੋਜ਼ਾਨਾ ਰੀਮਾਈਂਡਰ ਪ੍ਰਾਪਤ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ।",
   "events_page_subtitle": "ਮਹੱਤਵਪੂਰਨ ਗਲੋਬਲ ਅਤੇ ਸਥਾਨਕ ਵਾਤਾਵਰਣ ਸਮਾਗਮਾਂ ਬਾਰੇ ਸੂਚਿਤ ਰਹੋ।"
 }
