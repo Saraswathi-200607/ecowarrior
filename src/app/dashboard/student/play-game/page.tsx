@@ -87,7 +87,7 @@ function PlayGameContent() {
             </div>
             
             <Card>
-                <CardContent className="p-0 sm:p-6">
+                <CardContent className="p-0 sm:p-6 flex justify-center">
                     {renderGame()}
                 </CardContent>
             </Card>
