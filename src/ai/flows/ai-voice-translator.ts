@@ -72,10 +72,13 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
   },
   async (input) => {
     // 1. Transcribe audio to text
-    const { text: transcribedText } = await ai.generate({
-      model: 'googleai/gemini-pro-vision', // Use a valid multimodal model for transcription
-      prompt: [{ media: { url: input.audioDataUri } }, {text: 'Transcribe the audio.'}],
+    const transcriptionPrompt = ai.definePrompt({
+      name: 'transcriptionPrompt',
+      input: { schema: AiVoiceTranslatorInputSchema },
+      prompt: `You are an expert audio transcription service. Transcribe the user's audio accurately. The user has provided the following audio: {{media url=audioDataUri}}`,
     });
+
+    const { text: transcribedText } = await transcriptionPrompt(input);
 
     if (!transcribedText) {
       throw new Error('Could not transcribe audio.');
