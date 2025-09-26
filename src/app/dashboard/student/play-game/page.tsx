@@ -6,7 +6,7 @@ import { SortingGame } from '@/components/dashboard/student/sorting-game';
 import { games } from '@/lib/games-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useApp } from '@/context/app-context';
-import { Gamepad2, Loader2 } from 'lucide-react';
+import { Gamepad2, Loader2, Wrench } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
@@ -40,12 +40,29 @@ function PlayGameContent() {
                     {t(game.descriptionKey)}
                 </p>
             </div>
-
-            <Card>
-                <CardContent className="p-6">
-                    <SortingGame gameData={game.data} />
-                </CardContent>
-            </Card>
+            
+            {game.data ? (
+                <Card>
+                    <CardContent className="p-6">
+                        <SortingGame gameData={game.data} />
+                    </CardContent>
+                </Card>
+            ) : (
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Coming Soon!</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex flex-col items-center justify-center text-center p-8">
+                        <Wrench className="h-16 w-16 text-muted-foreground mb-4" />
+                        <p className="text-muted-foreground mb-6">
+                            This game is under construction. Check back soon for a new way to play!
+                        </p>
+                        <Button asChild>
+                           <Link href="/dashboard/student/games">Back to Games</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            )}
         </div>
     );
 }
