@@ -113,7 +113,9 @@ export default function EcoBotPage() {
                 </form>
             </div>
         </Card>
-        <audio ref={audioRef} className="hidden" />
+        <audio ref={audioRef} className="hidden">
+            <source type="audio/mpeg" />
+        </audio>
     </div>
   );
 }
