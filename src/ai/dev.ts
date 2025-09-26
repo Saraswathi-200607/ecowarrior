@@ -1,3 +1,4 @@
+'use server';
 import { config } from 'dotenv';
 config();
 
@@ -8,3 +9,4 @@ import '@/ai/flows/generate-learning-content.ts';
 import '@/ai/flows/generate-video-flow.ts';
 import '@/ai/flows/eco-bot-flow.ts';
 import '@/ai/flows/analyze-local-environment.ts';
+import '@/ai/flows/game-master-flow.ts';
