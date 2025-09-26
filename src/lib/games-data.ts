@@ -47,6 +47,13 @@ export const games: Game[] = [
         data: null, // This is a puzzle game, not a sorting game
     },
     {
+        id: "river-rescue",
+        titleKey: "game_river_rescue_title",
+        descriptionKey: "game_river_rescue_desc",
+        ageGroup: '13-18',
+        data: null, // This is an action game, not a sorting game
+    },
+    {
         id: "sustainability-city",
         titleKey: "game_sustainability_city_title",
         descriptionKey: "game_sustainability_city_desc",
