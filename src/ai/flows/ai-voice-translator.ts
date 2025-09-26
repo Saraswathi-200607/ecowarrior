@@ -9,7 +9,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import wav from 'wav';
 
 const LANGUAGE_MAP: Record<string, string> = {
   en: 'English',
@@ -35,33 +34,6 @@ export type AiVoiceTranslatorOutput = z.infer<typeof AiVoiceTranslatorOutputSche
 
 export async function aiVoiceTranslator(input: AiVoiceTranslatorInput): Promise<AiVoiceTranslatorOutput> {
   return aiVoiceTranslatorFlow(input);
-}
-
-async function toWav(
-  pcmData: Buffer,
-  channels = 1,
-  rate = 24000,
-  sampleWidth = 2
-): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const writer = new wav.Writer({
-      channels,
-      sampleRate: rate,
-      bitDepth: sampleWidth * 8,
-    });
-
-    const chunks: Buffer[] = [];
-    writer.on('data', (chunk) => {
-      chunks.push(chunk);
-    });
-    writer.on('end', () => {
-      const wavBuffer = Buffer.concat(chunks);
-      resolve(wavBuffer.toString('base64'));
-    });
-    writer.on('error', reject);
-    
-    writer.end(pcmData);
-  });
 }
 
 const aiVoiceTranslatorFlow = ai.defineFlow(
@@ -103,6 +75,7 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
       config: {
         responseModalities: ['AUDIO'],
         speechConfig: {
+          outputFormat: 'MP3',
           voiceConfig: {
             prebuiltVoiceConfig: { voiceName: 'Algenib' },
           },
@@ -115,16 +88,8 @@ const aiVoiceTranslatorFlow = ai.defineFlow(
       throw new Error('Text-to-speech conversion failed.');
     }
 
-    // 4. Convert the raw PCM audio to WAV format for browser compatibility
-    const pcmBuffer = Buffer.from(
-      ttsMedia.url.substring(ttsMedia.url.indexOf(',') + 1),
-      'base64'
-    );
-    
-    const wavBase64 = await toWav(pcmBuffer);
-
     return {
-      media: 'data:audio/wav;base64,' + wavBase64,
+      media: ttsMedia.url,
     };
   }
 );
