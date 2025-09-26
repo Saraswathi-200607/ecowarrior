@@ -32,6 +32,7 @@ const generateVideoFlow = ai.defineFlow(
     name: 'generateVideoFlow',
     inputSchema: GenerateVideoInputSchema,
     outputSchema: GenerateVideoOutputSchema,
+    timeout: 120000, // 2 minutes
   },
   async ({ prompt }) => {
     try {
