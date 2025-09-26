@@ -1,28 +1,44 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Fish, Trash2, Play, RefreshCw, Star } from 'lucide-react';
+import { Fish, Trash2, Play, RefreshCw, Star, Anchor, ShieldAlert } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
+type GameObjectType = 'trash' | 'fish' | 'obstacle';
 type GameObject = {
   id: number;
-  type: 'trash' | 'fish';
+  type: GameObjectType;
   x: number;
   y: number;
+  element: React.ReactNode;
 };
 
-const GAME_WIDTH = 500;
-const GAME_HEIGHT = 400;
-const GAME_DURATION = 30; // seconds
+const GAME_WIDTH = 400;
+const GAME_HEIGHT = 600;
+const GAME_DURATION = 45; // seconds
+const PLAYER_WIDTH = 50;
+const PLAYER_HEIGHT = 50;
+const OBJECT_SPEED = 2;
+
+const objectTypes: {type: GameObjectType, element: React.ReactNode, points: number}[] = [
+    { type: 'trash', element: <Trash2 size={24} className="text-yellow-900" />, points: 10 },
+    { type: 'fish', element: <Fish size={24} className="text-blue-500" />, points: -20 },
+    { type: 'obstacle', element: <ShieldAlert size={24} className="text-red-700" />, points: -15 },
+];
+
 
 export function RiverRescueGame() {
   const [gameState, setGameState] = useState<'idle' | 'playing' | 'finished'>('idle');
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(GAME_DURATION);
   const [objects, setObjects] = useState<GameObject[]>([]);
+  const [playerX, setPlayerX] = useState(GAME_WIDTH / 2 - PLAYER_WIDTH / 2);
   const [highScore, setHighScore] = useState(0);
+  const gameLoopRef = useRef<number>();
+  const gameContainerRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     const storedHighScore = localStorage.getItem('riverRescueHighScore') || '0';
@@ -34,102 +50,154 @@ export function RiverRescueGame() {
     setScore(0);
     setTimeLeft(GAME_DURATION);
     setObjects([]);
-  };
-
-  const handleObjectClick = (id: number, type: 'trash' | 'fish') => {
-    if (gameState !== 'playing') return;
-
-    if (type === 'trash') {
-      setScore(prev => prev + 10);
-    } else {
-      setScore(prev => prev - 20);
-    }
-    setObjects(prev => prev.filter(obj => obj.id !== id));
+    setPlayerX(GAME_WIDTH / 2 - PLAYER_WIDTH / 2);
+    gameContainerRef.current?.focus();
   };
 
   const spawnObject = useCallback(() => {
+    if (Math.random() < 0.95) return; // Reduce spawn rate
+    
+    const randomType = objectTypes[Math.floor(Math.random() * objectTypes.length)];
+    
     const newObject: GameObject = {
       id: Date.now() + Math.random(),
-      type: Math.random() > 0.4 ? 'trash' : 'fish',
-      x: Math.random() * (GAME_WIDTH - 40),
-      y: Math.random() * (GAME_HEIGHT - 40),
+      type: randomType.type,
+      x: Math.random() * (GAME_WIDTH - 30),
+      y: -30, // Start above the screen
+      element: randomType.element,
     };
     setObjects(prev => [...prev, newObject]);
-
-    // Self-destruct after some time
-    setTimeout(() => {
-        setObjects(prev => prev.filter(obj => obj.id !== newObject.id));
-    }, 2000 + Math.random() * 1500);
-
   }, []);
 
-  useEffect(() => {
+
+  const gameLoop = useCallback(() => {
     if (gameState !== 'playing') return;
 
-    const gameInterval = setInterval(spawnObject, 800);
-    const timerInterval = setInterval(() => {
-      setTimeLeft(prev => {
-        if (prev <= 1) {
-          setGameState('finished');
-          clearInterval(gameInterval);
-          clearInterval(timerInterval);
-           if (score > highScore) {
-            setHighScore(score);
-            localStorage.setItem('riverRescueHighScore', score.toString());
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+    // Move objects down
+    setObjects(prevObjects => {
+        const newObjects = prevObjects.map(obj => ({ ...obj, y: obj.y + OBJECT_SPEED })).filter(obj => obj.y < GAME_HEIGHT);
 
-    return () => {
-      clearInterval(gameInterval);
-      clearInterval(timerInterval);
-    };
-  }, [gameState, spawnObject, score, highScore]);
+        // Check for collisions
+        let newScore = score;
+        const remainingObjects = newObjects.filter(obj => {
+            const playerRect = { x: playerX, y: GAME_HEIGHT - PLAYER_HEIGHT - 10, width: PLAYER_WIDTH, height: PLAYER_HEIGHT };
+            const objectRect = { x: obj.x, y: obj.y, width: 30, height: 30 };
+
+            if (
+                playerRect.x < objectRect.x + objectRect.width &&
+                playerRect.x + playerRect.width > objectRect.x &&
+                playerRect.y < objectRect.y + objectRect.height &&
+                playerRect.y + playerRect.height > objectRect.y
+            ) {
+                const objectConfig = objectTypes.find(o => o.type === obj.type);
+                if (objectConfig) {
+                    newScore += objectConfig.points;
+                    toast({
+                        title: objectConfig.points > 0 ? `+${objectConfig.points} Points!` : `${objectConfig.points} Points!`,
+                        description: objectConfig.points > 0 ? "You collected some trash!" : `Ouch! You hit a ${obj.type}.`,
+                        variant: objectConfig.points > 0 ? 'default' : 'destructive',
+                        duration: 1500,
+                    });
+                }
+                return false; // Remove object on collision
+            }
+            return true;
+        });
+        setScore(newScore);
+        return remainingObjects;
+    });
+
+    // Spawn new objects
+    spawnObject();
+
+    gameLoopRef.current = requestAnimationFrame(gameLoop);
+  }, [gameState, playerX, score, spawnObject, toast]);
+
+  useEffect(() => {
+    if (gameState === 'playing') {
+      gameLoopRef.current = requestAnimationFrame(gameLoop);
+      
+      const timerInterval = setInterval(() => {
+        setTimeLeft(prev => {
+          if (prev <= 1) {
+            setGameState('finished');
+            clearInterval(timerInterval);
+            if (score > highScore) {
+              setHighScore(score);
+              localStorage.setItem('riverRescueHighScore', score.toString());
+            }
+            cancelAnimationFrame(gameLoopRef.current!);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+      
+      return () => {
+        clearInterval(timerInterval);
+        cancelAnimationFrame(gameLoopRef.current!);
+      };
+    }
+  }, [gameState, gameLoop, score, highScore]);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (gameState !== 'playing') return;
+    if (e.key === 'ArrowLeft') {
+      setPlayerX(prev => Math.max(0, prev - 20));
+    } else if (e.key === 'ArrowRight') {
+      setPlayerX(prev => Math.min(GAME_WIDTH - PLAYER_WIDTH, prev + 20));
+    }
+  };
+
 
   const renderContent = () => {
     if (gameState === 'idle' || gameState === 'finished') {
       return (
-        <div className="flex flex-col items-center justify-center h-full text-center">
-          {gameState === 'finished' && (
+        <div className="flex flex-col items-center justify-center h-full text-center p-4">
+          {gameState === 'finished' ? (
             <>
               <h2 className="text-3xl font-bold">Game Over!</h2>
-              <p className="text-xl mt-2 mb-4">Your final score: {score}</p>
+              <p className="text-xl mt-2 mb-4">Your final score: <span className="font-bold text-primary">{score}</span></p>
+            </>
+          ) : (
+            <>
+                <h2 className="text-2xl font-bold mb-2">Save the River!</h2>
+                <p className="text-muted-foreground max-w-md mb-4">
+                    Use your Arrow Keys to move the boat. Collect trash to score points, but avoid the fish and obstacles!
+                </p>
             </>
           )}
-          <h2 className="text-2xl font-bold mb-2">Save the River!</h2>
-          <p className="text-muted-foreground max-w-md mb-6">
-            Clean the river by clicking on the trash. Be careful not to click the fish! You have {GAME_DURATION} seconds. Good luck!
-          </p>
           <Button onClick={startGame} size="lg">
             <Play className="mr-2" />
             {gameState === 'finished' ? 'Play Again' : 'Start Game'}
           </Button>
-           <p className="text-lg font-bold mt-4">High Score: {highScore}</p>
+          <p className="text-lg font-bold mt-4">High Score: {highScore}</p>
         </div>
       );
     }
 
     return (
-      <div
-        className="relative w-full h-full bg-blue-200/50 dark:bg-blue-900/50 rounded-lg overflow-hidden"
-        style={{ width: `${GAME_WIDTH}px`, height: `${GAME_HEIGHT}px` }}
-      >
+      <div className="w-full h-full relative overflow-hidden bg-blue-200/50 dark:bg-blue-800/40">
+        {/* Render animated background */}
+        <div className="absolute inset-0 bg-repeat-y animate-[flow_10s_linear_infinite]" style={{backgroundImage: 'linear-gradient(to bottom, hsl(var(--primary) / 0.1), transparent 50%)', backgroundSize: '100% 200px'}}></div>
+
+        {/* Player Boat */}
+        <div
+          className="absolute bottom-[10px] transition-transform duration-75"
+          style={{ left: playerX, width: PLAYER_WIDTH, height: PLAYER_HEIGHT }}
+        >
+            <Anchor className="w-full h-full text-foreground/80"/>
+        </div>
+
+        {/* Game Objects */}
         {objects.map(obj => (
-          <button
+          <div
             key={obj.id}
-            onClick={() => handleObjectClick(obj.id, obj.type)}
-            className={cn(
-              'absolute w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300 transform hover:scale-110',
-              obj.type === 'trash' && 'text-yellow-900',
-              obj.type === 'fish' && 'text-blue-600'
-            )}
+            className="absolute w-8 h-8 flex items-center justify-center"
             style={{ left: `${obj.x}px`, top: `${obj.y}px` }}
           >
-            {obj.type === 'trash' ? <Trash2 size={24} /> : <Fish size={24} />}
-          </button>
+            {obj.element}
+          </div>
         ))}
       </div>
     );
@@ -142,11 +210,23 @@ export function RiverRescueGame() {
             <Star className="text-yellow-500" />
             <span>Score: {score}</span>
         </div>
-        <div>Time Left: {timeLeft}</div>
+        <div>Time Left: {timeLeft}s</div>
       </div>
-       <div className="flex items-center justify-center">
+      <div 
+        ref={gameContainerRef}
+        className="flex items-center justify-center border-4 border-muted rounded-lg overflow-hidden"
+        style={{ width: `${GAME_WIDTH}px`, height: `${GAME_HEIGHT}px` }}
+        onKeyDown={handleKeyDown}
+        tabIndex={0}
+      >
          {renderContent()}
       </div>
+       <style>{`
+        @keyframes flow {
+            from { background-position-y: 0; }
+            to { background-position-y: 200px; }
+        }
+      `}</style>
     </div>
   );
 }
