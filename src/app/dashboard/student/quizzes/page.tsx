@@ -127,7 +127,7 @@ export default function StudentQuizzesPage() {
                         <CardContent className="flex-grow" />
                         <div className="p-6 pt-0">
                              <Button asChild className="w-full">
-                                <Link href={`/dashboard/student/learn?q=${encodeURIComponent(topic.learnTopic)}`}>
+                                <Link href={`/dashboard/student/take-quiz?topic=${encodeURIComponent(topic.learnTopic)}`}>
                                     Start Quiz <ArrowRight className="ml-2 h-4 w-4" />
                                 </Link>
                             </Button>
