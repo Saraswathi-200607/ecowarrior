@@ -1,12 +1,11 @@
 'use client';
 
 import { generateLearningContent, GenerateLearningContentOutput } from "@/ai/flows/generate-learning-content";
-import { generateVideo } from "@/ai/flows/generate-video-flow";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle2, Gamepad2, Loader2, PartyPopper, Sparkles, Video, XCircle } from "lucide-react";
+import { CheckCircle2, Gamepad2, Loader2, PartyPopper, Sparkles, XCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, useMemo } from "react";
 import { SortingGame } from "./sorting-game";
@@ -17,12 +16,10 @@ export function LearningContent() {
     const searchParams = useSearchParams();
     const topic = searchParams.get('q');
     const [isLoading, setIsLoading] = useState(false);
-    const [isVideoGenerating, setIsVideoGenerating] = useState(false);
     const [content, setContent] = useState<GenerateLearningContentOutput | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
     const [quizStatus, setQuizStatus] = useState<Record<number, QuizStatus>>({});
-    const [videoUrl, setVideoUrl] = useState<string | null>(null);
     const { toast } = useToast();
 
     useEffect(() => {
@@ -32,7 +29,6 @@ export function LearningContent() {
             setError(null);
             setSelectedAnswers({});
             setQuizStatus({});
-            setVideoUrl(null);
 
             generateLearningContent({ topic })
                 .then(result => {
@@ -56,39 +52,6 @@ export function LearningContent() {
     const handleAnswerChange = (questionIndex: number, answer: string) => {
         setSelectedAnswers(prev => ({...prev, [questionIndex]: answer}));
     };
-
-    const handleGenerateVideo = async () => {
-        if (!content?.explanation) return;
-        setIsVideoGenerating(true);
-        setVideoUrl(null);
-        try {
-            const result = await generateVideo({ prompt: `Create a short, engaging animated video for students about ${topic}. The key points are: ${content.explanation.substring(0, 500)}` });
-            
-            if (result.videoDataUri) {
-                setVideoUrl(result.videoDataUri);
-                toast({
-                    title: 'Video Ready!',
-                    description: 'Your animated video has been generated.',
-                });
-            } else {
-                 toast({
-                    variant: 'destructive',
-                    title: 'Video Generation Failed',
-                    description: 'This feature requires a billing-enabled Google Cloud account. Please check your project setup.',
-                    duration: 8000,
-                 });
-            }
-        } catch (err) {
-             console.error("Failed to generate video:", err);
-             toast({
-                variant: 'destructive',
-                title: 'Video Generation Failed',
-                description: 'An unexpected error occurred while creating the video.',
-             });
-        } finally {
-            setIsVideoGenerating(false);
-        }
-    }
 
     const checkAnswer = (questionIndex: number) => {
         if (!content) return;
@@ -156,35 +119,6 @@ export function LearningContent() {
                         {formattedExplanation}
                     </div>
                 </CardContent>
-            </Card>
-
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Video /> Animated Video</CardTitle>
-                    <CardDescription>Watch a short, AI-generated video about this topic.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    {isVideoGenerating ? (
-                        <div className="flex items-center justify-center flex-col gap-2 h-48 bg-muted/50 rounded-lg">
-                            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                            <p className="text-muted-foreground">Generating your video... This can take a minute.</p>
-                        </div>
-                    ) : videoUrl ? (
-                         <div className="aspect-video bg-muted/50 rounded-lg">
-                           <video src={videoUrl} controls className="w-full h-full rounded-lg" />
-                         </div>
-                    ) : (
-                         <div className="flex items-center justify-center flex-col gap-2 h-48 bg-muted/50 rounded-lg">
-                            <p className="text-muted-foreground text-center">Click the button to generate an animated video.</p>
-                         </div>
-                    )}
-                </CardContent>
-                <CardFooter>
-                    <Button onClick={handleGenerateVideo} disabled={isVideoGenerating}>
-                        {isVideoGenerating ? <Loader2 className="mr-2 animate-spin" /> : <Sparkles className="mr-2" />}
-                        {videoUrl ? 'Re-generate Video' : 'Generate Video'}
-                    </Button>
-                </CardFooter>
             </Card>
             
             <Card>
