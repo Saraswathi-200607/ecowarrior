@@ -41,7 +41,6 @@ const studentNav: NavItem[] = [
   { href: '/dashboard/student/learn', labelKey: 'nav_student_learn', icon: Lightbulb },
   { href: '/dashboard/student/tasks', labelKey: 'nav_student_tasks', icon: BookCheck },
   { href: '/dashboard/student/quizzes', labelKey: 'nav_student_quizzes', icon: ClipboardList },
-  { href: '/dashboard/student/leaderboard', labelKey: 'nav_student_leaderboard', icon: Award },
   { href: '/dashboard/student/badges', labelKey: 'nav_student_badges', icon: Award },
   { href: '/dashboard/student/eco-bot', labelKey: 'nav_student_ecobot', icon: Bot },
   { href: '/dashboard/student/games', labelKey: 'nav_student_games', icon: Gamepad2 },
