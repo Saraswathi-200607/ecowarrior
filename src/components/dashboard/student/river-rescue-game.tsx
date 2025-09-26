@@ -1,13 +1,12 @@
 
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, MouseEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Fish, Play, RefreshCw, Star, ShieldAlert } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { PlayerRaft } from './player-raft';
-import { TrashBottle, TrashTire } from './trash-icons';
+import { TrashBottle, TrashTire, RealisticFish, LogObstacle } from './trash-icons';
 
 type GameObjectType = 'trash' | 'fish' | 'obstacle';
 type TrashType = 'bottle' | 'tire';
@@ -29,14 +28,14 @@ const PLAYER_HEIGHT = 60;
 const OBJECT_SPEED = 2.5;
 
 const trashTypes: {type: TrashType, element: React.ReactNode}[] = [
-    { type: 'bottle', element: <TrashBottle size={24} className="text-green-800" /> },
-    { type: 'tire', element: <TrashTire size={24} className="text-gray-800" /> },
+    { type: 'bottle', element: <TrashBottle className="w-6 h-6" /> },
+    { type: 'tire', element: <TrashTire className="w-6 h-6" /> },
 ];
 
 const objectConfigs: {type: GameObjectType, element: React.ReactNode, points: number, weight: number}[] = [
     { type: 'trash', element: <TrashBottle />, points: 10, weight: 6 },
-    { type: 'fish', element: <Fish size={24} className="text-blue-500 animate-pulse" />, points: -20, weight: 2 },
-    { type: 'obstacle', element: <ShieldAlert size={24} className="text-red-700" />, points: -15, weight: 2 },
+    { type: 'fish', element: <RealisticFish className="w-8 h-8" />, points: -20, weight: 2 },
+    { type: 'obstacle', element: <LogObstacle className="w-10 h-6" />, points: -15, weight: 2 },
 ];
 const totalWeight = objectConfigs.reduce((sum, obj) => sum + obj.weight, 0);
 
@@ -106,33 +105,28 @@ export function RiverRescueGame() {
     if (gameState !== 'playing') return;
 
     setObjects(prevObjects => {
-        const newObjects = prevObjects.map(obj => ({ ...obj, y: obj.y + OBJECT_SPEED })).filter(obj => obj.y < GAME_HEIGHT);
-
         let newScore = score;
-        const remainingObjects = newObjects.filter(obj => {
-            const playerRect = { x: playerX, y: GAME_HEIGHT - PLAYER_HEIGHT - 20, width: PLAYER_WIDTH, height: PLAYER_HEIGHT };
-            const objectRect = { x: obj.x, y: obj.y, width: 30, height: 30 };
+        const remainingObjects = prevObjects.map(obj => ({ ...obj, y: obj.y + OBJECT_SPEED }))
+            .filter(obj => {
+                if (obj.y > GAME_HEIGHT) return false;
 
-            if (
-                playerRect.x < objectRect.x + objectRect.width &&
-                playerRect.x + playerRect.width > objectRect.x &&
-                playerRect.y < objectRect.y + objectRect.height &&
-                playerRect.y + playerRect.height > objectRect.y
-            ) {
-                const config = objectConfigs.find(o => o.type === obj.type);
-                if (config) {
-                    newScore += config.points;
-                    toast({
-                        title: config.points > 0 ? `+${config.points} Points!` : `${config.points} Points!`,
-                        description: config.points > 0 ? "You collected some trash!" : `Ouch! You hit a ${obj.type}.`,
-                        variant: config.points > 0 ? 'default' : 'destructive',
-                        duration: 1500,
-                    });
+                const playerRect = { x: playerX, y: GAME_HEIGHT - PLAYER_HEIGHT - 20, width: PLAYER_WIDTH, height: PLAYER_HEIGHT };
+                const objectRect = { x: obj.x, y: obj.y, width: 30, height: 30 };
+
+                if (
+                    playerRect.x < objectRect.x + objectRect.width &&
+                    playerRect.x + playerRect.width > objectRect.x &&
+                    playerRect.y < objectRect.y + objectRect.height &&
+                    playerRect.y + playerRect.height > objectRect.y
+                ) {
+                    const config = objectConfigs.find(o => o.type === obj.type);
+                    if (config) {
+                        newScore += config.points;
+                    }
+                    return false;
                 }
-                return false;
-            }
-            return true;
-        });
+                return true;
+            });
         setScore(newScore);
         return remainingObjects;
     });
@@ -140,7 +134,7 @@ export function RiverRescueGame() {
     spawnObject();
 
     gameLoopRef.current = requestAnimationFrame(gameLoop);
-  }, [gameState, playerX, score, spawnObject, toast]);
+  }, [gameState, playerX, score, spawnObject]);
 
   useEffect(() => {
     if (gameState === 'playing') {
@@ -155,7 +149,9 @@ export function RiverRescueGame() {
               setHighScore(score);
               localStorage.setItem('riverRescueHighScore', score.toString());
             }
-            cancelAnimationFrame(gameLoopRef.current!);
+            if (gameLoopRef.current) {
+                cancelAnimationFrame(gameLoopRef.current);
+            }
             return 0;
           }
           return prev - 1;
@@ -180,6 +176,14 @@ export function RiverRescueGame() {
     }
   };
 
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+      if (gameState !== 'playing' || !gameContainerRef.current) return;
+      const gameRect = gameContainerRef.current.getBoundingClientRect();
+      const mouseX = e.clientX - gameRect.left;
+      const newPlayerX = mouseX - PLAYER_WIDTH / 2;
+      setPlayerX(Math.max(0, Math.min(GAME_WIDTH - PLAYER_WIDTH, newPlayerX)));
+  }
+
 
   const renderContent = () => {
     if (gameState === 'idle' || gameState === 'finished') {
@@ -194,7 +198,7 @@ export function RiverRescueGame() {
             <>
                 <h2 className="text-2xl font-bold mb-2">Save the River!</h2>
                 <p className="text-muted-foreground max-w-md mb-4">
-                    Use your Arrow Keys to move the raft. Collect falling trash to score points, but avoid the fish and hazards!
+                    Move your mouse or use Arrow Keys to control the raft. Collect falling trash to score points, but avoid the fish and logs!
                 </p>
             </>
           )}
@@ -202,13 +206,16 @@ export function RiverRescueGame() {
             <Play className="mr-2" />
             {gameState === 'finished' ? 'Play Again' : 'Start Game'}
           </Button>
-          <p className="text-lg font-bold mt-4">High Score: {highScore}</p>
+           {highScore > 0 && <p className="text-lg font-bold mt-4">High Score: {highScore}</p>}
         </div>
       );
     }
 
     return (
-      <div className="w-full h-full relative overflow-hidden bg-gradient-to-b from-blue-300 to-cyan-500 dark:from-blue-800 dark:to-cyan-900">
+      <div 
+        className="w-full h-full relative overflow-hidden bg-gradient-to-b from-blue-300 to-cyan-500 dark:from-blue-800 dark:to-cyan-900 cursor-none"
+        onMouseMove={handleMouseMove}
+      >
         <div className="absolute inset-0 bg-repeat-y animate-[flow_10s_linear_infinite]" style={{backgroundImage: 'linear-gradient(to bottom, hsl(var(--primary) / 0.1), transparent 50%)', backgroundSize: '100% 200px'}}></div>
 
         <div
@@ -233,12 +240,12 @@ export function RiverRescueGame() {
   
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="w-full flex justify-around items-center font-bold text-xl p-4 bg-muted rounded-lg">
+      <div className="w-full flex justify-around items-center font-bold text-lg p-2 bg-muted rounded-lg">
         <div className="flex items-center gap-2">
-            <Star className="text-yellow-500" />
+            <Star className="text-yellow-500 w-5 h-5" />
             <span>Score: {score}</span>
         </div>
-        <div>Time Left: {timeLeft}s</div>
+        <div>Time: {timeLeft}s</div>
       </div>
       <div 
         ref={gameContainerRef}
