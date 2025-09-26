@@ -35,6 +35,7 @@ const ecoBotFlow = ai.defineFlow(
   async ({ question }) => {
     // 1. Get a helpful answer from the LLM
     const { text: answerText } = await ai.generate({
+        model: 'googleai/gemini-1.5-flash',
         prompt: `You are a friendly and knowledgeable robot guide named EcoBot for an environmental education app. A student has asked you a question. 
         Your primary role is to answer questions related to environmental science, ecology, conservation, sustainability, climate change, and related topics.
         
