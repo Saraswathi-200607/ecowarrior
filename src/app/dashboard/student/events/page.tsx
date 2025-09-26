@@ -28,7 +28,7 @@ export default function StudentEventsPage() {
                             <CardTitle>{event.name}</CardTitle>
                             <CardDescription className="flex items-center gap-2 pt-1">
                                 <CalendarIcon className="w-4 h-4 text-muted-foreground" />
-                                {format(new Date(event.date), "MMMM d, yyyy")}
+                                {format(new Date(event.date), "MMMM d")}
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="flex-grow">
