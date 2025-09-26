@@ -55,4 +55,3 @@ export function PlayerRaft({ className }: { className?: string }) {
     </svg>
   );
 }
-
