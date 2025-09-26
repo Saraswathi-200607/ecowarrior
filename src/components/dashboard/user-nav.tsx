@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useApp } from '@/context/app-context';
-import { Award, CalendarHeart, Users } from 'lucide-react';
+import { CalendarHeart, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -66,12 +66,6 @@ export function UserNav({ userName }: { userName: string }) {
               <Link href="/dashboard/community">
                   <Users className="mr-2 h-4 w-4" />
                   <span>{t('nav_community_hub')}</span>
-              </Link>
-            </DropdownMenuItem>
-             <DropdownMenuItem asChild>
-              <Link href="/dashboard/student/leaderboard">
-                  <Award className="mr-2 h-4 w-4" />
-                  <span>{t('nav_student_leaderboard')}</span>
               </Link>
             </DropdownMenuItem>
              <DropdownMenuItem asChild>
