@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { RiverRescueGame } from '@/components/dashboard/student/river-rescue-game';
 import { EcoCrosswordGame } from '@/components/dashboard/student/eco-crossword-game';
+import { EcoMatchGame } from '@/components/dashboard/student/eco-match-game';
 
 function PlayGameContent() {
     const { t } = useApp();
@@ -41,6 +42,8 @@ function PlayGameContent() {
                 return <EcoCrosswordGame gameData={game.data} />;
             }
             break;
+        case 'eco-match':
+            return <EcoMatchGame />;
         case 'waste-sorting':
         case 'policy-simulator':
         case 'ecosystem-balance':
