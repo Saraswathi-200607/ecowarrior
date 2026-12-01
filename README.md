@@ -89,3 +89,13 @@ To create a live, public version of your app that you can share, you can deploy 
     ```
 
 After the command finishes, the terminal will provide a **Hosting URL** (e.g., `https://your-project-id.web.app`). This is your live app! Anyone with this link can view it.
+
+---
+
+## Team Members
+
+| Name | GitHub Profile |
+|---|---|
+| Saraswathi | [Saraswathi](https://github.com/Saraswathi-200607) |
+| Keerthana | [Keerthana]((https://github.com/keerthanakomatireddy)) |
+
