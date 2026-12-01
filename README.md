@@ -97,5 +97,5 @@ After the command finishes, the terminal will provide a **Hosting URL** (e.g., `
 | Name | GitHub Profile |
 |---|---|
 | Saraswathi | [Saraswathi](https://github.com/Saraswathi-200607) |
-| Keerthana | [Keerthana]((https://github.com/keerthanakomatireddy)) |
+| Keerthana | [Keerthana](https://github.com/keerthanakomatireddy) |
 
